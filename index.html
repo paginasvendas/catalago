@@ -509,6 +509,28 @@
   .pix-valor{font-weight:800;margin-bottom:6px}
   .pix-codigo{font-size:.78rem;line-height:1.45;word-break:break-all}
   .pix-aviso{font-size:.85rem;margin-top:6px}
+
+  /* ---------- Ajustes v2.9 (prints do Paulo) ---------- */
+  .capa-acoes{flex:1 1 100%;width:100%;display:flex;gap:8px;align-items:center;padding-right:5px}
+  .capa-acoes select{flex:1 1 auto;min-width:0}
+  #botao-horarios,#botao-medidas{flex:0 1 auto;white-space:nowrap}
+  #botao-carrinho-topo{flex:0 0 54px;width:54px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  #contador-topo{top:-6px;right:-4px;z-index:2}
+  @media (min-width:760px){.capa-acoes{flex:1 1 420px;width:auto;max-width:600px;margin-left:auto}}
+  .marcas-carrossel{position:relative}
+  #marcas .chip img{object-fit:contain;background:#fff;padding:4px}
+  #marcas .chip span{display:flex;align-items:flex-start;justify-content:center;min-height:2.5em}
+  .marcas-seta{display:none;position:absolute;top:48px;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;font-size:1.5rem;line-height:1;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+  .marcas-seta.anterior{left:0}.marcas-seta.proxima{right:0}
+  @media (min-width:760px){.marcas-seta{display:flex}#marcas{margin-left:50px;margin-right:50px}.marcas-seta{top:60px}}
+  .tamanhos,.cores{gap:5px}
+  .produto .tamanho,.produto .cor-opcao{height:36px;min-height:36px;padding:0 2px;font-size:.85rem}
+  .produto .cor-opcao{font-size:.8rem;padding:0 2px}
+  .foto-bolinhas{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;display:flex;gap:2px;align-items:center;justify-content:center;max-width:calc(100% - 12px)}
+  .foto-bolinha{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;background:transparent}
+  .foto-bolinha::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.55);transition:all .18s ease}
+  .foto-bolinha.ativa::before{width:10px;height:10px;background:#fff;outline:2px solid rgba(0,0,0,.55);outline-offset:1px}
+  #voltar-topo{right:14px;bottom:92px;width:46px;height:46px;font-size:1.25rem}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -581,7 +603,11 @@
       <nav id="categorias" aria-label="Filtrar por categoria"></nav>
       <nav id="subcategorias" aria-label="Filtrar por subcategoria" hidden></nav>
       <span class="rotulo-filtro" id="rotulo-marcas">Marcas</span>
-      <nav id="marcas" aria-label="Filtrar por marca"></nav>
+      <div class="marcas-carrossel" id="marcas-carrossel">
+        <button class="marcas-seta anterior" id="marcas-anterior" type="button" aria-label="Marcas anteriores">‹</button>
+        <nav id="marcas" aria-label="Filtrar por marca"></nav>
+        <button class="marcas-seta proxima" id="marcas-proxima" type="button" aria-label="Próximas marcas">›</button>
+      </div>
     </div>
 
     <div id="grade" aria-live="polite"></div>
@@ -1188,19 +1214,15 @@ function htmlPixCheckout(pg) {
   const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
   const codigo = gerarPixCopiaCola(pg.pix.chave, total,
     estado.loja && estado.loja.nome, cfg.cidade);
+  /* Tela mostra so a chave e o botao Copiar (pedido do Paulo); o
+     codigo copia e cola com o valor continua sendo gerado e copiado
+     pelo botao, sem aparecer na tela. */
   let html = '<div class="pix-caixa" id="pix-caixa">';
-  if (codigo) {
-    html += '<div class="pix-valor">Pix de ' + formatarPreco(total) +
-      ' — o valor já vai no código</div>' +
-      '<div class="pix-codigo" id="pix-codigo">' + escapar(codigo) + "</div>" +
-      '<button type="button" id="copiar-pix-chave">Copiar código Pix</button>';
-  } else if (pg.pix.chave) {
+  if (pg.pix.chave) {
     html += "<div id='pix-chave'>" + escapar(pg.pix.chave) + "</div>" +
-      '<div class="pix-aviso">Copie a chave e informe o valor de ' +
-      formatarPreco(total) + " no seu banco.</div>" +
-      '<button type="button" id="copiar-pix-chave">Copiar chave Pix</button>';
+      '<button type="button" id="copiar-pix-chave">Copiar</button>';
   }
-  if (pg.pix.link)
+  if (pg.pix.link && !pg.pix.chave)
     html += "<div id='pix-link' style='margin-top:8px'>" + escapar(pg.pix.link) + "</div>" +
       '<button type="button" id="copiar-pix-link">Copiar link</button>';
   return html + "</div>";
@@ -1497,6 +1519,7 @@ function renderizarMarcas() {
   const temMarcas = marcas.length > 0;
   $("rotulo-marcas").hidden = !temMarcas;
   $("marcas").hidden = !temMarcas;
+  $("marcas-carrossel").hidden = !temMarcas;
   if (!temMarcas) return;
   const chips = [htmlChip({ id: "todas", nome: "Todas" },
     estado.filtroMarca === "todas", "data-marca")];
@@ -1620,13 +1643,12 @@ function renderizarProdutos() {
     const fotos = fotosDoProduto(produto);
     const indiceFoto = indiceFotoSelecionada(produto, fotos);
     const miniaturas = fotos.length > 1
-      ? '<div class="miniaturas" role="group" aria-label="Fotos de ' + escapar(produto.nome) + '">' +
+      ? '<div class="foto-bolinhas" role="group" aria-label="Fotos de ' + escapar(produto.nome) + '">' +
         fotos.map((foto, indice) =>
-          '<button type="button" class="miniatura' + (indice === indiceFoto ? " ativa" : "") +
+          '<button type="button" class="foto-bolinha' + (indice === indiceFoto ? " ativa" : "") +
           '" data-foto-produto="' + escapar(produto.id) + '" data-foto-indice="' + indice +
           '" aria-pressed="' + (indice === indiceFoto) +
-          '" aria-label="Ver foto ' + (indice + 1) + " de " + escapar(produto.nome) + '">' +
-          '<img src="' + escapar(foto) + '" alt="" loading="lazy"></button>'
+          '" aria-label="Ver foto ' + (indice + 1) + " de " + escapar(produto.nome) + '"></button>'
         ).join("") + "</div>"
       : "";
 
@@ -2136,26 +2158,50 @@ function ligarEventos() {
     renderizarMarcas();
     renderizarProdutos();
   });
+  const trocarFoto = (produtoId, indice) => {
+    const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
+    const fotos = produto ? fotosDoProduto(produto) : [];
+    if (!fotos[indice]) return;
+    estado.fotosSelecionadas[produtoId] = indice;
+    const fotoPrincipal = document.querySelector(
+      '[data-foto-principal="' + CSS.escape(String(produtoId)) + '"]');
+    if (fotoPrincipal) fotoPrincipal.src = fotos[indice];
+    document.querySelectorAll(
+      '[data-foto-produto="' + CSS.escape(String(produtoId)) + '"]'
+    ).forEach((botao) => {
+      const ativa = Number(botao.dataset.fotoIndice) === indice;
+      botao.classList.toggle("ativa", ativa);
+      botao.setAttribute("aria-pressed", String(ativa));
+    });
+  };
+  const rolarMarcas = (direcao) => {
+    const nav = $("marcas");
+    nav.scrollBy({ left: direcao * Math.max(240, nav.clientWidth * 0.8), behavior: "smooth" });
+  };
+  $("marcas-anterior").addEventListener("click", () => rolarMarcas(-1));
+  $("marcas-proxima").addEventListener("click", () => rolarMarcas(1));
+  let toqueFoto = null;
+  $("grade").addEventListener("touchstart", (evento) => {
+    const foto = evento.target.closest(".produto-foto");
+    const img = foto ? foto.querySelector("[data-foto-principal]") : null;
+    toqueFoto = img ? { id: img.dataset.fotoPrincipal, x: evento.changedTouches[0].clientX } : null;
+  }, { passive: true });
+  $("grade").addEventListener("touchend", (evento) => {
+    if (!toqueFoto) return;
+    const delta = evento.changedTouches[0].clientX - toqueFoto.x;
+    if (Math.abs(delta) > 40) {
+      const produto = estado.produtos.find((p) => String(p.id) === String(toqueFoto.id));
+      const fotos = produto ? fotosDoProduto(produto) : [];
+      const atual = indiceFotoSelecionada(produto || {}, fotos);
+      const proxima = Math.min(Math.max(atual + (delta < 0 ? 1 : -1), 0), fotos.length - 1);
+      if (proxima !== atual) trocarFoto(toqueFoto.id, proxima);
+    }
+    toqueFoto = null;
+  }, { passive: true });
   $("grade").addEventListener("click", (evento) => {
     const miniatura = evento.target.closest("[data-foto-indice]");
     if (miniatura) {
-      const produtoId = miniatura.dataset.fotoProduto;
-      const indice = Number(miniatura.dataset.fotoIndice) || 0;
-      const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
-      const fotos = produto ? fotosDoProduto(produto) : [];
-      if (fotos[indice]) {
-        estado.fotosSelecionadas[produtoId] = indice;
-        const fotoPrincipal = document.querySelector(
-          '[data-foto-principal="' + CSS.escape(String(produtoId)) + '"]');
-        if (fotoPrincipal) fotoPrincipal.src = fotos[indice];
-        document.querySelectorAll(
-          '[data-foto-produto="' + CSS.escape(String(produtoId)) + '"]'
-        ).forEach((botao) => {
-          const ativa = Number(botao.dataset.fotoIndice) === indice;
-          botao.classList.toggle("ativa", ativa);
-          botao.setAttribute("aria-pressed", String(ativa));
-        });
-      }
+      trocarFoto(miniatura.dataset.fotoProduto, Number(miniatura.dataset.fotoIndice) || 0);
       return;
     }
     const tamanho = evento.target.closest("[data-tamanho]");
