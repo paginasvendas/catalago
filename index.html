@@ -531,6 +531,25 @@
   .foto-bolinha::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.55);transition:all .18s ease}
   .foto-bolinha.ativa::before{width:10px;height:10px;background:#fff;outline:2px solid rgba(0,0,0,.55);outline-offset:1px}
   #voltar-topo{right:14px;bottom:92px;width:46px;height:46px;font-size:1.25rem}
+
+  /* ---------- Ajustes v3.0 (prints do Paulo) ---------- */
+  /* Finalizar Pedido: secao do carrinho some por completo, sem espaco acima */
+  #secao-carrinho[hidden]{display:none}
+  #formulario-pedido{margin-top:0}
+  #checkout h2{margin-top:0}
+  /* Bandas/marcas como na pagina dele: quadro 4/3 (proporcao das artes),
+     imagem preenchendo sem faixa branca e sem cortar a arte */
+  #marcas .chip{flex-basis:128px;width:128px;min-width:128px}
+  #marcas .chip img{width:128px;height:96px;flex-basis:96px;object-fit:cover;padding:0;background:transparent}
+  #marcas .chip span{width:128px}
+  #marcas .chip:not(:has(img)) span:first-child{width:128px;height:96px;min-height:96px}
+  @media (min-width:760px){
+    #marcas .chip{flex-basis:147px;width:147px;min-width:147px}
+    #marcas .chip img{width:147px;height:110px;flex-basis:110px}
+    #marcas .chip span{width:147px}
+    #marcas .chip:not(:has(img)) span:first-child{width:147px;height:110px;min-height:110px}
+    .marcas-seta{top:55px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -621,6 +640,7 @@
   </section>
 
   <aside id="carrinho" aria-label="Seu pedido">
+    <div id="secao-carrinho">
     <div class="carrinho-topo">
       <h2>Carrinho</h2>
       <button id="fechar-carrinho" type="button" aria-label="Fechar carrinho">×</button>
@@ -635,6 +655,7 @@
     </div>
     <button id="finalizar-compra" type="button" hidden>Finalizar Compra</button>
     <button id="continuar-comprando" type="button">Continuar comprando</button>
+    </div>
 
     <form id="formulario-pedido" novalidate hidden>
       <div id="checkout">
@@ -1214,12 +1235,15 @@ function htmlPixCheckout(pg) {
   const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
   const codigo = gerarPixCopiaCola(pg.pix.chave, total,
     estado.loja && estado.loja.nome, cfg.cidade);
-  /* Tela mostra so a chave e o botao Copiar (pedido do Paulo); o
-     codigo copia e cola com o valor continua sendo gerado e copiado
-     pelo botao, sem aparecer na tela. */
+  /* Codigo copia e cola com o valor do carrinho visivel na tela,
+     como estava (pedido do Paulo); botao Copiar copia esse codigo. */
   let html = '<div class="pix-caixa" id="pix-caixa">';
-  if (pg.pix.chave) {
+  if (codigo) {
+    html += '<div class="pix-codigo" id="pix-codigo">' + escapar(codigo) + '</div>' +
+      '<button type="button" id="copiar-pix-chave">Copiar código Pix</button>';
+  } else if (pg.pix.chave) {
     html += "<div id='pix-chave'>" + escapar(pg.pix.chave) + "</div>" +
+      '<div class="pix-aviso">Informe o valor de ' + formatarPreco(total) + ' ao pagar.</div>' +
       '<button type="button" id="copiar-pix-chave">Copiar</button>';
   }
   if (pg.pix.link && !pg.pix.chave)
@@ -2299,13 +2323,16 @@ function ligarEventos() {
     if (evento.target.id === "copiar-pix-link") copiarTextoPagina(pg.pix.link, "Link Pix copiado");
   });
   $("finalizar-compra").addEventListener("click", () => {
+    $("secao-carrinho").hidden = true;
     $("formulario-pedido").hidden = false;
     renderizarCheckout();
-    $("formulario-pedido").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("carrinho").scrollTop = 0;
   });
   $("continuar-comprando").addEventListener("click", fecharCarrinho);
   $("voltar-carrinho").addEventListener("click", () => {
     $("formulario-pedido").hidden = true;
+    $("secao-carrinho").hidden = false;
+    $("carrinho").scrollTop = 0;
   });
   $("select-marcas").addEventListener("change", (evento) => {
     definirFiltroMarca(evento.target.value);
