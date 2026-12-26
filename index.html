@@ -133,18 +133,23 @@
   #promo-relampago{
     background:linear-gradient(90deg,#b91f1f,#dc2626);color:#fff;
     border-radius:var(--raio);padding:14px 16px;margin-bottom:16px;
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
     box-shadow:0 8px 22px rgba(185,31,31,.28);
   }
   #promo-relampago[hidden]{display:none}
   #promo-relampago svg{width:26px;height:26px;flex:none}
-  #promo-relampago .promo-textos{flex:1;min-width:150px}
-  #promo-relampago strong{display:block;font-size:1.08rem;line-height:1.2}
+  #promo-relampago .promo-textos{flex:1 1 auto;min-width:0}
+  #promo-relampago strong{display:block;font-size:clamp(.92rem,3.9vw,1.05rem);line-height:1.2}
   #promo-relampago small{opacity:.92}
   #promo-contador{
-    margin-left:auto;font-size:1.45rem;font-weight:900;
+    margin-left:auto;flex:none;font-size:clamp(1.65rem,7.4vw,1.95rem);font-weight:900;
     font-variant-numeric:tabular-nums;background:rgba(0,0,0,.24);
-    border-radius:11px;padding:6px 11px;white-space:nowrap;
+    border-radius:11px;padding:6px 12px;white-space:nowrap;line-height:1.1;
+  }
+  @media (max-width:430px){
+    #promo-relampago{padding:12px 10px;gap:6px}
+    #promo-relampago svg{width:20px;height:20px}
+    #promo-contador{padding:5px 8px}
   }
 
   /* ---------- Busca e categorias ---------- */
@@ -202,12 +207,12 @@
   .foto-inicial::after{width:86px;height:86px;right:-28px;bottom:-38px}
   .foto-inicial span{position:relative;z-index:1;text-shadow:0 3px 14px rgba(0,0,0,.22)}
   .selo-produto{
-    position:absolute;left:10px;top:10px;z-index:2;max-width:calc(100% - 20px);
+    position:absolute;left:0;top:0;z-index:2;max-width:100%;
     background:#111827;color:#fff;font-size:.74rem;font-weight:800;line-height:1.2;
     padding:6px 10px;border-radius:999px;overflow-wrap:anywhere;
   }
   .selo-produto.promo{background:var(--promo)}
-  .selo-produto.esgotado{left:auto;right:10px;background:#fff;color:var(--vermelho);border:1.5px solid var(--vermelho)}
+  .selo-produto.esgotado{left:auto;right:0;top:0;background:#fff;color:var(--vermelho);border:1.5px solid var(--vermelho)}
   .miniaturas{
     position:absolute;left:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);
     display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;
@@ -470,7 +475,10 @@
   .rotulo-variacao{color:#ddd}
   .produto .preco{font-size:16px;color:#fff}
   .produto .preco-antigo{color:#bbb}
-  .selo-produto{position:absolute;top:10px;left:10px;padding:5px 10px;font-weight:bold;border-radius:5px;color:#fff;background:red;z-index:10}
+  .selo-produto{position:absolute;top:0;left:0;padding:5px 10px;font-weight:bold;border-radius:8px 0 6px 0;color:#fff;background:red;z-index:10}
+  .selo-produto.esgotado{left:auto;right:0;top:0;border-radius:0 8px 0 6px}
+  /* Com selo principal e Esgotado juntos, encolhem para nao sobrepor */
+  .produto-foto:has(.selo-produto.esgotado) .selo-produto{font-size:.6rem;padding:4px 6px;letter-spacing:-.2px}
   .selo-produto.novidade{background:blue}
   #rodape{background:#fff;color:#000;padding:20px;font-family:Arial,sans-serif;border-top:1px solid #ccc;margin-top:24px}
   .rodape-interna{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;max-width:1200px;margin:auto}
