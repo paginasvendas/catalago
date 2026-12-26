@@ -1764,7 +1764,7 @@ function renderizarProdutos() {
           return '<div class="sabor-linha">' +
             (urlSegura(sabor.foto_url) ? '<img src="' + escapar(urlSegura(sabor.foto_url)) + '" alt="">' : '<span class="sabor-foto-vazia" aria-hidden="true">' + escapar(String(sabor.nome || "?").trim().charAt(0).toUpperCase() || "?") + "</span>") +
             '<span class="sabor-nome">' + escapar(sabor.nome) +
-              (esgot ? "<small>Esgotado</small>" : Number(sabor.preco_adicional) > 0 ? "<small>+" + formatarPreco(sabor.preco_adicional) + " por doce</small>" : "") +
+              (esgot ? "<small>Esgotado</small>" : "") +
             "</span>" +
             '<span class="sabor-qtd">' +
               '<button type="button" data-sabor-menos="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Tirar um ' + escapar(sabor.nome) + '"' + (qtdSabor <= 0 ? " disabled" : "") + ">−</button>" +
@@ -1848,8 +1848,7 @@ function htmlSaboresCarrinho(item, indice) {
        (escolha.quantidade + 1) * item.qtd > Number(sabor.estoque));
     return '<div class="carrinho-sabor">' +
       '<div class="carrinho-sabor-info"><div class="carrinho-sabor-nome">' + escapar(escolha.nome) + "</div>" +
-      '<div class="carrinho-sabor-valor">' + escolha.quantidade + "x · " + formatarPreco(valorSabor) +
-        (adicional > 0 ? " (+" + formatarPreco(adicional) + " por doce)" : "") + "</div></div>" +
+      '<div class="carrinho-sabor-valor">' + escolha.quantidade + "x · " + formatarPreco(valorSabor) + "</div></div>" +
       '<span class="quantidade">' +
         '<button type="button" data-sabor-carrinho-menos="' + indice + '" data-indice-sabor="' + indiceSabor + '" aria-label="Tirar um ' + escapar(escolha.nome) + '"' + (escolha.quantidade <= 1 ? " disabled" : "") + ">−</button>" +
         "<strong>" + escolha.quantidade + "</strong>" +
@@ -1870,7 +1869,7 @@ function htmlSaboresCarrinho(item, indice) {
         const semEstoque = saborEsgotado(sabor) ||
           (sabor.estoque !== null && sabor.estoque !== undefined && item.qtd > Number(sabor.estoque));
         return '<div class="novo-sabor"><span class="novo-sabor-nome">' + escapar(sabor.nome) +
-          (saborEsgotado(sabor) ? "<small>Esgotado</small>" : Number(sabor.preco_adicional) > 0 ? "<small>+" + formatarPreco(sabor.preco_adicional) + " por doce</small>" : "") +
+          (saborEsgotado(sabor) ? "<small>Esgotado</small>" : "") +
           '</span><button type="button" data-novo-sabor="' + indice + '" data-sabor-id="' + escapar(sabor.id) + '" aria-label="Adicionar sabor ' + escapar(sabor.nome) + '"' +
           (limiteDistintos || semEstoque ? " disabled" : "") + ">+</button></div>";
       }).join("") : '<div class="novo-sabor"><span class="novo-sabor-nome">Nenhum outro sabor disponível</span></div>') + "</div>";
@@ -1907,9 +1906,7 @@ function renderizarCarrinho() {
         '<div class="item-nome">' + escapar(item.nome) + "</div>" +
         '<div class="item-detalhe">' +
           (caixa
-            ? escapar(item.descricao || (produto && produto.descricao) || "") +
-              ((item.descricao || (produto && produto.descricao)) ? "<br>" : "") +
-              formatarPreco(item.preco) + " cada caixa"
+            ? escapar(item.descricao || (produto && produto.descricao) || "")
             : [item.marca_nome || item.marca || "",
                item.tamanho ? "Tamanho " + item.tamanho : "",
                item.cor ? "Cor " + item.cor : ""]
