@@ -651,6 +651,19 @@
   .produto-corpo{gap:5px}
   /* Botao + Carrinho com height menor */
   .produto .botao-adicionar{height:38px;min-height:38px;padding:0 8px;margin-top:1px}
+  /* ---------- Ajustes v3.7 (prints do Paulo) ---------- */
+  /* So loja de roupas (body.loja-roupas, marcado no renderizarCapa):
+     logo ampliada dentro do circulo para o desenho encostar na linha
+     (a imagem da logo tem margem branca propria; zoom calibrado com a
+     logo real das Camisetas de Bandas, texto sem corte feio) e select
+     do filtro (Bandas) so do tamanho do nome, com Horarios, Medidas e
+     carrinho na mesma linha. Demais lojas ficam como estavam. */
+  body.loja-roupas #logo-loja img{transform:translateY(2%) scale(1.42)}
+  body.loja-roupas .capa-acoes select{flex:0 0 auto;width:auto;max-width:140px;text-overflow:ellipsis}
+  @media (max-width:380px){
+    body.loja-roupas .capa-acoes{gap:6px}
+    body.loja-roupas .capa-acoes select,body.loja-roupas #botao-horarios,body.loja-roupas #botao-medidas{padding:8px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -1448,6 +1461,26 @@ function renderizarRodape() {
 }
 
 /* ---------------- Renderizacao ---------------- */
+/* v3.7: em loja de roupas o select do filtro fica so do tamanho do
+   nome escolhido (sem o vazio do botao largo); o teto de largura no
+   CSS corta nome comprido com reticencias sem estourar a linha. */
+let contextoMedidaTexto = null;
+function ajustarLarguraSelect() {
+  const select = $("select-marcas");
+  if (!select) return;
+  if (!document.body.classList.contains("loja-roupas")) {
+    select.style.width = "";
+    return;
+  }
+  const opcao = select.options[select.selectedIndex];
+  const texto = opcao ? opcao.textContent : "";
+  if (!contextoMedidaTexto) {
+    contextoMedidaTexto = document.createElement("canvas").getContext("2d");
+  }
+  contextoMedidaTexto.font = getComputedStyle(select).font;
+  const larguraTexto = contextoMedidaTexto.measureText(texto).width;
+  select.style.width = Math.ceil(larguraTexto + 42) + "px";
+}
 function renderizarCapa() {
   const loja = estado.loja;
   document.documentElement.style.setProperty("--cor", corSegura(loja.cor));
@@ -1487,6 +1520,11 @@ function renderizarCapa() {
   $("selo-status-texto").textContent = situacao.aberto ? "Aberto agora" : "Fechado";
   $("horario-hoje").textContent = situacao.texto;
   const medidasUrl = urlSegura(loja.medidas_url);
+  /* Ajustes v3.7 so para loja de roupas. A RPC catalogo_publico ainda
+     nao devolve o ramo, entao a tabela de medidas presente e o sinal
+     de roupas; se um dia o ramo vier, ele tambem vale. */
+  const ehRoupas = String(loja.ramo || "") === "roupas" || !!medidasUrl;
+  document.body.classList.toggle("loja-roupas", ehRoupas);
   const botaoMedidas = $("botao-medidas");
   botaoMedidas.hidden = !medidasUrl;
   botaoMedidas.onclick = () => { if (medidasUrl) window.open(medidasUrl, "_blank"); };
@@ -1499,6 +1537,7 @@ function renderizarCapa() {
       (String(estado.filtroMarca) === String(m.id) ? " selected" : "") + ">" +
       escapar(m.nome) + "</option>").join("");
   select.hidden = !(estado.marcas || []).length;
+  ajustarLarguraSelect();
   $("selo-demo").hidden = !estado.demo;
   $("capa").hidden = false;
 }
@@ -2617,6 +2656,7 @@ function ligarEventos() {
     $("carrinho").scrollTop = 0;
   });
   $("select-marcas").addEventListener("change", (evento) => {
+    ajustarLarguraSelect();
     definirFiltroMarca(evento.target.value);
     renderizarMarcas();
     renderizarProdutos();
