@@ -429,7 +429,7 @@
   #marcas .chip:not(:has(img)) span:first-child{border:1px solid #ccc;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center}
   .capa-interna{max-width:1200px;margin:auto;padding:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   #logo-loja{width:60px;height:60px;flex:0 0 60px;border-radius:50px;overflow:hidden;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem}
-  #logo-loja img{width:100%;height:100%;object-fit:contain}
+  #logo-loja img{width:100%;height:100%;object-fit:cover;display:block}
   .capa-texto{flex:1;min-width:120px}
   #nome-loja{font-size:1.15rem;margin:0}
   .selo-status{background:#128337;color:#fff;font-weight:700;padding:4px 12px;border-radius:25px;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
@@ -478,7 +478,7 @@
   .selo-produto{position:absolute;top:0;left:0;padding:5px 10px;font-weight:bold;border-radius:8px 0 6px 0;color:#fff;background:red;z-index:10}
   .selo-produto.esgotado{left:auto;right:0;top:0;border-radius:0 8px 0 6px}
   /* Com selo principal e Esgotado juntos, encolhem para nao sobrepor */
-  .produto-foto:has(.selo-produto.esgotado) .selo-produto{font-size:.6rem;padding:4px 6px;letter-spacing:-.2px}
+  .produto:has(> .selo-produto.esgotado) > .selo-produto{font-size:.6rem;padding:4px 6px;letter-spacing:-.2px}
   .selo-produto.novidade{background:blue}
   #rodape{background:#fff;color:#000;padding:20px;font-family:Arial,sans-serif;border-top:1px solid #ccc;margin-top:24px}
   .rodape-interna{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;max-width:1200px;margin:auto}
@@ -626,6 +626,18 @@
   #voltar-topo{right:14px;bottom:92px;width:46px;height:46px;transform:none}
   #voltar-topo svg{width:22px;height:22px;display:block}
   @media (min-width:760px){#whatsapp-flutuante{left:20px;bottom:24px}#voltar-topo{right:20px;bottom:24px}}
+  /* ---------- Ajustes v3.5 (prints do Paulo) ---------- */
+  /* Selo encostado no canto do CARD (nao so da foto): sem faixa preta
+     sobrando acima/a esquerda, arredondamento acompanhando o card */
+  .produto > .selo-produto{top:-1px;left:-1px;border-radius:8px 0 6px 0}
+  .produto > .selo-produto.esgotado{left:auto;right:-1px;top:-1px;border-radius:0 8px 0 6px}
+  /* Logo enchendo todo o circulo do topo, sem margem interna nem borda */
+  #logo-loja{border:none}
+  #logo-loja img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Icone do carrinho padrao: SVG de traco branco, centrado no botao */
+  .capa-acoes select,.capa-acoes button{min-height:44px}
+  #botao-carrinho-topo{color:#fff}
+  #botao-carrinho-topo svg{width:26px;height:26px;display:block;flex:none}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -651,7 +663,7 @@
       <select id="select-marcas" aria-label="Filtrar"></select>
       <button id="botao-horarios" type="button">Horários</button>
       <button id="botao-medidas" type="button" hidden>Medidas</button>
-      <button id="botao-carrinho-topo" type="button" aria-label="Abrir carrinho">🛒<span id="contador-topo">0</span></button>
+      <button id="botao-carrinho-topo" type="button" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span id="contador-topo">0</span></button>
     </div>
   </div>
   <div id="popup-horarios" hidden style="max-width:1200px;margin:auto;padding:0 10px 12px"></div>
@@ -1782,9 +1794,9 @@ function renderizarProdutos() {
         }).join("") + "</div>"
       : "";
     return '<article class="produto' + (produto.tipo==='caixa' ? ' produto-caixa' : '') + '">' +
+      (selo ? '<span class="selo-produto' + (selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
+      (semEstoque ? '<span class="selo-produto esgotado">Esgotado</span>' : "") +
       '<div class="produto-foto">' + htmlFoto(produto) +
-        (selo ? '<span class="selo-produto' + (selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
-        (semEstoque ? '<span class="selo-produto esgotado">Esgotado</span>' : "") +
         miniaturas +
       "</div>" +
       '<div class="produto-corpo">' +
