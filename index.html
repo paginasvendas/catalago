@@ -664,6 +664,31 @@
     body.loja-roupas .capa-acoes{gap:6px}
     body.loja-roupas .capa-acoes select,body.loja-roupas #botao-horarios,body.loja-roupas #botao-medidas{padding:8px}
   }
+  /* ---------- Ajustes v3.8 (prints do Paulo) ---------- */
+  /* Menu da pagina distribuido responsivamente: fileira ocupando a
+     largura toda, botoes de texto dividindo o espaco igualmente,
+     mesma altura e gaps iguais, carrinho com largura fixa padrao,
+     sem vazio a direita. Vale para todas as lojas (na Bom Doce o
+     select some e Horarios + carrinho se distribuem). */
+  .capa-acoes{padding-right:0;flex-wrap:nowrap}
+  .capa-acoes select,#botao-horarios,#botao-medidas{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.loja-roupas .capa-acoes select{flex:1 1 0;width:auto;max-width:none}
+  #botao-carrinho-topo{flex:0 0 54px}
+  /* Popout da tabela de medidas: centralizado, responsivo, conteudo
+     rolando dentro quando alto; imagem e valores juntos */
+  #fundo-medidas{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  #fundo-medidas[hidden]{display:none}
+  .popout-medidas{background:#fff;color:#000;border-radius:16px;width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .popout-medidas-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .popout-medidas-topo h2{margin:0;font-size:1.2rem}
+  #fechar-medidas{flex:0 0 40px;width:40px;height:40px;border:none;border-radius:50%;background:#ececf1;color:#000;font-size:1.15rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .popout-medidas img{width:100%;height:auto;max-height:52dvh;object-fit:contain;display:block;border-radius:10px;background:#fff}
+  .tabela-medidas{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+  .tabela-medidas th,.tabela-medidas td{padding:9px 6px;text-align:center;border-bottom:1px solid #e5e7eb}
+  .tabela-medidas th{background:#000;color:#fff;font-size:.92rem}
+  .tabela-medidas th small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
+  .tabela-medidas td:first-child,.tabela-medidas th:first-child{text-align:left;font-weight:800}
+  .tabela-medidas tbody tr:nth-child(even){background:#f6f6f8}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -694,6 +719,16 @@
   </div>
   <div id="popup-horarios" hidden style="max-width:1200px;margin:auto;padding:0 10px 12px"></div>
 </header>
+
+<div id="fundo-medidas" hidden>
+  <div class="popout-medidas" role="dialog" aria-modal="true" aria-labelledby="titulo-medidas">
+    <div class="popout-medidas-topo">
+      <h2 id="titulo-medidas">Tabela de medidas</h2>
+      <button id="fechar-medidas" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="conteudo-medidas"></div>
+  </div>
+</div>
 
 <section id="tela-estado" aria-live="polite">
   <div class="cartao-estado">
@@ -884,6 +919,7 @@ const DADOS_DEMO = {
     whatsapp: "5511999999999",
     logo_url: "",
     medidas_url: "",
+    medidas: [],
     cor: "#6d28d9",
     faixa_topo: "Entrega grátis acima de R$ 120,00 • Envio em até 1h • Parcelamos no cartão",
     faixa_textos: ["Entrega grátis acima de R$ 120,00", "Envio em até 1h", "Parcelamos no cartão"],
@@ -1466,21 +1502,52 @@ function renderizarRodape() {
    CSS corta nome comprido com reticencias sem estourar a linha. */
 let contextoMedidaTexto = null;
 function ajustarLarguraSelect() {
+  /* v3.8: menu distribuido responsivamente (flex:1 nos botoes de
+     texto); o select nao usa mais largura inline medida pelo nome. */
   const select = $("select-marcas");
-  if (!select) return;
-  if (!document.body.classList.contains("loja-roupas")) {
-    select.style.width = "";
-    return;
-  }
-  const opcao = select.options[select.selectedIndex];
-  const texto = opcao ? opcao.textContent : "";
-  if (!contextoMedidaTexto) {
-    contextoMedidaTexto = document.createElement("canvas").getContext("2d");
-  }
-  contextoMedidaTexto.font = getComputedStyle(select).font;
-  const larguraTexto = contextoMedidaTexto.measureText(texto).width;
-  select.style.width = Math.ceil(larguraTexto + 42) + "px";
+  if (select) select.style.width = "";
 }
+/* Valores da tabela de medidas (lojas.medidas: [{tamanho,a,b,c}] em
+   cm). Linha sem tamanho ou sem nenhum valor nao vai para a pagina. */
+function normalizarMedidasValores(loja) {
+  const lista = loja && Array.isArray(loja.medidas) ? loja.medidas : [];
+  return lista.map((linha) => {
+    if (!linha || typeof linha !== "object") return null;
+    const numero = (v) => {
+      if (v === null || v === undefined || v === "") return null;
+      const n = Number(String(v).replace(",", "."));
+      return Number.isFinite(n) && n > 0 ? n : null;
+    };
+    const item = { tamanho: String(linha.tamanho || "").trim(),
+      a: numero(linha.a), b: numero(linha.b), c: numero(linha.c) };
+    return item.tamanho && (item.a !== null || item.b !== null || item.c !== null) ? item : null;
+  }).filter(Boolean);
+}
+function formatarCm(valor) {
+  if (valor === null || valor === undefined) return "-";
+  return String(valor).replace(".", ",");
+}
+/* Popout de medidas: imagem e tabela de valores juntos, sem abrir
+   outra aba/navegador. Fecha no X, tocando fora e com Esc. */
+function abrirPopoutMedidas() {
+  const loja = estado.loja || {};
+  const medidasUrl = urlSegura(loja.medidas_url);
+  const valores = normalizarMedidasValores(loja);
+  let conteudo = "";
+  if (medidasUrl) conteudo += '<img src="' + escapar(medidasUrl) + '" alt="Tabela de medidas">';
+  if (valores.length) {
+    conteudo += '<table class="tabela-medidas"><thead><tr><th>Tamanho</th>' +
+      '<th>A<small>comprimento (cm)</small></th><th>B<small>manga (cm)</small></th>' +
+      '<th>C<small>largura (cm)</small></th></tr></thead><tbody>' +
+      valores.map((v) => "<tr><td>" + escapar(v.tamanho) + "</td><td>" + formatarCm(v.a) +
+        "</td><td>" + formatarCm(v.b) + "</td><td>" + formatarCm(v.c) + "</td></tr>").join("") +
+      "</tbody></table>";
+  }
+  $("conteudo-medidas").innerHTML = conteudo;
+  $("fundo-medidas").hidden = false;
+  $("fechar-medidas").focus();
+}
+function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; }
 function renderizarCapa() {
   const loja = estado.loja;
   document.documentElement.style.setProperty("--cor", corSegura(loja.cor));
@@ -1523,11 +1590,12 @@ function renderizarCapa() {
   /* Ajustes v3.7 so para loja de roupas. A RPC catalogo_publico ainda
      nao devolve o ramo, entao a tabela de medidas presente e o sinal
      de roupas; se um dia o ramo vier, ele tambem vale. */
-  const ehRoupas = String(loja.ramo || "") === "roupas" || !!medidasUrl;
+  const valoresMedidas = normalizarMedidasValores(loja);
+  const ehRoupas = String(loja.ramo || "") === "roupas" || !!medidasUrl || !!valoresMedidas.length;
   document.body.classList.toggle("loja-roupas", ehRoupas);
   const botaoMedidas = $("botao-medidas");
-  botaoMedidas.hidden = !medidasUrl;
-  botaoMedidas.onclick = () => { if (medidasUrl) window.open(medidasUrl, "_blank"); };
+  botaoMedidas.hidden = !(medidasUrl || valoresMedidas.length);
+  botaoMedidas.onclick = abrirPopoutMedidas;
   const rotuloFiltro = loja.rotulo_filtro || "Marcas";
   $("rotulo-marcas").textContent = rotuloFiltro;
   const select = $("select-marcas");
@@ -2683,7 +2751,12 @@ function ligarEventos() {
   $("ver-pedido").addEventListener("click", abrirCarrinho);
   $("fechar-carrinho").addEventListener("click", fecharCarrinho);
   $("fundo-carrinho").addEventListener("click", fecharCarrinho);
+  $("fechar-medidas").addEventListener("click", fecharPopoutMedidas);
+  $("fundo-medidas").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-medidas")) fecharPopoutMedidas();
+  });
   document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && !$("fundo-medidas").hidden) fecharPopoutMedidas();
     if (evento.key === "Escape" && $("carrinho").classList.contains("aberto")) fecharCarrinho();
   });
   $("tentar-novamente").addEventListener("click", () => carregarCatalogo());
