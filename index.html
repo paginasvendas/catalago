@@ -638,6 +638,19 @@
   .capa-acoes select,.capa-acoes button{min-height:44px}
   #botao-carrinho-topo{color:#fff}
   #botao-carrinho-topo svg{width:26px;height:26px;display:block;flex:none}
+  /* ---------- Ajustes v3.6 (prints do Paulo) ---------- */
+  /* Tamanhos/cores sem espaco vazio: fileira incompleta estica e
+     preenche a largura toda (GG/XGG sem buraco ao lado) */
+  .tamanhos,.cores{display:flex;flex-wrap:wrap;gap:4px}
+  .tamanhos .tamanho{flex:1 1 calc(33.333% - 4px);width:auto}
+  .cores .cor-opcao{flex:1 1 calc(50% - 4px);width:auto}
+  /* Padding menor e linha (borda) mais fina nos botoes de variacao */
+  .produto .tamanho,.produto .cor-opcao{height:32px;min-height:32px;padding:0;border-width:1px}
+  .produto .cor-opcao{gap:4px}
+  .variacao-grupo{gap:4px}
+  .produto-corpo{gap:5px}
+  /* Botao + Carrinho com height menor */
+  .produto .botao-adicionar{height:38px;min-height:38px;padding:0 8px;margin-top:1px}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
