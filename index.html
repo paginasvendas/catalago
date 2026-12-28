@@ -735,6 +735,29 @@
      (caixa completa, depois do Pronto), ele fica verde. So produto
      caixa; camisetas e demais lojas seguem com o botao branco. */
   .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
+  /* ---------- Ajuste v5.2: popout de sabores com respiro igual ----------
+     Pedido do Paulo com print circulando topo e rodape: na hora de
+     escolher o sabor, espaco um pouco maior em cima e o mesmo tamanho
+     embaixo, como um popout de verdade (antes encostava embaixo e o
+     titulo ficava apertado no topo). Carrinho/Finalizar segue ate o
+     topo como na v5.1. */
+  #fundo-sabores{align-items:center;padding:40px 12px}
+  .popout-sabores{border-radius:16px;height:calc(100dvh - 80px);
+    max-height:calc(100dvh - 80px)}
+  /* ---------- Ajuste v5.3: fundo travado atras do popout ----------
+     Pedido do Paulo: com o popout de sabores aberto, o conteudo
+     atras nao rola nem clica ate fechar. Mesmo bloqueio no popout
+     de medidas e no painel do carrinho. A lista do popout e o
+     painel rolam por dentro (overscroll contido); fechar, Pronto
+     ou Esc destrava e volta a posicao onde a pagina estava. */
+  body.fundo-travado{position:fixed;left:0;right:0;width:100%;
+    overflow:hidden;overscroll-behavior:none}
+  body.fundo-travado #whatsapp-flutuante,
+  body.fundo-travado #voltar-topo{display:none !important}
+  #fundo-sabores,#fundo-medidas,#fundo-carrinho{
+    overscroll-behavior:contain;touch-action:none}
+  .lista-sabores-seletor,.popout-medidas,#carrinho{
+    overscroll-behavior:contain;touch-action:pan-y}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -1214,9 +1237,32 @@ function atualizarSeletorSabores() {
     if (busca) { busca.focus(); try { busca.setSelectionRange(cursor, cursor); } catch (e) {} }
   }
 }
+
+/* Trava do fundo (v5.3): contador por painel aberto, para fechar um
+   nao destravar com outro ainda aberto. Guarda a rolagem e devolve
+   a pagina exatamente onde estava ao fechar o ultimo. */
+const paineisAbertos = new Set();
+let rolagemAntesTrava = null;
+function travarFundo(nome) {
+  if (!paineisAbertos.size) {
+    rolagemAntesTrava = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-rolagemAntesTrava) + "px";
+    document.body.classList.add("fundo-travado");
+  }
+  paineisAbertos.add(nome);
+}
+function destravarFundo(nome) {
+  paineisAbertos.delete(nome);
+  if (paineisAbertos.size) return;
+  document.body.classList.remove("fundo-travado");
+  document.body.style.top = "";
+  if (rolagemAntesTrava !== null) window.scrollTo({top:rolagemAntesTrava,behavior:"instant"});
+  rolagemAntesTrava = null;
+}
 function abrirSeletorSabores(produtoId) {
   estado.seletorSaboresProdutoId = produtoId;
   estado.buscaSaboresSeletor = "";
+  travarFundo("sabores");
   $("fundo-sabores").hidden = false;
   atualizarSeletorSabores();
 }
@@ -1225,6 +1271,7 @@ function fecharSeletorSabores() {
   estado.buscaSaboresSeletor = "";
   const fundo = $("fundo-sabores");
   if (fundo) fundo.hidden = true;
+  destravarFundo("sabores");
 }
 function alterarSabor(produtoId, saborId, delta) {
   const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
@@ -1743,10 +1790,11 @@ function abrirPopoutMedidas() {
       "</tbody></table>";
   }
   $("conteudo-medidas").innerHTML = conteudo;
+  travarFundo("medidas");
   $("fundo-medidas").hidden = false;
   $("fechar-medidas").focus();
 }
-function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; }
+function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; destravarFundo("medidas"); }
 function renderizarCapa() {
   const loja = estado.loja;
   document.documentElement.style.setProperty("--cor", corSegura(loja.cor));
@@ -2655,6 +2703,7 @@ function abrirCarrinho() {
   $("aviso-flutuante").classList.remove("visivel");
   $("carrinho").classList.add("aberto");
   document.body.classList.add("carrinho-aberto");
+  travarFundo("carrinho");
   $("fundo-carrinho").hidden = false;
   $("fechar-carrinho").focus();
 }
@@ -2662,6 +2711,7 @@ function fecharCarrinho() {
   $("carrinho").classList.remove("aberto");
   document.body.classList.remove("carrinho-aberto");
   $("fundo-carrinho").hidden = true;
+  destravarFundo("carrinho");
   $("ver-pedido").focus();
 }
 
