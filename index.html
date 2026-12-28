@@ -846,6 +846,11 @@
     border-color:#cbd5e1;color:#1f2430}
   .popout-sabores .sabores-sem-resultado{color:#64748b}
   .botao-pronto-sabores{background:#2563eb;color:#fff}
+  /* ---------- Ajuste v5.9: Pronto na cor principal da loja ----------
+     Pedido do Paulo: o botao Pronto assume a cor principal que o
+     lojista usar; o popout segue branco comercial padrao. Sem cor
+     salva, Pronto fica no azul comercial padrao. */
+  .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -1891,6 +1896,7 @@ function renderizarCapa() {
   const corPrincipal = corSegura(loja.cor, "#111111");
   document.documentElement.style.setProperty("--cor", corPrincipal);
   document.documentElement.style.setProperty("--cor2", corSegura(loja.cor2, corPrincipal));
+  document.documentElement.style.setProperty("--cor-pronto", corSegura(loja.cor, "#2563eb"));
   const metaTema = document.querySelector('meta[name="theme-color"]');
   if (metaTema) metaTema.setAttribute("content", corPrincipal);
   document.title = loja.nome + " — Catálogo";
