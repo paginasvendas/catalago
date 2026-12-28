@@ -2133,7 +2133,7 @@ function htmlSaboresCarrinho(item, indice) {
     return '<div class="carrinho-sabor">' +
       '<div class="carrinho-sabor-info"><div class="carrinho-sabor-nome">' + escapar(escolha.nome) +
       ((escolha.especial || (sabor && sabor.especial)) ? ' <span class="estrela-especial" title="Sabor especial">\u2605</span>' : "") + "</div>" +
-      '<div class="carrinho-sabor-valor">' + escolha.quantidade + "x · " + formatarPreco(valorSabor) + "</div></div>" +
+      "</div>" +
       '<span class="quantidade">' +
         '<button type="button" data-sabor-carrinho-menos="' + indice + '" data-indice-sabor="' + indiceSabor + '" aria-label="Tirar um ' + escapar(escolha.nome) + '"' + (escolha.quantidade <= 1 ? " disabled" : "") + ">−</button>" +
         "<strong>" + escolha.quantidade + "</strong>" +
@@ -2165,8 +2165,7 @@ function htmlSaboresCarrinho(item, indice) {
     }
   }
   return '<div class="item-sabores">' +
-    '<div class="item-sabores-progresso">Sabores: ' + total + " de " + lugares + " doces · até " + maxSabores + " sabores" +
-      (faltam > 0 ? " · faltam " + faltam : "") + "</div>" +
+    '<div class="item-sabores-progresso">' + String(total).padStart(2, "0") + "/" + String(lugares).padStart(2, "0") + " doces</div>" +
     linhas + adicionar + "</div>";
 }
 function renderizarCarrinho() {
