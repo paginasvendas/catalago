@@ -758,6 +758,62 @@
     overscroll-behavior:contain;touch-action:none}
   .lista-sabores-seletor,.popout-medidas,#carrinho{
     overscroll-behavior:contain;touch-action:pan-y}
+  /* ---------- Ajuste v5.5: cores da loja na pagina inteira ----------
+     Pedido do Paulo com prints: mudou as cores no app e a pagina nao
+     carregava (so a faixa). O bloco antigo preto/branco fixava #000
+     em topo, botoes e cards por cima de --cor/--cor2. Agora a cor
+     principal e a de destaque valem em tudo: faixa, capa, botoes do
+     topo (Bandas/Horarios/Medidas/carrinho), chips, cards, preco,
+     barra inferior, carrinho, finalizar, popout de sabores, medidas
+     e rodape. Selo Promocao vermelho, Aberto/Fechado e + Carrinho
+     verde da caixa seguem semanticos. */
+  :root{--cor-botao:var(--cor);
+    --cor-escura:color-mix(in srgb,var(--cor) 84%,#000);
+    --cor2-escura:color-mix(in srgb,var(--cor2) 84%,#000)}
+  #faixa-topo{background:linear-gradient(90deg,var(--cor),var(--cor2))}
+  #capa{background:linear-gradient(135deg,var(--cor-escura),var(--cor2-escura));color:#fff}
+  #nome-loja{color:#fff}
+  #horario-hoje{color:rgba(255,255,255,.94)}
+  #logo-loja{background:#fff;color:var(--cor-escura)}
+  .capa-acoes select,.capa-acoes button{background:var(--cor);color:#fff}
+  #botao-carrinho-topo{background:var(--cor2)}
+  .chip{border-color:var(--cor);color:var(--cor-escura)}
+  .chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+  .chip.subcategoria.ativa{background:var(--cor2);border-color:var(--cor2)}
+  #marcas .chip,#categorias.com-imagem .chip{color:var(--cor-escura)}
+  #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{background:transparent;color:var(--cor-escura)}
+  #banners-pontos button.ativo::before{background:var(--cor)}
+  .marcas-seta,.categorias-seta,#voltar-topo{background:var(--cor)}
+  .produto{background:linear-gradient(160deg,var(--cor-escura),var(--cor2-escura));color:#fff}
+  .produto .preco{color:color-mix(in srgb,var(--cor2) 32%,#fff)}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{background:#fff;color:var(--cor-escura)}
+  .produto .botao-adicionar{background:#fff;color:var(--cor-escura)}
+  .botao-escolher-sabores{background:#fff;color:var(--cor-escura);border-color:#fff}
+  .selo-produto{background:var(--cor2)}
+  .selo-produto.promo{background:var(--promo)}
+  .selo-produto.esgotado{background:#fff;color:var(--vermelho)}
+  #ver-pedido{background:var(--cor)}
+  #barra-total{color:var(--cor-escura)}
+  .linha-total strong{color:var(--cor-escura)}
+  #finalizar-compra{background:var(--cor)}
+  #enviar-pedido{background:#128c4b}
+  .pix-caixa{border-color:var(--cor)}
+  .pix-caixa button{background:var(--cor)}
+  .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
+  .novo-sabor button{background:var(--cor);border-color:var(--cor)}
+  .quantidade button{color:var(--cor-escura)}
+  .popout-sabores{background:linear-gradient(165deg,color-mix(in srgb,var(--cor) 76%,#000),color-mix(in srgb,var(--cor2) 76%,#000));color:#fff}
+  #fechar-sabores{background:rgba(255,255,255,.18);color:#fff}
+  .busca-sabores{border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.28)}
+  .sabor-foto-vazia{background:rgba(255,255,255,.2)}
+  .sabor-qtd button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65)}
+  .botao-pronto-sabores{background:var(--cor2);color:#fff}
+  .tabela-medidas th{background:var(--cor)}
+  #rodape{border-top:3px solid var(--cor)}
+  .rodape-interna h4{color:var(--cor-escura)}
+  .rodape-interna a{color:var(--cor-escura)}
+  .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
+  #aviso-flutuante{background:var(--cor-escura)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -1797,10 +1853,14 @@ function abrirPopoutMedidas() {
 function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; destravarFundo("medidas"); }
 function renderizarCapa() {
   const loja = estado.loja;
-  document.documentElement.style.setProperty("--cor", corSegura(loja.cor));
-  document.documentElement.style.setProperty("--cor2", corSegura(loja.cor2, "#111827"));
+  /* Sem cor salva, mantem o preto atual da pagina (nao inventa cor);
+     sem cor2 (servidor sem o SQL novo), o destaque acompanha a
+     principal, que ja reflete sozinha. */
+  const corPrincipal = corSegura(loja.cor, "#111111");
+  document.documentElement.style.setProperty("--cor", corPrincipal);
+  document.documentElement.style.setProperty("--cor2", corSegura(loja.cor2, corPrincipal));
   const metaTema = document.querySelector('meta[name="theme-color"]');
-  if (metaTema) metaTema.setAttribute("content", corSegura(loja.cor));
+  if (metaTema) metaTema.setAttribute("content", corPrincipal);
   document.title = loja.nome + " — Catálogo";
 
   const faixa = $("faixa-topo");
@@ -1929,7 +1989,7 @@ function renderizarBanners() {
       return '<div class="banner"><img src="' + escapar(imagem) + '" alt=""></div>';
     }
     const cores = Array.isArray(banner.cores) && banner.cores.length === 2
-      ? banner.cores : [corSegura(estado.loja.cor), "#111827"];
+      ? banner.cores : [corSegura(estado.loja.cor, "#111111"), corSegura(estado.loja.cor2, corSegura(estado.loja.cor, "#111111"))];
     return '<div class="banner"><div class="banner-arte" style="background:linear-gradient(120deg,' +
       escapar(corSegura(cores[0])) + "," + escapar(corSegura(cores[1])) + ')">' +
       "<strong>" + escapar(banner.titulo || estado.loja.nome) + "</strong>" +
@@ -2069,7 +2129,7 @@ function htmlFoto(produto) {
       '" alt="' + escapar(produto.nome) + '" loading="lazy">';
   }
   const cores = Array.isArray(produto.cores) && produto.cores.length === 2
-    ? produto.cores : [corSegura(estado.loja && estado.loja.cor), "#111827"];
+    ? produto.cores : [corSegura(estado.loja && estado.loja.cor, "#111111"), corSegura(estado.loja && estado.loja.cor2, corSegura(estado.loja && estado.loja.cor, "#111111"))];
   const inicial = String(produto.nome || "?").trim().charAt(0).toUpperCase() || "?";
   return '<div class="foto-inicial" aria-hidden="true" style="background:linear-gradient(135deg,' +
     escapar(corSegura(cores[0])) + "," + escapar(corSegura(cores[1])) + ')"><span>' +
@@ -2161,7 +2221,7 @@ function renderizarProdutos() {
         (semEstoque ? " disabled" : "") + ">" + (semEstoque ? "Esgotado" : "+ Carrinho") + "</button>"
       : "";
     return '<article class="produto' + (produto.tipo==='caixa' ? ' produto-caixa' : '') + '">' +
-      (selo ? '<span class="selo-produto' + (selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
+      (selo ? '<span class="selo-produto' + (promo ? " promo" : selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
       (semEstoque ? '<span class="selo-produto esgotado">Esgotado</span>' : "") +
       '<div class="produto-foto">' + htmlFoto(produto) +
         miniaturas +
