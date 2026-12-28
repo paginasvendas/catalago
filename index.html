@@ -727,6 +727,11 @@
     body.carrinho-aberto #voltar-topo{display:none !important}
     #rodape{padding-bottom:118px}
   }
+  /* ---------- Ajuste v4.9: + Carrinho verde na caixa de sabores ----------
+     Pedido do Paulo na Bom Doce: quando o botao + Carrinho aparece
+     (caixa completa, depois do Pronto), ele fica verde. So produto
+     caixa; camisetas e demais lojas seguem com o botao branco. */
+  .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
