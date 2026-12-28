@@ -1354,9 +1354,18 @@ function minutos(horario) {
   const h = Number(partes[0]), m = Number(partes[1]);
   return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
 }
+/* Aceita o formato do app {abre,fecha,fechado} e o antigo
+   {inicio,fim,aberto}; dia sem registro = fechado. */
+function horarioDoDia(loja, chave) {
+  const horarios = (loja && loja.horarios) || {};
+  const x = horarios[chave];
+  if (!x || typeof x !== "object") return null;
+  return { abre: String(x.abre || x.inicio || ""), fecha: String(x.fecha || x.fim || ""),
+    fechado: x.fechado !== undefined ? !!x.fechado : (x.aberto !== undefined ? !x.aberto : false) };
+}
 function situacaoHoje(loja) {
   const horarios = (loja && loja.horarios) || {};
-  const hoje = horarios[CHAVES_DIA[new Date().getDay()]];
+  const hoje = horarioDoDia(loja, CHAVES_DIA[new Date().getDay()]);
   if (!hoje || hoje.fechado) return { aberto: false, texto: "Hoje fechado" };
   const abre = minutos(hoje.abre), fecha = minutos(hoje.fecha);
   if (abre === null || fecha === null) return { aberto: false, texto: "" };
@@ -1421,7 +1430,7 @@ function gerarHorariosAgendamento() {
   const opcoes = [];
   for (let d = 0; d < 14 && opcoes.length < 60; d++) {
     const dia = new Date(limite.getFullYear(), limite.getMonth(), limite.getDate() + d);
-    const cfg = horarios[CHAVES_DIA[dia.getDay()]];
+    const cfg = horarioDoDia(estado.loja, CHAVES_DIA[dia.getDay()]);
     if (!cfg || cfg.fechado) continue;
     const abre = minutos(cfg.abre), fecha = minutos(cfg.fecha);
     if (abre === null || fecha === null || fecha <= abre) continue;
@@ -1695,14 +1704,18 @@ function renderizarCapa() {
   $("selo-status-texto").textContent = situacao.aberto ? "Aberto agora" : "Fechado";
   $("horario-hoje").textContent = situacao.texto;
   const medidasUrl = urlSegura(loja.medidas_url);
-  /* Ajustes v3.7 so para loja de roupas. A RPC catalogo_publico ainda
-     nao devolve o ramo, entao a tabela de medidas presente e o sinal
-     de roupas; se um dia o ramo vier, ele tambem vale. */
+  /* Tabela de medidas so para vestuario (roupas/calcados). Ramo
+     conhecido sem medida (doces/comidas e demais) esconde o botao
+     mesmo se houver tabela gravada. Loja antiga sem ramo (camisetas
+     importadas) mantem pelo slug/tabela presente. */
   const valoresMedidas = normalizarMedidasValores(loja);
-  const ehRoupas = String(loja.ramo || "") === "roupas" || !!medidasUrl || !!valoresMedidas.length;
+  const ramo = String(loja.ramo || "");
+  const ramoTemMedidas = ramo === "roupas" || ramo === "calcados" ||
+    (!ramo && (loja.slug === "camisetas-de-bandas" || !!medidasUrl || !!valoresMedidas.length));
+  const ehRoupas = ramo === "roupas" || (!ramo && loja.slug === "camisetas-de-bandas");
   document.body.classList.toggle("loja-roupas", ehRoupas);
   const botaoMedidas = $("botao-medidas");
-  botaoMedidas.hidden = !(medidasUrl || valoresMedidas.length);
+  botaoMedidas.hidden = !(ramoTemMedidas && (medidasUrl || valoresMedidas.length));
   botaoMedidas.onclick = abrirPopoutMedidas;
   const rotuloFiltro = loja.rotulo_filtro || "Marcas";
   $("rotulo-marcas").textContent = rotuloFiltro;
@@ -2866,9 +2879,9 @@ function ligarEventos() {
     const nomes = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
     const horarios = (estado.loja && estado.loja.horarios) || {};
     popup.innerHTML = "<h3>Horários</h3>" + nomes.map((nome, i) => {
-      const h = horarios[CHAVES_DIA[i]];
+      const h = horarioDoDia(estado.loja, CHAVES_DIA[i]);
       return "<div style='display:flex;justify-content:space-between;max-width:420px;padding:4px 0;border-bottom:1px solid #eee'><span>" +
-        nome + "</span><span>" + (!h || h.fechado ? "Fechado" : h.abre + " - " + (h.fecha || h.fim)) + "</span></div>";
+        nome + "</span><span>" + (!h || h.fechado ? "Fechado" : h.abre + " - " + h.fecha) + "</span></div>";
     }).join("");
     popup.hidden = !popup.hidden;
   });
