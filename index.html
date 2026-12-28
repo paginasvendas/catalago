@@ -689,11 +689,7 @@
   .tabela-medidas th small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
   .tabela-medidas td:first-child,.tabela-medidas th:first-child{text-align:left;font-weight:800}
   .tabela-medidas tbody tr:nth-child(even){background:#f6f6f8}
-  /* ---------- Ajustes v4.0: sabores compactos p/ muitos sabores ---------- */
-  .sabores-resumo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-  .sabor-chip{border:1px solid #444;background:#1c1c22;color:#fff;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.88rem;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .sabor-chip b{color:#fda4af}
-  .sabores-vazio{color:#bbb;font-size:.92rem;margin:8px 0}
+  /* ---------- Ajustes v4.0/v4.1: sabores compactos p/ muitos sabores ---------- */
   .botao-escolher-sabores{width:100%;min-height:42px;border:1.5px solid #fff;background:#fff;color:#000;border-radius:9px;font-weight:800;cursor:pointer;padding:8px}
   #fundo-sabores{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px}
   #fundo-sabores[hidden]{display:none}
@@ -1994,21 +1990,18 @@ function renderizarProdutos() {
         ).join("") + "</div>"
       : "";
 
-    const escolhidosSabores = produto.tipo === "caixa"
-      ? saboresDaLoja().filter((sabor) => Number(escolhaSabores(produto)[sabor.id] || 0) > 0)
-      : [];
     const totalSaboresCard = produto.tipo === "caixa" ? totalEscolhaSabores(produto) : 0;
+    const caixaCompleta = produto.tipo === "caixa" && totalSaboresCard >= Number(produto.lugares);
     const grupoSabores = produto.tipo === "caixa"
       ? '<div class="sabores-caixa" data-sabores="' + escapar(produto.id) + '">' +
         '<div class="sabores-progresso">Escolha os sabores: ' + totalSaboresCard + " de " + produto.lugares + " doces \u00b7 at\u00e9 " + produto.max_sabores + " sabores</div>" +
-        (escolhidosSabores.length
-          ? '<div class="sabores-resumo">' + escolhidosSabores.map((sabor) =>
-              '<button type="button" class="sabor-chip" data-abrir-sabores="' + escapar(produto.id) + '">' +
-              escapar(sabor.nome) + " <b>\u00d7" + Number(escolhaSabores(produto)[sabor.id] || 0) + "</b></button>").join("") + "</div>"
-          : '<div class="sabores-vazio">Nenhum sabor escolhido ainda.</div>') +
         '<button type="button" class="botao-escolher-sabores" data-abrir-sabores="' + escapar(produto.id) + '">' +
-          (totalSaboresCard === 0 ? "Escolher sabores" : totalSaboresCard < Number(produto.lugares) ? "Continuar escolhendo sabores" : "Trocar sabores") +
+          (totalSaboresCard === 0 ? "Escolher sabores" : !caixaCompleta ? "Continuar escolhendo sabores" : "Trocar sabores") +
         "</button></div>"
+      : "";
+    const botaoAdicionar = produto.tipo !== "caixa" || caixaCompleta
+      ? '<button type="button" class="botao-adicionar" data-adicionar="' + escapar(produto.id) + '"' +
+        (semEstoque ? " disabled" : "") + ">" + (semEstoque ? "Esgotado" : "+ Carrinho") + "</button>"
       : "";
     return '<article class="produto' + (produto.tipo==='caixa' ? ' produto-caixa' : '') + '">' +
       (selo ? '<span class="selo-produto' + (selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
@@ -2027,8 +2020,7 @@ function renderizarProdutos() {
         grupoTamanhos +
         grupoCores +
         grupoSabores +
-        '<button type="button" class="botao-adicionar" data-adicionar="' + escapar(produto.id) + '"' +
-          (semEstoque ? " disabled" : "") + ">" + (semEstoque ? "Esgotado" : produto.tipo === "caixa" && totalEscolhaSabores(produto) < Number(produto.lugares) ? "Escolha os sabores (" + totalEscolhaSabores(produto) + "/" + produto.lugares + ")" : "+ Carrinho") + "</button>" +
+        botaoAdicionar +
       "</div></article>";
   }).join("");
 }
