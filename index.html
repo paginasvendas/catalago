@@ -2396,7 +2396,9 @@ function adicionarAoCarrinho(produtoId, tamanho, qtd) {
     });
     estado.saboresSelecionados[produto.id] = {};
     renderizarCarrinho(); renderizarProdutos();
-    mostrarAviso("Caixa adicionada ao carrinho.");
+    /* Pedido do Paulo na Bom Doce: depois de escolher os sabores e
+       adicionar ao carrinho, ja abre o painel do carrinho. */
+    abrirCarrinho();
     return true;
   }
 
