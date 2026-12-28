@@ -814,6 +814,23 @@
   .rodape-interna a{color:var(--cor-escura)}
   .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
   #aviso-flutuante{background:var(--cor-escura)}
+  /* ---------- Ajuste v5.6: popout de sabores sem linhas ----------
+     Print do Paulo com linhas azuis sobre as divisorias do popout
+     colorido: remover a linha sob o titulo/legenda, entre os
+     sabores e acima do progresso/Pronto. Espacamento limpo,
+     cores da loja mantidas. */
+  .lista-sabores-seletor .sabor-linha{border-top:none}
+  .popout-sabores-rodape{border-top:none}
+  /* ---------- Ajuste v5.7: popout de sabores em cor padrao ----------
+     Pedido do Paulo: "O popout quero numa cor padrao". O popout de
+     sabores volta ao preto/branco de antes das cores da loja;
+     o resto da pagina segue nas cores escolhidas. */
+  .popout-sabores{background:#111;color:#fff}
+  #fechar-sabores{background:#26262e;color:#fff}
+  .busca-sabores{border-color:#444;background:#1c1c22;color:#fff}
+  .popout-sabores .sabor-foto-vazia{background:#333;color:#fff}
+  .popout-sabores .sabor-qtd button{background:#000;border-color:#fff;color:#fff}
+  .botao-pronto-sabores{background:#fff;color:#000}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
