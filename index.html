@@ -9,6 +9,7 @@
 <style>
   :root{
     --cor:#6d28d9;
+    --cor2:#111827;
     --cor-botao:color-mix(in srgb, var(--cor) 62%, #111827);
     --cor-clara:color-mix(in srgb, var(--cor) 12%, #ffffff);
     --texto:#172033;
@@ -41,7 +42,7 @@
 
   /* ---------- Faixa do topo ---------- */
   #faixa-topo{
-    background:#111827;color:#fff;text-align:center;
+    background:var(--cor2);color:#fff;text-align:center;
     font-size:.85rem;font-weight:600;line-height:1.35;
     padding:9px 16px;
   }
@@ -51,8 +52,8 @@
     background:
       radial-gradient(560px 260px at 88% -40%, rgba(255,255,255,.28), transparent 60%),
       linear-gradient(135deg,
-        color-mix(in srgb, var(--cor) 58%, #0b1020),
-        color-mix(in srgb, var(--cor) 82%, #0b1020));
+        color-mix(in srgb, var(--cor) 82%, #0b1020),
+        color-mix(in srgb, var(--cor2) 82%, #0b1020));
     color:#fff;
   }
   .capa-interna{
@@ -418,7 +419,7 @@
   }
   /* ---------- Fiel a pagina atual da loja (preto/branco) ---------- */
   body{font-family:Arial,sans-serif;background:#fff;color:#000}
-  #faixa-topo{background:#000;color:#fff;height:35px;display:flex;align-items:center;overflow:hidden;font-weight:700;font-size:.92rem}
+  #faixa-topo{background:var(--cor2);color:#fff;height:35px;display:flex;align-items:center;overflow:hidden;font-weight:700;font-size:.92rem}
   #faixa-topo[hidden]{display:none}
   .faixa-rolando{display:inline-flex;gap:18px;white-space:nowrap;padding-left:18px;animation:faixaRola 22s linear infinite}
   @keyframes faixaRola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -697,15 +698,16 @@
   .botao-escolher-sabores{width:100%;min-height:42px;border:1.5px solid #fff;background:#fff;color:#000;border-radius:9px;font-weight:800;cursor:pointer;padding:8px}
   .estrela-especial{color:#f59e0b;font-weight:800}
   .legenda-sabores{font-size:.85rem;opacity:.85;margin-top:2px}
-  #fundo-sabores{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+  #fundo-sabores{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 0}
   #fundo-sabores[hidden]{display:none}
-  .popout-sabores{background:#111;color:#fff;border-radius:16px;width:100%;max-width:560px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .popout-sabores{background:#111;color:#fff;border-radius:16px 16px 0 0;width:100%;max-width:560px;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  #conteudo-sabores{flex:1;min-height:0;display:flex;flex-direction:column}
   @media(min-width:700px){#fundo-sabores{align-items:center}}
   .popout-sabores-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .popout-sabores-topo h2{margin:0;font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #fechar-sabores{flex:0 0 40px;width:40px;height:40px;border:none;border-radius:50%;background:#26262e;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer}
   .busca-sabores{width:100%;min-height:44px;border:1.5px solid #444;border-radius:10px;background:#1c1c22;color:#fff;padding:10px 12px;font-size:1rem;margin:12px 0 4px}
-  .lista-sabores-seletor{overflow-y:auto;max-height:46dvh;min-height:0;padding-right:2px}
+  .lista-sabores-seletor{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
   .lista-sabores-seletor .sabor-linha{min-height:54px}
   .lista-sabores-seletor .sabor-linha img,.lista-sabores-seletor .sabor-foto-vazia{width:40px;height:40px;flex-basis:40px}
   .sabores-sem-resultado{color:#bbb;padding:14px 2px;font-weight:650}
@@ -973,7 +975,7 @@ const DADOS_DEMO = {
     logo_url: "",
     medidas_url: "",
     medidas: [],
-    cor: "#6d28d9",
+    cor: "#6d28d9", cor2: "#111827",
     faixa_topo: "Entrega grátis acima de R$ 120,00 • Envio em até 1h • Parcelamos no cartão",
     faixa_textos: ["Entrega grátis acima de R$ 120,00", "Envio em até 1h", "Parcelamos no cartão"],
     endereco: "Rua Demonstração, 100 – Centro",
@@ -1087,9 +1089,9 @@ function urlSegura(url) {
   if (/^https?:\/\//i.test(texto) || /^data:image\//i.test(texto)) return texto;
   return "";
 }
-function corSegura(cor) {
+function corSegura(cor, padrao) {
   const texto = String(cor || "").trim();
-  return /^#[0-9a-fA-F]{3,8}$/.test(texto) ? texto : "#6d28d9";
+  return /^#[0-9a-fA-F]{6}$/.test(texto) ? texto : (padrao || "#6d28d9");
 }
 function precoEfetivo(produto) {
   const promo = Number(produto.preco_promo);
@@ -1747,6 +1749,7 @@ function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; }
 function renderizarCapa() {
   const loja = estado.loja;
   document.documentElement.style.setProperty("--cor", corSegura(loja.cor));
+  document.documentElement.style.setProperty("--cor2", corSegura(loja.cor2, "#111827"));
   const metaTema = document.querySelector('meta[name="theme-color"]');
   if (metaTema) metaTema.setAttribute("content", corSegura(loja.cor));
   document.title = loja.nome + " — Catálogo";
