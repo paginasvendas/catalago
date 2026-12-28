@@ -831,6 +831,21 @@
   .popout-sabores .sabor-foto-vazia{background:#333;color:#fff}
   .popout-sabores .sabor-qtd button{background:#000;border-color:#fff;color:#fff}
   .botao-pronto-sabores{background:#fff;color:#000}
+  /* ---------- Ajuste v5.8: popout em cor comercial clara ----------
+     Pedido do Paulo: carregou preto; quer uma cor comercial que
+     combine com o fundo branco da loja e das outras futuras lojas.
+     Popout branco/claro padrao para qualquer loja, texto escuro,
+     seletores e Pronto em azul comercial neutro; o resto da pagina
+     segue nas cores escolhidas da loja. */
+  .popout-sabores{background:#fff;color:#1f2430;
+    box-shadow:0 18px 50px rgba(15,23,42,.28)}
+  #fechar-sabores{background:#eef2f7;color:#334155}
+  .busca-sabores{border-color:#d7dee8;background:#f6f8fb;color:#1f2430}
+  .popout-sabores .sabor-foto-vazia{background:#e8eef6;color:#2563eb}
+  .popout-sabores .sabor-qtd button{background:#fff;
+    border-color:#cbd5e1;color:#1f2430}
+  .popout-sabores .sabores-sem-resultado{color:#64748b}
+  .botao-pronto-sabores{background:#2563eb;color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
