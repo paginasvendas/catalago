@@ -689,6 +689,30 @@
   .tabela-medidas th small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
   .tabela-medidas td:first-child,.tabela-medidas th:first-child{text-align:left;font-weight:800}
   .tabela-medidas tbody tr:nth-child(even){background:#f6f6f8}
+  /* ---------- Ajustes v4.0: sabores compactos p/ muitos sabores ---------- */
+  .sabores-resumo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .sabor-chip{border:1px solid #444;background:#1c1c22;color:#fff;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.88rem;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sabor-chip b{color:#fda4af}
+  .sabores-vazio{color:#bbb;font-size:.92rem;margin:8px 0}
+  .botao-escolher-sabores{width:100%;min-height:42px;border:1.5px solid #fff;background:#fff;color:#000;border-radius:9px;font-weight:800;cursor:pointer;padding:8px}
+  #fundo-sabores{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+  #fundo-sabores[hidden]{display:none}
+  .popout-sabores{background:#111;color:#fff;border-radius:16px;width:100%;max-width:560px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  @media(min-width:700px){#fundo-sabores{align-items:center}}
+  .popout-sabores-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .popout-sabores-topo h2{margin:0;font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #fechar-sabores{flex:0 0 40px;width:40px;height:40px;border:none;border-radius:50%;background:#26262e;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer}
+  .busca-sabores{width:100%;min-height:44px;border:1.5px solid #444;border-radius:10px;background:#1c1c22;color:#fff;padding:10px 12px;font-size:1rem;margin:12px 0 4px}
+  .lista-sabores-seletor{overflow-y:auto;max-height:46dvh;min-height:0;padding-right:2px}
+  .lista-sabores-seletor .sabor-linha{min-height:54px}
+  .lista-sabores-seletor .sabor-linha img,.lista-sabores-seletor .sabor-foto-vazia{width:40px;height:40px;flex-basis:40px}
+  .sabores-sem-resultado{color:#bbb;padding:14px 2px;font-weight:650}
+  .popout-sabores-rodape{border-top:1px solid #333;padding-top:12px;margin-top:8px}
+  .popout-sabores-rodape .sabores-progresso{margin-bottom:10px}
+  .botao-pronto-sabores{width:100%;min-height:46px;border:none;border-radius:10px;background:#fff;color:#000;font-weight:850;cursor:pointer}
+  .novos-sabores-lista{max-height:260px;overflow-y:auto}
+  .busca-novos-sabores{width:100%;min-height:42px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;color:#000;padding:9px 11px;font-size:1rem;margin-top:10px}
+  .novos-sabores .sabores-sem-resultado{color:#555}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -727,6 +751,16 @@
       <button id="fechar-medidas" type="button" aria-label="Fechar">&times;</button>
     </div>
     <div id="conteudo-medidas"></div>
+  </div>
+</div>
+
+<div id="fundo-sabores" hidden>
+  <div class="popout-sabores" role="dialog" aria-modal="true" aria-labelledby="titulo-sabores">
+    <div class="popout-sabores-topo">
+      <h2 id="titulo-sabores">Escolha os sabores</h2>
+      <button id="fechar-sabores" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="conteudo-sabores"></div>
   </div>
 </div>
 
@@ -1011,6 +1045,8 @@ const estado = {
   coresSelecionadas: {},
   selecoes: {},
   saboresSelecionados: {},
+  seletorSaboresProdutoId: null,
+  buscaSaboresSeletor: "",
   fotosSelecionadas: {},
   cliente: { nome: "", telefone: "", observacao: "", entrega: "retirada", rua: "", numero: "", bairro: "", agendamento: "", pagamento: "" },
   total: 0,
@@ -1064,6 +1100,70 @@ function saborEsgotado(sabor) { return sabor.estoque !== null && sabor.estoque !
 function escolhaSabores(produto) { return estado.saboresSelecionados[produto.id] || {}; }
 function totalEscolhaSabores(produto) { return Object.values(escolhaSabores(produto)).reduce((a, q) => a + Number(q || 0), 0); }
 function saboresDistintosEscolhidos(produto) { return Object.values(escolhaSabores(produto)).filter((q) => Number(q) > 0).length; }
+function textoBuscaSabor(texto) {
+  return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+function htmlLinhaSaborSeletor(produto, sabor) {
+  const qtdSabor = Number(escolhaSabores(produto)[sabor.id] || 0);
+  const esgot = saborEsgotado(sabor);
+  const completo = totalEscolhaSabores(produto) >= Number(produto.lugares);
+  const limiteDistintos = qtdSabor === 0 && saboresDistintosEscolhidos(produto) >= Number(produto.max_sabores);
+  return '<div class="sabor-linha" data-busca-sabor="' + escapar(textoBuscaSabor(sabor.nome)) + '">' +
+    (urlSegura(sabor.foto_url) ? '<img src="' + escapar(urlSegura(sabor.foto_url)) + '" alt="">' : '<span class="sabor-foto-vazia" aria-hidden="true">' + escapar(String(sabor.nome || "?").trim().charAt(0).toUpperCase() || "?") + "</span>") +
+    '<span class="sabor-nome">' + escapar(sabor.nome) + (esgot ? "<small>Esgotado</small>" : "") + "</span>" +
+    '<span class="sabor-qtd">' +
+      '<button type="button" data-sabor-menos="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Tirar um ' + escapar(sabor.nome) + '"' + (qtdSabor <= 0 ? " disabled" : "") + ">\u2212</button>" +
+      "<strong>" + qtdSabor + "</strong>" +
+      '<button type="button" data-sabor-mais="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Adicionar um ' + escapar(sabor.nome) + '"' + (esgot || completo || limiteDistintos ? " disabled" : "") + ">+</button>" +
+    "</span></div>";
+}
+function htmlSeletorSabores(produto) {
+  const sabores = saboresDaLoja();
+  const busca = textoBuscaSabor(estado.buscaSaboresSeletor);
+  const visiveis = sabores.filter((sabor) => !busca || textoBuscaSabor(sabor.nome).includes(busca));
+  return (sabores.length > 6
+      ? '<input class="busca-sabores" id="busca-sabores-seletor" type="search" placeholder="Buscar sabor" aria-label="Buscar sabor" value="' + escapar(estado.buscaSaboresSeletor || "") + '">'
+      : "") +
+    '<div class="lista-sabores-seletor" id="lista-sabores-seletor">' +
+      visiveis.map((sabor) => htmlLinhaSaborSeletor(produto, sabor)).join("") +
+      (visiveis.length ? "" : '<div class="sabores-sem-resultado">Nenhum sabor com esse nome.</div>') +
+    "</div>" +
+    '<div class="popout-sabores-rodape">' +
+      '<div class="sabores-progresso">' + totalEscolhaSabores(produto) + " de " + produto.lugares + " doces \u00b7 at\u00e9 " + produto.max_sabores + " sabores</div>" +
+      '<button type="button" class="botao-pronto-sabores" id="pronto-sabores">Pronto</button>' +
+    "</div>";
+}
+function atualizarSeletorSabores() {
+  const fundo = $("fundo-sabores");
+  if (!fundo || fundo.hidden || !estado.seletorSaboresProdutoId) return;
+  const produto = estado.produtos.find((p) => String(p.id) === String(estado.seletorSaboresProdutoId));
+  if (!produto) { fecharSeletorSabores(); return; }
+  const listaAntes = $("lista-sabores-seletor");
+  const rolagem = listaAntes ? listaAntes.scrollTop : 0;
+  const buscaAntes = $("busca-sabores-seletor");
+  const focado = document.activeElement === buscaAntes;
+  const cursor = focado ? buscaAntes.selectionStart : null;
+  $("titulo-sabores").textContent = produto.nome;
+  $("conteudo-sabores").innerHTML = htmlSeletorSabores(produto);
+  const lista = $("lista-sabores-seletor");
+  if (lista) lista.scrollTop = rolagem;
+  if (focado) {
+    const busca = $("busca-sabores-seletor");
+    if (busca) { busca.focus(); try { busca.setSelectionRange(cursor, cursor); } catch (e) {} }
+  }
+}
+function abrirSeletorSabores(produtoId) {
+  estado.seletorSaboresProdutoId = produtoId;
+  estado.buscaSaboresSeletor = "";
+  $("fundo-sabores").hidden = false;
+  atualizarSeletorSabores();
+}
+function fecharSeletorSabores() {
+  estado.seletorSaboresProdutoId = null;
+  estado.buscaSaboresSeletor = "";
+  const fundo = $("fundo-sabores");
+  if (fundo) fundo.hidden = true;
+}
 function alterarSabor(produtoId, saborId, delta) {
   const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
   const sabor = saboresDaLoja().find((x) => String(x.id) === String(saborId));
@@ -1081,6 +1181,7 @@ function alterarSabor(produtoId, saborId, delta) {
   if (nova === 0) delete escolha[saborId]; else escolha[saborId] = nova;
   estado.saboresSelecionados[produto.id] = escolha;
   renderizarProdutos();
+  atualizarSeletorSabores();
   return true;
 }
 function esgotado(produto) {
@@ -1893,25 +1994,21 @@ function renderizarProdutos() {
         ).join("") + "</div>"
       : "";
 
+    const escolhidosSabores = produto.tipo === "caixa"
+      ? saboresDaLoja().filter((sabor) => Number(escolhaSabores(produto)[sabor.id] || 0) > 0)
+      : [];
+    const totalSaboresCard = produto.tipo === "caixa" ? totalEscolhaSabores(produto) : 0;
     const grupoSabores = produto.tipo === "caixa"
       ? '<div class="sabores-caixa" data-sabores="' + escapar(produto.id) + '">' +
-        '<div class="sabores-progresso">Escolha os sabores: ' + totalEscolhaSabores(produto) + " de " + produto.lugares + " doces · até " + produto.max_sabores + " sabores</div>" +
-        saboresDaLoja().map((sabor) => {
-          const qtdSabor = Number(escolhaSabores(produto)[sabor.id] || 0);
-          const esgot = saborEsgotado(sabor);
-          const completo = totalEscolhaSabores(produto) >= Number(produto.lugares);
-          const limiteDistintos = qtdSabor === 0 && saboresDistintosEscolhidos(produto) >= Number(produto.max_sabores);
-          return '<div class="sabor-linha">' +
-            (urlSegura(sabor.foto_url) ? '<img src="' + escapar(urlSegura(sabor.foto_url)) + '" alt="">' : '<span class="sabor-foto-vazia" aria-hidden="true">' + escapar(String(sabor.nome || "?").trim().charAt(0).toUpperCase() || "?") + "</span>") +
-            '<span class="sabor-nome">' + escapar(sabor.nome) +
-              (esgot ? "<small>Esgotado</small>" : "") +
-            "</span>" +
-            '<span class="sabor-qtd">' +
-              '<button type="button" data-sabor-menos="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Tirar um ' + escapar(sabor.nome) + '"' + (qtdSabor <= 0 ? " disabled" : "") + ">−</button>" +
-              "<strong>" + qtdSabor + "</strong>" +
-              '<button type="button" data-sabor-mais="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Adicionar um ' + escapar(sabor.nome) + '"' + (esgot || completo || limiteDistintos ? " disabled" : "") + ">+</button>" +
-            "</span></div>";
-        }).join("") + "</div>"
+        '<div class="sabores-progresso">Escolha os sabores: ' + totalSaboresCard + " de " + produto.lugares + " doces \u00b7 at\u00e9 " + produto.max_sabores + " sabores</div>" +
+        (escolhidosSabores.length
+          ? '<div class="sabores-resumo">' + escolhidosSabores.map((sabor) =>
+              '<button type="button" class="sabor-chip" data-abrir-sabores="' + escapar(produto.id) + '">' +
+              escapar(sabor.nome) + " <b>\u00d7" + Number(escolhaSabores(produto)[sabor.id] || 0) + "</b></button>").join("") + "</div>"
+          : '<div class="sabores-vazio">Nenhum sabor escolhido ainda.</div>') +
+        '<button type="button" class="botao-escolher-sabores" data-abrir-sabores="' + escapar(produto.id) + '">' +
+          (totalSaboresCard === 0 ? "Escolher sabores" : totalSaboresCard < Number(produto.lugares) ? "Continuar escolhendo sabores" : "Trocar sabores") +
+        "</button></div>"
       : "";
     return '<article class="produto' + (produto.tipo==='caixa' ? ' produto-caixa' : '') + '">' +
       (selo ? '<span class="selo-produto' + (selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
@@ -2005,14 +2102,17 @@ function htmlSaboresCarrinho(item, indice) {
       const escolhidos = new Set((item.sabores || []).map((x) => String(x.sabor_id)));
       const limiteDistintos = (item.sabores || []).length >= maxSabores;
       const disponiveis = saboresDaLoja().filter((sabor) => !escolhidos.has(String(sabor.id)));
-      adicionar += '<div class="novos-sabores">' + (disponiveis.length ? disponiveis.map((sabor) => {
+      adicionar += '<div class="novos-sabores">' +
+        (disponiveis.length > 6 ? '<input class="busca-novos-sabores" type="search" placeholder="Buscar sabor" aria-label="Buscar sabor" data-busca-novos-sabores="' + indice + '">' : "") +
+        '<div class="novos-sabores-lista">' + (disponiveis.length ? disponiveis.map((sabor) => {
         const semEstoque = saborEsgotado(sabor) ||
           (sabor.estoque !== null && sabor.estoque !== undefined && item.qtd > Number(sabor.estoque));
-        return '<div class="novo-sabor"><span class="novo-sabor-nome">' + escapar(sabor.nome) +
+        return '<div class="novo-sabor" data-busca-sabor="' + escapar(textoBuscaSabor(sabor.nome)) + '"><span class="novo-sabor-nome">' + escapar(sabor.nome) +
           (saborEsgotado(sabor) ? "<small>Esgotado</small>" : "") +
           '</span><button type="button" data-novo-sabor="' + indice + '" data-sabor-id="' + escapar(sabor.id) + '" aria-label="Adicionar sabor ' + escapar(sabor.nome) + '"' +
           (limiteDistintos || semEstoque ? " disabled" : "") + ">+</button></div>";
-      }).join("") : '<div class="novo-sabor"><span class="novo-sabor-nome">Nenhum outro sabor disponível</span></div>') + "</div>";
+      }).join("") : '<div class="novo-sabor"><span class="novo-sabor-nome">Nenhum outro sabor disponível</span></div>') +
+        '<div class="sabores-sem-resultado" data-sem-resultado-sabores hidden>Nenhum sabor com esse nome.</div></div></div>';
     }
   }
   return '<div class="item-sabores">' +
@@ -2568,8 +2668,34 @@ function ligarEventos() {
       renderizarProdutos();
       return;
     }
+    const abrirSabores = evento.target.closest("[data-abrir-sabores]");
+    if (abrirSabores) { abrirSeletorSabores(abrirSabores.dataset.abrirSabores); return; }
     const adicionar = evento.target.closest("[data-adicionar]");
     if (adicionar && !adicionar.disabled) adicionarAoCarrinho(adicionar.dataset.adicionar);
+  });
+  $("fechar-sabores").addEventListener("click", fecharSeletorSabores);
+  $("fundo-sabores").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-sabores") || evento.target.closest("#pronto-sabores")) fecharSeletorSabores();
+  });
+  document.addEventListener("input", (evento) => {
+    if (evento.target.id === "busca-sabores-seletor") {
+      estado.buscaSaboresSeletor = evento.target.value;
+      atualizarSeletorSabores();
+      return;
+    }
+    const buscaNovos = evento.target.closest("[data-busca-novos-sabores]");
+    if (buscaNovos) {
+      const termo = textoBuscaSabor(buscaNovos.value);
+      const caixa = buscaNovos.closest(".novos-sabores");
+      let visiveis = 0;
+      caixa.querySelectorAll("[data-busca-sabor]").forEach((linha) => {
+        const mostrar = !termo || linha.dataset.buscaSabor.includes(termo);
+        linha.hidden = !mostrar;
+        if (mostrar) visiveis++;
+      });
+      const vazio = caixa.querySelector("[data-sem-resultado-sabores]");
+      if (vazio) vazio.hidden = visiveis > 0;
+    }
   });
   document.addEventListener("click", (evento) => {
     const mais = evento.target.closest("[data-sabor-mais]");
@@ -2756,6 +2882,7 @@ function ligarEventos() {
     if (evento.target === $("fundo-medidas")) fecharPopoutMedidas();
   });
   document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && !$("fundo-sabores").hidden) fecharSeletorSabores();
     if (evento.key === "Escape" && !$("fundo-medidas").hidden) fecharPopoutMedidas();
     if (evento.key === "Escape" && $("carrinho").classList.contains("aberto")) fecharCarrinho();
   });
