@@ -1104,8 +1104,11 @@ function valoresVariacao(produto, campo) {
   });
   return valores;
 }
-/* Rotulo da variacao por ramo (v4.4): Volume/Peso/Numeracao/Tamanho;
-   Unico/Unidade sem rotulo. Sem ramo, deduz pelo valor. */
+/* Rotulo da variacao por ramo (v4.4, corrigido na v4.8): Volume/Peso/
+   Numeracao/Tamanho; Unico/Unidade sem rotulo. Sem ramo, deduz pelo
+   valor COM numero antes da unidade: a grade de letras P/M/G/GG/XGG
+   nunca vira Peso (o G sozinho nao e grama) nem Volume (L nao e litro).
+   Loja legada das camisetas sem ramo gravado e roupas pelo slug. */
 function rotuloVariacao(valores) {
   const lista = (valores || []).map((v) => String(v || "").trim()).filter(Boolean);
   if (lista.length && lista.every((v) => /^(único|unico|unidade)$/i.test(v))) return "";
@@ -1114,10 +1117,22 @@ function rotuloVariacao(valores) {
   if (ramo === "pet") return "Peso";
   if (ramo === "calcados") return "Numeração";
   if (ramo === "roupas" || ramo === "outro") return "Tamanho";
-  if (lista.some((v) => /\b(ml|l|litros?)\b/i.test(v))) return "Volume";
-  if (lista.some((v) => /\b(kg|g|gramas?)\b/i.test(v))) return "Peso";
+  if (!ramo && estado.loja && estado.loja.slug === "camisetas-de-bandas") return "Tamanho";
+  if (lista.length && lista.every((v) => /^(pp|p|m|g|gg|xg|xgg|xxg|eg|u)$/i.test(v))) return "Tamanho";
+  if (lista.some((v) => /\d\s*(ml|litros?|l)\b/i.test(v))) return "Volume";
+  if (lista.some((v) => /\d\s*(kg|gramas?|g)\b/i.test(v))) return "Peso";
   if (lista.length && lista.every((v) => /^\d{2}$/.test(v))) return "Numeração";
   return "Tamanho";
+}
+/* Banda/marca uma vez so no card (v4.8): se o nome do produto ja traz
+   a banda (ex.: "CAMISETA AC/DC", marca "AC/DC"; "CAMISETA SABBATH",
+   marca "Black Sabbath"), a linha da marca some. */
+function marcaJaNoNome(marca, nome) {
+  const limpar = (t) => normalizar(String(t || "")).replace(/[^a-z0-9]+/g, " ").trim();
+  const m = limpar(marca), n = " " + limpar(nome) + " ";
+  if (!m || !n.trim()) return false;
+  if (n.includes(" " + m + " ")) return true;
+  return m.split(" ").some((parte) => parte.length >= 3 && n.includes(" " + parte + " "));
 }
 function detalheVariacao(tamanho) {
   const valor = String(tamanho || "").trim();
@@ -2024,7 +2039,8 @@ function renderizarProdutos() {
     const semEstoque = esgotado(produto);
     const seloBruto = promo ? "Promoção" : (produto.selo || "");
     const selo = seloBruto === "Mais vendido" ? "+ Vendido" : seloBruto;
-    const marca = marcaDoProduto(produto);
+    const marcaBruta = marcaDoProduto(produto);
+    const marca = marcaJaNoNome(marcaBruta, produto.nome) ? "" : marcaBruta;
     const selecao = estado.selecoes[produto.id] || {};
     const tamanhos = valoresVariacao(produto, "tamanho");
     const cores = valoresVariacao(produto, "cor");
@@ -2224,11 +2240,11 @@ function renderizarCarrinho() {
         '<div class="item-detalhe">' +
           (caixa
             ? escapar(item.descricao || (produto && produto.descricao) || "")
-            : [item.marca_nome || item.marca || "",
+            : [marcaJaNoNome(item.marca_nome || item.marca || "", item.nome) ? "" : (item.marca_nome || item.marca || ""),
                detalheVariacao(item.tamanho),
                item.cor ? "Cor " + item.cor : ""]
                 .filter(Boolean).map(escapar).join(" · ") +
-              ((item.marca_nome || item.marca || item.tamanho || item.cor) ? " · " : "") +
+              (((item.marca_nome || item.marca) && !marcaJaNoNome(item.marca_nome || item.marca || "", item.nome)) || item.tamanho || item.cor ? " · " : "") +
               formatarPreco(item.preco) + " cada") +
         "</div>" +
       "</div>" +
