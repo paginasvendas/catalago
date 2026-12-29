@@ -1154,7 +1154,7 @@
     <form id="formulario-pedido" novalidate hidden>
       <div id="checkout">
       <h2>Finalizar Pedido</h2>
-      <h3>Contato</h3>
+      <h3>Contato:</h3>
       <div class="campo">
         <label for="cliente-nome">Seu nome</label>
         <input id="cliente-nome" type="text" autocomplete="name" placeholder="Digite seu nome" maxlength="80" aria-label="Seu nome">
@@ -1782,10 +1782,9 @@ function opcoesPagamento() {
     opcoes.push({ valor: "Pagamento na entrega (Dinheiro, Cartão)", rotulo: "Pagamento na entrega", detalhe: "Dinheiro, Cartão (Visa, Master, Elo)" });
   else if (pg.cartao_entrega) opcoes.push({ valor: "Cartão na entrega", rotulo: "Cartão na entrega (maquininha)" });
   else if (pg.dinheiro_entrega) opcoes.push({ valor: "Dinheiro na entrega", rotulo: "Dinheiro na entrega" });
-  if (pg.cartao_retirada && pg.dinheiro_retirada)
-    opcoes.push({ valor: "Pagamento na retirada (Dinheiro, Cartão)", rotulo: "Pagamento na retirada", detalhe: "Dinheiro, Cartão (Visa, Master, Elo)" });
-  else if (pg.cartao_retirada) opcoes.push({ valor: "Cartão na retirada", rotulo: "Cartão na retirada" });
-  else if (pg.dinheiro_retirada) opcoes.push({ valor: "Dinheiro na retirada", rotulo: "Dinheiro na retirada" });
+  /* v6.4: Pagamento na retirada removido do checkout a pedido do Paulo;
+     ficam Pix e Pagamento na entrega. Se estava selecionado, o
+     renderizarCheckout volta para a primeira opcao valida. */
   return opcoes;
 }
 function normalizarEntrega(e) {
@@ -2004,8 +2003,8 @@ function renderizarRodape() {
   const pg = normalizarPagamentos(loja.pagamentos);
   const formas = [];
   if (pg.pix.ativo) formas.push("Pix");
-  if (pg.cartao_entrega || pg.cartao_retirada) formas.push("Cartão");
-  if (pg.dinheiro_entrega || pg.dinheiro_retirada) formas.push("Dinheiro");
+  if (pg.cartao_entrega) formas.push("Cartão");
+  if (pg.dinheiro_entrega) formas.push("Dinheiro");
   $("rodape-contato").innerHTML = numero
     ? '<a href="https://wa.me/' + numero + '" target="_blank" rel="noopener">' +
       escapar(mascararTelefone(numero.replace(/^55/, ""))) + "</a>" : "";
