@@ -920,6 +920,41 @@
   .pix-caixa button{flex:0 0 auto;margin-top:0;min-height:44px;
     background:var(--cor);color:#fff;padding:10px 18px}
   .pix-aviso{flex:1 1 100%;margin-top:0}
+  /* ---------- Ajuste v6.2: busca acima dos banners e textos padrao ----------
+     Prints do Paulo: barra de busca acima dos banners; remover linha
+     de confianca, Ordenar/Promocoes e Total geral duplicado; titulos
+     Carrinho/Finalizar Pedido sem X e sem background; textos do
+     rodape, carrinho e finalizar sem pegar as cores da loja. Botoes
+     principais seguem nas cores da loja com letra branca. */
+  .busca-acima-banners{margin:0 0 14px}
+  .carrinho-topo{background:none;color:#1f2430;border-radius:0;padding:2px 0 10px}
+  .carrinho-topo h2{color:#1f2430}
+  #checkout h2{background:none;color:#1f2430;border-radius:0;padding:2px 0 10px}
+  #carrinho,#checkout,#rodape{color:#1f2430}
+  #carrinho h2,#carrinho h3,#checkout h2,#checkout h3,#checkout .campo label,
+  #carrinho .item-nome,#carrinho .carrinho-sabor-nome,#carrinho .sabores-progresso,
+  #carrinho .linha-total,#carrinho .linha-total strong,#carrinho .item-total,
+  #checkout .opcao-entrega,#checkout .opcao-pagamento,#checkout .linha-total,
+  #checkout .linha-total strong,#checkout .barra-total,#checkout .barra-total small,
+  #checkout .barra-total strong,#checkout #faixa-frete-texto,#checkout .linha-taxa,
+  #rodape .rodape-interna h4,#rodape .rodape-interna p,#rodape .rodape-interna a,
+  #rodape .rodape-local{color:#1f2430}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,#carrinho .item-sabores{color:#475569}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:#cbd5e1 !important;color:#1f2430;background:#fff}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
+    outline:3px solid #dbeafe;outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:#1f2430}
+  .quantidade{border-color:#cbd5e1}
+  .quantidade button,.quantidade strong{color:#1f2430}
+  .pix-caixa{border-color:#cbd5e1;color:#1f2430}
+  .adicionar-sabores{border-color:#cbd5e1;color:#1f2430}
+  #rodape{border-top:1px solid #e5e7eb}
+  .rodape-redes a{border-color:#cbd5e1;color:#1f2430}
+  /* + Carrinho na cor principal escolhida pelo lojista, letra branca.
+     Caixa de sabores completa mantem o verde pedido na v4.9. */
+  .produto .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
+  .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -940,7 +975,6 @@
         <span id="horario-hoje"></span>
         <span id="selo-demo" class="selo-demo" hidden>Demonstração</span>
       </div>
-      <div id="linha-confianca" class="linha-confianca" hidden></div>
     </div>
     <div class="capa-acoes">
       <select id="select-marcas" aria-label="Filtrar"></select>
@@ -995,6 +1029,11 @@
 
 <main id="layout" hidden>
   <section id="conteudo" aria-label="Produtos da loja">
+      <div class="busca busca-acima-banners">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <label class="somente-leitor" for="campo-busca">Buscar produto pelo nome ou marca</label>
+        <input id="campo-busca" type="search" placeholder="Buscar produto ou marca" autocomplete="off">
+      </div>
     <section id="banners" aria-label="Destaques da loja" hidden>
       <div id="banners-trilho"></div>
       <button id="banner-anterior" class="banner-seta anterior" type="button" aria-label="Banner anterior" hidden>‹</button>
@@ -1009,11 +1048,6 @@
     </section>
 
     <div id="ferramentas">
-      <div class="busca">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-        <label class="somente-leitor" for="campo-busca">Buscar produto pelo nome ou marca</label>
-        <input id="campo-busca" type="search" placeholder="Buscar produto ou marca" autocomplete="off">
-      </div>
       <span class="rotulo-filtro" id="rotulo-categorias">Categorias</span>
       <div class="categorias-carrossel" id="categorias-carrossel">
         <button class="categorias-seta anterior" id="categorias-anterior" type="button" aria-label="Categorias anteriores">‹</button>
@@ -1026,15 +1060,6 @@
         <button class="marcas-seta anterior" id="marcas-anterior" type="button" aria-label="Marcas anteriores">‹</button>
         <nav id="marcas" aria-label="Filtrar por marca"></nav>
         <button class="marcas-seta proxima" id="marcas-proxima" type="button" aria-label="Próximas marcas">›</button>
-      </div>
-      <div class="ordenacao-linha">
-        <label for="ordenar-produtos">Ordenar</label>
-        <select id="ordenar-produtos">
-          <option value="destaques">Destaques</option>
-          <option value="menor-preco">Menor preço</option>
-          <option value="maior-preco">Maior preço</option>
-        </select>
-        <button id="filtro-promocoes" type="button" aria-pressed="false">Promoções</button>
       </div>
     </div>
 
@@ -1052,7 +1077,6 @@
     <div id="secao-carrinho">
     <div class="carrinho-topo">
       <h2>Carrinho</h2>
-      <button id="fechar-carrinho" type="button" aria-label="Fechar carrinho">×</button>
     </div>
 
     <div id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha um produto para começar.</div>
@@ -1101,7 +1125,6 @@
         <label for="cliente-observacao">Observação (opcional)</label>
         <textarea id="cliente-observacao" maxlength="300" placeholder="Ex.: sem amendoim, cartão de aniversário, troca de tamanho"></textarea>
       </div>
-      <div class="linha-total"><span>Total geral:</span><strong id="total-geral">R$ 0,00</strong></div>
       <p id="aviso-pedido" role="alert" hidden></p>
       <div class="barra-checkout">
         <span class="barra-total"><small>Total geral</small><strong id="total-barra-checkout">R$ 0,00</strong></span>
@@ -1287,8 +1310,6 @@ const estado = {
   saboresSelecionados: {},
   seletorSaboresProdutoId: null,
   buscaSaboresSeletor: "",
-  ordenacao: "destaques",
-  somentePromocoes: false,
   fotosSelecionadas: {},
   cliente: { nome: "", telefone: "", observacao: "", entrega: "retirada", rua: "", numero: "", bairro: "", agendamento: "", pagamento: "" },
   total: 0,
@@ -1878,7 +1899,6 @@ function atualizarTotaisCheckout() {
     const novo = htmlPixCheckout(pg);
     if (novo) caixaPix.outerHTML = novo;
   }
-  $("total-geral").textContent = formatarPreco(estado.total + taxa);
   const totalBarra = $("total-barra-checkout");
   if (totalBarra) totalBarra.textContent = formatarPreco(estado.total + taxa);
 }
@@ -2074,22 +2094,6 @@ function renderizarCapa() {
       escapar(m.nome) + "</option>").join("");
   select.hidden = !(estado.marcas || []).length;
   ajustarLarguraSelect();
-  /* Linha de confianca da configuracao real: sem dado, some. */
-  const cfgConfianca = normalizarEntrega(loja.entrega);
-  const pgConfianca = normalizarPagamentos(loja.pagamentos);
-  const itensConfianca = [];
-  if (cfgConfianca.cidade) itensConfianca.push("Entrega em " + cfgConfianca.cidade);
-  if (cfgConfianca.frete_gratis_acima > 0)
-    itensConfianca.push("Frete grátis acima de " + formatarPreco(cfgConfianca.frete_gratis_acima));
-  const formasConfianca = [];
-  if (pgConfianca.pix.ativo) formasConfianca.push("Pix");
-  if (pgConfianca.cartao_entrega || pgConfianca.cartao_retirada) formasConfianca.push("cartão");
-  if (pgConfianca.dinheiro_entrega || pgConfianca.dinheiro_retirada) formasConfianca.push("dinheiro");
-  if (formasConfianca.length) itensConfianca.push("Aceita " + formasConfianca.join(", "));
-  const linhaConfianca = $("linha-confianca");
-  linhaConfianca.innerHTML = itensConfianca.map((item) =>
-    "<span>" + escapar(item) + "</span>").join("");
-  linhaConfianca.hidden = !itensConfianca.length;
   $("selo-demo").hidden = !estado.demo;
   $("capa").hidden = false;
 }
@@ -2275,16 +2279,12 @@ function produtosFiltrados() {
       normalizar(produto.nome).includes(busca) ||
       normalizar(marcaDoProduto(produto)).includes(busca) ||
       normalizar(produto.descricao).includes(busca);
-    const naPromo = !estado.somentePromocoes || Number(produto.preco_promo) > 0;
-    return naCategoria && naMarca && naBusca && naPromo;
+    return naCategoria && naMarca && naBusca;
   }).map((produto, indice) => ({ produto, indice }))
     .sort((a, b) => {
       const esgotA = esgotado(a.produto) ? 1 : 0;
       const esgotB = esgotado(b.produto) ? 1 : 0;
       if (esgotA !== esgotB) return esgotA - esgotB;
-      if (estado.ordenacao === "menor-preco")
-        return precoEfetivo(a.produto) - precoEfetivo(b.produto) || a.indice - b.indice;
-      if (estado.ordenacao === "maior-preco")
         return precoEfetivo(b.produto) - precoEfetivo(a.produto) || a.indice - b.indice;
       return a.indice - b.indice;
     }).map((item) => item.produto);
@@ -2955,7 +2955,7 @@ function abrirCarrinho() {
   document.body.classList.add("carrinho-aberto");
   travarFundo("carrinho");
   $("fundo-carrinho").hidden = false;
-  $("fechar-carrinho").focus();
+  $("continuar-comprando").focus();
 }
 function fecharCarrinho() {
   $("carrinho").classList.remove("aberto");
@@ -2987,16 +2987,6 @@ function ligarEventos() {
     renderizarMarcas();
     renderizarProdutos();
   });
-  $("ordenar-produtos").addEventListener("change", (evento) => {
-    estado.ordenacao = evento.target.value;
-    renderizarProdutos();
-  });
-  $("filtro-promocoes").addEventListener("click", () => {
-    estado.somentePromocoes = !estado.somentePromocoes;
-    $("filtro-promocoes").classList.toggle("ativo", estado.somentePromocoes);
-    $("filtro-promocoes").setAttribute("aria-pressed", String(estado.somentePromocoes));
-    renderizarProdutos();
-  });
   const fecharFotoAmpliada = () => {
     $("fundo-foto-ampliada").hidden = true;
     destravarFundo("foto");
@@ -3014,11 +3004,6 @@ function ligarEventos() {
     definirFiltroCategoria("todas");
     definirFiltroMarca("todas");
     $("campo-busca").value = "";
-    estado.ordenacao = "destaques";
-    estado.somentePromocoes = false;
-    $("ordenar-produtos").value = "destaques";
-    $("filtro-promocoes").classList.remove("ativo");
-    $("filtro-promocoes").setAttribute("aria-pressed", "false");
     renderizarCategorias();
     renderizarMarcas();
     renderizarProdutos();
@@ -3320,7 +3305,6 @@ function ligarEventos() {
   });
   $("formulario-pedido").addEventListener("submit", enviarPedido);
   $("ver-pedido").addEventListener("click", abrirCarrinho);
-  $("fechar-carrinho").addEventListener("click", fecharCarrinho);
   $("fundo-carrinho").addEventListener("click", fecharCarrinho);
   $("fechar-medidas").addEventListener("click", fecharPopoutMedidas);
   $("fundo-medidas").addEventListener("click", (evento) => {
