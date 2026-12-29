@@ -955,6 +955,67 @@
      Caixa de sabores completa mantem o verde pedido na v4.9. */
   .produto .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
   .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
+  /* ---------- Ajuste v6.3: palavras nas cores do lojista ----------
+     Paulo: a v6.2 voltou as letras para o preto; check em todas as
+     palavras das paginas nas cores escolhidas pelo lojista, com
+     criterio comercial. Titulos, rotulos, destaques, precos e
+     totais na cor principal escurecida; texto corrido tingido da
+     cor da loja e legivel; secundario tingido mais suave. Titulos
+     Carrinho/Finalizar seguem sem X e sem background, so a cor da
+     letra muda. + Carrinho, inclusive caixa de sabores completa,
+     na mesma cor do Finalizar Compra (cor principal), nao verde. */
+  :root{--cor-texto:color-mix(in srgb,var(--cor) 62%,#1f2430);
+    --cor-suave:color-mix(in srgb,var(--cor) 42%,#475569)}
+  .rotulo-filtro{color:var(--cor-escura)}
+  .busca svg{color:var(--cor-escura)}
+  #campo-busca{border-color:var(--cor);color:var(--cor-texto)}
+  #campo-busca::placeholder{color:var(--cor-suave)}
+  #sem-resultados strong{color:var(--cor-escura)}
+  #sem-resultados{color:var(--cor-suave)}
+  #barra-itens{color:var(--cor-suave)}
+  #barra-total{color:var(--cor-escura)}
+  .carrinho-topo{background:none;color:var(--cor-escura)}
+  .carrinho-topo h2{color:var(--cor-escura)}
+  #checkout h2{background:none;color:var(--cor-escura)}
+  #carrinho,#checkout,#rodape{color:var(--cor-texto)}
+  #carrinho h2,#carrinho h3,#checkout h2,#checkout h3,#checkout .campo label,
+  #carrinho .item-nome,#carrinho .carrinho-sabor-nome,#carrinho .sabores-progresso,
+  #carrinho .item-sabores-progresso,#carrinho .linha-total strong,
+  #carrinho .item-total,#checkout .linha-total strong,
+  #checkout .barra-total strong,#rodape .rodape-interna h4{color:var(--cor-escura)}
+  #carrinho .linha-total,#checkout .opcao-entrega,#checkout .opcao-pagamento,
+  #checkout .linha-total,#checkout .barra-total,#checkout #faixa-frete-texto,
+  #checkout .linha-taxa,#rodape .rodape-interna p,#rodape .rodape-local,
+  .pix-codigo{color:var(--cor-texto)}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,#carrinho .item-sabores,
+  #checkout .barra-total small,#carrinho-vazio{color:var(--cor-suave)}
+  #rodape .rodape-interna a{color:var(--cor-escura)}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:var(--cor) !important;color:var(--cor-texto);background:#fff}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
+    outline:3px solid color-mix(in srgb,var(--cor2) 35%,#fff);outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  .quantidade{border-color:var(--cor)}
+  .quantidade button,.quantidade strong{color:var(--cor-escura)}
+  .pix-caixa{border-color:var(--cor);color:var(--cor-texto)}
+  .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
+  #rodape{border-top:3px solid var(--cor)}
+  .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
+  .popout-sabores{color:var(--cor-texto)}
+  .popout-sabores h2{color:var(--cor-escura)}
+  .popout-sabores .legenda-sabores{color:var(--cor-suave)}
+  .popout-sabores .sabor-nome{color:var(--cor-texto)}
+  .popout-sabores .sabores-progresso{color:var(--cor-escura)}
+  .popout-sabores .busca-sabores{border-color:var(--cor);color:var(--cor-texto)}
+  .popout-sabores .sabor-qtd button{border-color:var(--cor);color:var(--cor-escura)}
+  .popout-sabores .sabor-qtd strong{color:var(--cor-escura)}
+  .popout-medidas{color:var(--cor-texto)}
+  .popout-medidas h2{color:var(--cor-escura)}
+  .tabela-medidas td{color:var(--cor-texto)}
+  /* + Carrinho igual ao Finalizar Compra: cor principal, letra branca,
+     inclusive a caixa de sabores completa (sai o verde). */
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
