@@ -851,6 +851,75 @@
      lojista usar; o popout segue branco comercial padrao. Sem cor
      salva, Pronto fica no azul comercial padrao. */
   .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
+
+  /* ---------- Ajuste v6.0: layout padrao de venda ----------
+     Linha de confianca, ordenacao/promocoes, esqueleto, foto
+     ampliada, checkout com rotulos/observacao/barra fixa. */
+  .linha-confianca{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.86rem;font-weight:600;opacity:.96}
+  .linha-confianca span{display:inline-flex;align-items:center;gap:5px}
+  .linha-confianca svg{width:16px;height:16px;flex:none}
+  .ordenacao-linha{display:flex;gap:8px;align-items:center;margin:12px 0 4px}
+  .ordenacao-linha label{font-weight:700;font-size:.9rem}
+  #ordenar-produtos{flex:1;min-height:44px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;padding:8px 10px;font-size:.95rem;min-width:0}
+  #filtro-promocoes{min-height:44px;border:1.5px solid var(--promo);background:#fff;color:var(--promo);border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;flex:none}
+  #filtro-promocoes.ativo{background:var(--promo);color:#fff}
+  .esqueleto-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+  .esqueleto-card{border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff}
+  .esqueleto-bloco{border-radius:8px;background:linear-gradient(90deg,#eef2f7 25%,#e2e8f0 50%,#eef2f7 75%);background-size:200% 100%;animation:esqueleto-pulso 1.2s infinite}
+  .esqueleto-foto{aspect-ratio:4/3}
+  .esqueleto-linha{height:14px;margin-top:10px}
+  .esqueleto-linha.curta{width:55%}
+  @keyframes esqueleto-pulso{from{background-position:200% 0}to{background-position:-200% 0}}
+  #fundo-foto-ampliada{position:fixed;inset:0;background:rgba(10,12,18,.88);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+  #fundo-foto-ampliada[hidden]{display:none}
+  .foto-ampliada-caixa{max-width:min(920px,100%);max-height:100%;text-align:center}
+  .foto-ampliada-caixa img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:14px;object-fit:contain;background:#fff}
+  .foto-ampliada-nome{color:#fff;font-weight:700;margin-top:10px}
+  #fechar-foto-ampliada{position:absolute;top:14px;right:14px;width:46px;height:46px;border:none;border-radius:50%;background:#fff;color:#111;font-size:26px;cursor:pointer}
+  .produto-foto img[data-foto-principal]{cursor:zoom-in}
+  #checkout .campo label{display:block;font-weight:700;margin:0 0 6px;font-size:.92rem}
+  #cliente-observacao{width:100%;min-height:74px;border:1.8px solid #000;border-radius:8px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;box-sizing:border-box}
+  .barra-checkout{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(10px + env(safe-area-inset-bottom));margin-top:16px;border-top:1px solid #e5e7eb;display:flex;gap:12px;align-items:center;z-index:5}
+  .barra-checkout .barra-total{flex:none;line-height:1.15}
+  .barra-checkout .barra-total small{display:block;color:#64748b;font-weight:600}
+  .barra-checkout .barra-total strong{font-size:1.12rem}
+  .barra-checkout #enviar-pedido{flex:1;margin-top:0}
+  .rodape-local{font-weight:600;margin:0 0 6px}
+
+  /* ---------- Ajuste v6.1: checkout/carrinho nas cores, Pix minimizado ----------
+     Prints do Paulo: remover linhas de entrega/pagamento, chave Pix
+     minimizada com Copiar ao lado, carrinho e finalizar nas cores da
+     loja em todas as paginas, Continuar comprando com letra branca.
+     Mascaras e observacao da v6.0 conferidas e mantidas. */
+  .opcao-entrega,.opcao-pagamento{border-bottom:none}
+  .item-carrinho{border-bottom:none}
+  .item-sabores{border-top:none}
+  .barra-checkout{border-top:none}
+  .carrinho-topo{background:linear-gradient(90deg,var(--cor),var(--cor2));color:#fff;
+    border-radius:14px;padding:12px 14px}
+  .carrinho-topo h2{color:#fff;margin:0}
+  #fechar-carrinho{background:rgba(255,255,255,.22);color:#fff}
+  #checkout h2{background:linear-gradient(90deg,var(--cor),var(--cor2));color:#fff;
+    border-radius:14px;padding:14px}
+  #checkout h3{color:var(--cor-escura)}
+  #checkout .campo label{color:var(--cor-escura)}
+  #checkout .campo input,#checkout .campo textarea,#agendamento{
+    border-color:var(--cor) !important}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#agendamento:focus{
+    outline:3px solid color-mix(in srgb,var(--cor2) 35%,#fff);outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  .item-total,.linha-total strong,.barra-checkout .barra-total strong{color:var(--cor-escura)}
+  .quantidade{border-color:var(--cor)}
+  .quantidade button{color:var(--cor-escura)}
+  #finalizar-compra{background:var(--cor);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor2);color:#fff}
+  .pix-caixa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border-color:var(--cor);padding:10px 12px}
+  .pix-codigo{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;word-break:normal;font-size:.86rem}
+  .pix-caixa button{flex:0 0 auto;margin-top:0;min-height:44px;
+    background:var(--cor);color:#fff;padding:10px 18px}
+  .pix-aviso{flex:1 1 100%;margin-top:0}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -871,6 +940,7 @@
         <span id="horario-hoje"></span>
         <span id="selo-demo" class="selo-demo" hidden>Demonstração</span>
       </div>
+      <div id="linha-confianca" class="linha-confianca" hidden></div>
     </div>
     <div class="capa-acoes">
       <select id="select-marcas" aria-label="Filtrar"></select>
@@ -905,9 +975,14 @@
 <section id="tela-estado" aria-live="polite">
   <div class="cartao-estado">
     <div id="estado-carregando">
-      <div class="girando" aria-hidden="true"></div>
       <h1>Carregando loja…</h1>
       <p>Um instante, já mostramos os produtos.</p>
+      <div class="esqueleto-grade" aria-hidden="true">
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+      </div>
     </div>
     <div id="estado-erro" hidden>
       <div class="icone-estado" aria-hidden="true">!</div>
@@ -952,6 +1027,15 @@
         <nav id="marcas" aria-label="Filtrar por marca"></nav>
         <button class="marcas-seta proxima" id="marcas-proxima" type="button" aria-label="Próximas marcas">›</button>
       </div>
+      <div class="ordenacao-linha">
+        <label for="ordenar-produtos">Ordenar</label>
+        <select id="ordenar-produtos">
+          <option value="destaques">Destaques</option>
+          <option value="menor-preco">Menor preço</option>
+          <option value="maior-preco">Maior preço</option>
+        </select>
+        <button id="filtro-promocoes" type="button" aria-pressed="false">Promoções</button>
+      </div>
     </div>
 
     <div id="grade" aria-live="polite"></div>
@@ -987,9 +1071,11 @@
       <h2>Finalizar Pedido</h2>
       <h3>Contato</h3>
       <div class="campo">
+        <label for="cliente-nome">Seu nome</label>
         <input id="cliente-nome" type="text" autocomplete="name" placeholder="Digite seu nome" maxlength="80" aria-label="Seu nome">
       </div>
       <div class="campo">
+        <label for="cliente-telefone">Seu telefone (com DDD)</label>
         <input id="cliente-telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Digite seu telefone" maxlength="16" aria-label="Seu telefone">
       </div>
       <h3 style="margin-top:22px">Forma de Entrega:</h3>
@@ -998,9 +1084,9 @@
       <div id="faixa-frete" hidden><span id="faixa-frete-texto"></span><div class="frete-barra"><i id="faixa-frete-barra" style="width:0%"></i></div></div>
       <div id="endereco-entrega" hidden>
         <p id="endereco-cidade" style="font-weight:700;margin:12px 0 4px"></p>
-        <div class="campo"><input id="cliente-rua" type="text" placeholder="Digite nome da rua" maxlength="120" aria-label="Rua"></div>
-        <div class="campo"><input id="cliente-numero" type="text" placeholder="Digite nº da casa" maxlength="20" aria-label="Número"></div>
-        <div class="campo"><input id="cliente-bairro" type="text" placeholder="Digite o bairro" maxlength="80" aria-label="Bairro"></div>
+        <div class="campo"><label for="cliente-rua">Rua</label><input id="cliente-rua" type="text" placeholder="Digite nome da rua" maxlength="120" aria-label="Rua"></div>
+        <div class="campo"><label for="cliente-numero">Número</label><input id="cliente-numero" type="text" placeholder="Digite nº da casa" maxlength="20" aria-label="Número"></div>
+        <div class="campo"><label for="cliente-bairro">Bairro</label><input id="cliente-bairro" type="text" placeholder="Digite o bairro" maxlength="80" aria-label="Bairro"></div>
         <div class="linha-taxa"><span>Taxa de Entrega:</span><span id="taxa-entrega-valor">R$ 0,00</span></div>
       </div>
       <div class="campo">
@@ -1011,9 +1097,16 @@
       </div>
       <h3 style="margin-top:22px">Forma de Pagamento:</h3>
       <div id="formas-pagamento"></div>
+      <div class="campo">
+        <label for="cliente-observacao">Observação (opcional)</label>
+        <textarea id="cliente-observacao" maxlength="300" placeholder="Ex.: sem amendoim, cartão de aniversário, troca de tamanho"></textarea>
+      </div>
       <div class="linha-total"><span>Total geral:</span><strong id="total-geral">R$ 0,00</strong></div>
       <p id="aviso-pedido" role="alert" hidden></p>
-      <button id="enviar-pedido" type="submit">Enviar Pedido</button>
+      <div class="barra-checkout">
+        <span class="barra-total"><small>Total geral</small><strong id="total-barra-checkout">R$ 0,00</strong></span>
+        <button id="enviar-pedido" type="submit">Enviar Pedido</button>
+      </div>
       <button id="voltar-carrinho" type="button">Voltar ao Carrinho</button>
       </div>
     </form>
@@ -1023,7 +1116,7 @@
 <footer id="rodape" hidden>
   <div class="rodape-interna">
     <div><h4>Contato</h4><p id="rodape-contato"></p></div>
-    <div id="rodape-endereco-bloco" hidden><h4>Endereço</h4><p><a href="#" id="rodape-compartilhar" class="rodape-compartilhar-endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>Compartilhar endereço</a></p></div>
+    <div id="rodape-endereco-bloco" hidden><h4>Endereço</h4><p id="rodape-local" class="rodape-local" hidden></p><p><a href="#" id="rodape-compartilhar" class="rodape-compartilhar-endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>Compartilhar endereço</a></p></div>
     <div><h4>Pagamentos</h4><p id="rodape-pagamentos"></p></div>
     <div id="rodape-redes-bloco" hidden><h4>Redes sociais</h4><p class="rodape-redes" id="rodape-redes"></p></div>
   </div>
@@ -1046,6 +1139,14 @@
 </div>
 
 <div id="aviso-flutuante" role="status" aria-live="polite"></div>
+
+<div id="fundo-foto-ampliada" hidden>
+  <button id="fechar-foto-ampliada" type="button" aria-label="Fechar foto">&times;</button>
+  <figure class="foto-ampliada-caixa">
+    <img id="foto-ampliada" alt="">
+    <figcaption id="foto-ampliada-nome" class="foto-ampliada-nome"></figcaption>
+  </figure>
+</div>
 
 <script>
 "use strict";
@@ -1186,6 +1287,8 @@ const estado = {
   saboresSelecionados: {},
   seletorSaboresProdutoId: null,
   buscaSaboresSeletor: "",
+  ordenacao: "destaques",
+  somentePromocoes: false,
   fotosSelecionadas: {},
   cliente: { nome: "", telefone: "", observacao: "", entrega: "retirada", rua: "", numero: "", bairro: "", agendamento: "", pagamento: "" },
   total: 0,
@@ -1705,20 +1808,24 @@ function htmlPixCheckout(pg) {
   const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
   const codigo = gerarPixCopiaCola(pg.pix.chave, total,
     estado.loja && estado.loja.nome, cfg.cidade);
-  /* Codigo copia e cola com o valor do carrinho visivel na tela,
-     como estava (pedido do Paulo); botao Copiar copia esse codigo. */
+  /* v6.1: chave/codigo minimizado em uma linha, botao Copiar ao lado.
+     O clique copia o codigo completo com o valor (gerado de novo no
+     clique), nao o texto resumido da tela. */
+  const resumir = (texto) => texto.length > 34
+    ? texto.slice(0, 22) + "\u2026" + texto.slice(-6) : texto;
   let html = '<div class="pix-caixa" id="pix-caixa">';
   if (codigo) {
-    html += '<div class="pix-codigo" id="pix-codigo">' + escapar(codigo) + '</div>' +
-      '<button type="button" id="copiar-pix-chave">Copiar código Pix</button>';
-  } else if (pg.pix.chave) {
-    html += "<div id='pix-chave'>" + escapar(pg.pix.chave) + "</div>" +
-      '<div class="pix-aviso">Informe o valor de ' + formatarPreco(total) + ' ao pagar.</div>' +
+    html += '<div class="pix-codigo" id="pix-codigo" title="Codigo Pix minimizado">' +
+      escapar(resumir(codigo)) + '</div>' +
       '<button type="button" id="copiar-pix-chave">Copiar</button>';
+  } else if (pg.pix.chave) {
+    html += '<div class="pix-codigo" id="pix-chave">' + escapar(resumir(pg.pix.chave)) + '</div>' +
+      '<button type="button" id="copiar-pix-chave">Copiar</button>' +
+      '<div class="pix-aviso">Informe o valor de ' + formatarPreco(total) + ' ao pagar.</div>';
   }
   if (pg.pix.link && !pg.pix.chave)
-    html += "<div id='pix-link' style='margin-top:8px'>" + escapar(pg.pix.link) + "</div>" +
-      '<button type="button" id="copiar-pix-link">Copiar link</button>';
+    html += '<div class="pix-codigo" id="pix-link">' + escapar(resumir(pg.pix.link)) + '</div>' +
+      '<button type="button" id="copiar-pix-link">Copiar</button>';
   return html + "</div>";
 }
 function renderizarCheckout() {
@@ -1772,6 +1879,8 @@ function atualizarTotaisCheckout() {
     if (novo) caixaPix.outerHTML = novo;
   }
   $("total-geral").textContent = formatarPreco(estado.total + taxa);
+  const totalBarra = $("total-barra-checkout");
+  if (totalBarra) totalBarra.textContent = formatarPreco(estado.total + taxa);
 }
 function copiarTextoPagina(texto, mensagem) {
   if (!texto) return;
@@ -1819,8 +1928,17 @@ function renderizarRodape() {
   $("rodape-contato").innerHTML = numero
     ? '<a href="https://wa.me/' + numero + '" target="_blank" rel="noopener">' +
       escapar(mascararTelefone(numero.replace(/^55/, ""))) + "</a>" : "";
-  /* Endereco nao aparece escrito: so o compartilhar com icone antes. */
-  $("rodape-endereco-bloco").hidden = !String(loja.endereco || "").trim();
+  /* Cidade/bairro escritos para quem retira; endereco completo so
+     no compartilhar, como o Paulo definiu. */
+  const cfgRodape = normalizarEntrega(loja.entrega);
+  const enderecoTexto = String(loja.endereco || "").trim();
+  const bairroRodape = enderecoTexto.includes("\u2013")
+    ? enderecoTexto.split("\u2013").pop().trim()
+    : (enderecoTexto.includes("-") ? enderecoTexto.split("-").pop().trim() : "");
+  const localRodape = [bairroRodape, cfgRodape.cidade].filter(Boolean).join(" \u00b7 ");
+  $("rodape-local").textContent = localRodape;
+  $("rodape-local").hidden = !localRodape;
+  $("rodape-endereco-bloco").hidden = !enderecoTexto && !localRodape;
   $("rodape-pagamentos").textContent = formas.join(" • ");
   const redes = (loja.redes_sociais && typeof loja.redes_sociais === "object") ? loja.redes_sociais : {};
   const linksRedes = REDES_SOCIAIS_PAGINA.map(([chave, nome, icone]) => {
@@ -1956,6 +2074,22 @@ function renderizarCapa() {
       escapar(m.nome) + "</option>").join("");
   select.hidden = !(estado.marcas || []).length;
   ajustarLarguraSelect();
+  /* Linha de confianca da configuracao real: sem dado, some. */
+  const cfgConfianca = normalizarEntrega(loja.entrega);
+  const pgConfianca = normalizarPagamentos(loja.pagamentos);
+  const itensConfianca = [];
+  if (cfgConfianca.cidade) itensConfianca.push("Entrega em " + cfgConfianca.cidade);
+  if (cfgConfianca.frete_gratis_acima > 0)
+    itensConfianca.push("Frete grátis acima de " + formatarPreco(cfgConfianca.frete_gratis_acima));
+  const formasConfianca = [];
+  if (pgConfianca.pix.ativo) formasConfianca.push("Pix");
+  if (pgConfianca.cartao_entrega || pgConfianca.cartao_retirada) formasConfianca.push("cartão");
+  if (pgConfianca.dinheiro_entrega || pgConfianca.dinheiro_retirada) formasConfianca.push("dinheiro");
+  if (formasConfianca.length) itensConfianca.push("Aceita " + formasConfianca.join(", "));
+  const linhaConfianca = $("linha-confianca");
+  linhaConfianca.innerHTML = itensConfianca.map((item) =>
+    "<span>" + escapar(item) + "</span>").join("");
+  linhaConfianca.hidden = !itensConfianca.length;
   $("selo-demo").hidden = !estado.demo;
   $("capa").hidden = false;
 }
@@ -2141,8 +2275,19 @@ function produtosFiltrados() {
       normalizar(produto.nome).includes(busca) ||
       normalizar(marcaDoProduto(produto)).includes(busca) ||
       normalizar(produto.descricao).includes(busca);
-    return naCategoria && naMarca && naBusca;
-  });
+    const naPromo = !estado.somentePromocoes || Number(produto.preco_promo) > 0;
+    return naCategoria && naMarca && naBusca && naPromo;
+  }).map((produto, indice) => ({ produto, indice }))
+    .sort((a, b) => {
+      const esgotA = esgotado(a.produto) ? 1 : 0;
+      const esgotB = esgotado(b.produto) ? 1 : 0;
+      if (esgotA !== esgotB) return esgotA - esgotB;
+      if (estado.ordenacao === "menor-preco")
+        return precoEfetivo(a.produto) - precoEfetivo(b.produto) || a.indice - b.indice;
+      if (estado.ordenacao === "maior-preco")
+        return precoEfetivo(b.produto) - precoEfetivo(a.produto) || a.indice - b.indice;
+      return a.indice - b.indice;
+    }).map((item) => item.produto);
 }
 
 function fotosDoProduto(produto) {
@@ -2192,7 +2337,9 @@ function renderizarProdutos() {
   $("grade").innerHTML = lista.map((produto) => {
     const promo = Number(produto.preco_promo) > 0;
     const semEstoque = esgotado(produto);
-    const seloBruto = promo ? "Promoção" : (produto.selo || "");
+    const desconto = promo && Number(produto.preco) > Number(produto.preco_promo)
+      ? Math.round((1 - Number(produto.preco_promo) / Number(produto.preco)) * 100) : 0;
+    const seloBruto = promo ? ("Promoção" + (desconto > 0 ? " \u2212" + desconto + "%" : "")) : (produto.selo || "");
     const selo = seloBruto === "Mais vendido" ? "+ Vendido" : seloBruto;
     const marcaBruta = marcaDoProduto(produto);
     const marca = marcaJaNoNome(marcaBruta, produto.nome) ? "" : marcaBruta;
@@ -2662,6 +2809,8 @@ function montarMensagem(codigo, totalInformado) {
     linhas.push("Taxa de entrega: " + (taxa === 0 ? "GRATIS" : "R$ " + taxa.toFixed(2)));
   linhas.push("Total geral: R$ " + totalGeral.toFixed(2), "");
   if (pagamento) linhas.push("Forma de pagamento: " + pagamento);
+  const observacao = dados.observacao || cliente.observacao || "";
+  if (String(observacao).trim()) linhas.push("Observação: " + String(observacao).trim());
   linhas.push("Código do pedido: " + (codigo || ""));
   return linhas.join("\n");
 }
@@ -2794,6 +2943,7 @@ function sincronizarCliente() {
   estado.cliente.rua = $("cliente-rua").value.trim();
   estado.cliente.numero = $("cliente-numero").value.trim();
   estado.cliente.bairro = $("cliente-bairro").value.trim();
+  estado.cliente.observacao = $("cliente-observacao").value.trim();
   estado.cliente.agendamento = $("agendamento").value;
   const pagamento = document.querySelector('input[name="pagamento"]:checked');
   if (pagamento) estado.cliente.pagamento = pagamento.value;
@@ -2837,12 +2987,38 @@ function ligarEventos() {
     renderizarMarcas();
     renderizarProdutos();
   });
+  $("ordenar-produtos").addEventListener("change", (evento) => {
+    estado.ordenacao = evento.target.value;
+    renderizarProdutos();
+  });
+  $("filtro-promocoes").addEventListener("click", () => {
+    estado.somentePromocoes = !estado.somentePromocoes;
+    $("filtro-promocoes").classList.toggle("ativo", estado.somentePromocoes);
+    $("filtro-promocoes").setAttribute("aria-pressed", String(estado.somentePromocoes));
+    renderizarProdutos();
+  });
+  const fecharFotoAmpliada = () => {
+    $("fundo-foto-ampliada").hidden = true;
+    destravarFundo("foto");
+  };
+  $("fechar-foto-ampliada").addEventListener("click", fecharFotoAmpliada);
+  $("fundo-foto-ampliada").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-foto-ampliada")) fecharFotoAmpliada();
+  });
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && !$("fundo-foto-ampliada").hidden) fecharFotoAmpliada();
+  });
   $("limpar-filtros").addEventListener("click", () => {
     estado.busca = "";
     estado.filtroBusca = "";
     definirFiltroCategoria("todas");
     definirFiltroMarca("todas");
     $("campo-busca").value = "";
+    estado.ordenacao = "destaques";
+    estado.somentePromocoes = false;
+    $("ordenar-produtos").value = "destaques";
+    $("filtro-promocoes").classList.remove("ativo");
+    $("filtro-promocoes").setAttribute("aria-pressed", "false");
     renderizarCategorias();
     renderizarMarcas();
     renderizarProdutos();
@@ -2897,6 +3073,17 @@ function ligarEventos() {
     const miniatura = evento.target.closest("[data-foto-indice]");
     if (miniatura) {
       trocarFoto(miniatura.dataset.fotoProduto, Number(miniatura.dataset.fotoIndice) || 0);
+      return;
+    }
+    const fotoPrincipal = evento.target.closest("[data-foto-principal]");
+    if (fotoPrincipal) {
+      const produtoFoto = estado.produtos.find((p) => String(p.id) === String(fotoPrincipal.dataset.fotoPrincipal));
+      $("foto-ampliada").src = fotoPrincipal.src;
+      $("foto-ampliada").alt = produtoFoto ? produtoFoto.nome : "";
+      $("foto-ampliada-nome").textContent = produtoFoto ? produtoFoto.nome : "";
+      travarFundo("foto");
+      $("fundo-foto-ampliada").hidden = false;
+      $("fechar-foto-ampliada").focus();
       return;
     }
     const tamanho = evento.target.closest("[data-tamanho]");
@@ -3066,7 +3253,7 @@ function ligarEventos() {
     evento.target.value = mascararTelefone(evento.target.value);
     sincronizarCliente();
   });
-  ["cliente-nome", "cliente-rua", "cliente-numero", "cliente-bairro"].forEach((id) => {
+  ["cliente-nome", "cliente-rua", "cliente-numero", "cliente-bairro", "cliente-observacao"].forEach((id) => {
     $(id).addEventListener("input", sincronizarCliente);
   });
   $("agendamento").addEventListener("change", sincronizarCliente);
