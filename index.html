@@ -1032,6 +1032,78 @@
   .chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
   #continuar-comprando,#voltar-carrinho{background:var(--cor);color:#fff}
   .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
+
+  /* ---------- Ajuste v7.2: P principal, D destaque (prints) ----------
+     Paulo marcou nos prints: P = cor principal, D = cor de
+     destaque. Faixa do topo D; capa P; botoes do topo
+     (Bandas/Horarios/Medidas/carrinho) D; card do produto P;
+     + Carrinho D; Finalizar Compra P; Continuar comprando,
+     Voltar ao Carrinho e Copiar do Pix D. Titulos e subtitulos
+     na principal; demais textos na de destaque. Botao inverte:
+     fundo principal com texto destaque e vice-versa. Sobre
+     fundo colorido o texto inverte junto para continuar
+     legivel. Enviar Pedido verde e selos Aberto/Fechado/
+     Promocao seguem semanticos. */
+  :root{--cor2-texto:color-mix(in srgb,var(--cor2) 72%,#1f2430)}
+  #faixa-topo{background:var(--cor2);color:var(--cor)}
+  #capa{background:var(--cor);color:var(--cor2)}
+  #nome-loja{color:var(--cor2)}
+  #horario-hoje{color:var(--cor2)}
+  #logo-loja{background:#fff;color:var(--cor)}
+  .capa-acoes select,.capa-acoes button{background:var(--cor2);color:var(--cor)}
+  #botao-carrinho-topo{background:var(--cor2);color:var(--cor)}
+  .chip{border-color:var(--cor2);color:var(--cor2-texto);background:#fff}
+  .chip.ativa,.chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:var(--cor2)}
+  #marcas .chip,#categorias.com-imagem .chip{color:var(--cor2-texto)}
+  #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{background:transparent;color:var(--cor-escura)}
+  .rotulo-filtro{color:var(--cor-escura)}
+  .marcas-seta,.categorias-seta,#voltar-topo{background:var(--cor2);color:var(--cor)}
+  #banners-pontos button.ativo::before{background:var(--cor2)}
+  .produto{background:var(--cor);color:var(--cor2)}
+  .produto .produto-nome{color:var(--cor2)}
+  .produto .preco{color:var(--cor2)}
+  .produto .rotulo-variacao,.produto .produto-marca,.produto .produto-descricao{color:var(--cor2)}
+  .produto .tamanho,.produto .cor-opcao{border-color:var(--cor2);color:var(--cor2);background:transparent}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{background:var(--cor2);border-color:var(--cor2);color:var(--cor)}
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled){background:var(--cor2);color:var(--cor)}
+  .botao-escolher-sabores{background:var(--cor2);color:var(--cor);border-color:var(--cor2)}
+  .selo-produto{background:var(--cor2);color:var(--cor)}
+  .selo-produto.promo{background:var(--promo);color:#fff}
+  .selo-produto.esgotado{background:#fff;color:var(--vermelho)}
+  #ver-pedido{background:var(--cor);color:var(--cor2)}
+  #barra-total{color:var(--cor-escura)}
+  #barra-itens{color:var(--cor2-texto)}
+  .carrinho-topo h2,#checkout h2{color:var(--cor-escura)}
+  #carrinho h3,#checkout h3,#checkout .campo label,
+  #carrinho .item-nome,#carrinho .carrinho-sabor-nome,
+  #carrinho .sabores-progresso,#carrinho .item-sabores-progresso{color:var(--cor-escura)}
+  #carrinho,#checkout,#rodape{color:var(--cor2-texto)}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,#carrinho .item-sabores,
+  #checkout .opcao-entrega,#checkout .opcao-pagamento,#checkout #faixa-frete-texto,
+  #checkout .linha-taxa,#rodape .rodape-interna p,#rodape .rodape-local,
+  .pix-codigo{color:var(--cor2-texto)}
+  #carrinho .linha-total strong,#carrinho .item-total,
+  #checkout .linha-total strong,#checkout .barra-total strong{color:var(--cor-escura)}
+  #finalizar-compra{background:var(--cor);color:var(--cor2)}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor2);color:var(--cor)}
+  .pix-caixa{border-color:var(--cor2)}
+  .pix-caixa button{background:var(--cor2);color:var(--cor)}
+  .quantidade{border-color:var(--cor2)}
+  .quantidade button,.quantidade strong{color:var(--cor2-texto)}
+  .adicionar-sabores{border-color:var(--cor2);color:var(--cor2-texto)}
+  .novo-sabor button{background:var(--cor2);border-color:var(--cor2);color:var(--cor)}
+  .popout-sabores h2,.popout-medidas h2{color:var(--cor-escura)}
+  .popout-sabores .sabor-nome{color:var(--cor2-texto)}
+  .popout-sabores .sabores-progresso{color:var(--cor-escura)}
+  .botao-pronto-sabores{background:var(--cor);color:var(--cor2)}
+  .tabela-medidas th{background:var(--cor);color:var(--cor2)}
+  .tabela-medidas td{color:var(--cor2-texto)}
+  #rodape{border-top:3px solid var(--cor)}
+  #rodape .rodape-interna h4{color:var(--cor-escura)}
+  #rodape .rodape-interna a{color:var(--cor2-texto)}
+  .rodape-redes a{border-color:var(--cor2);color:var(--cor2-texto)}
+  #aviso-flutuante{background:var(--cor);color:var(--cor2)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
