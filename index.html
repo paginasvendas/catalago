@@ -42,18 +42,14 @@
 
   /* ---------- Faixa do topo ---------- */
   #faixa-topo{
-    background:var(--cor2);color:#fff;text-align:center;
+    background:var(--cor);color:#fff;text-align:center;
     font-size:.85rem;font-weight:600;line-height:1.35;
     padding:9px 16px;
   }
 
   /* ---------- Capa da loja ---------- */
   #capa{
-    background:
-      radial-gradient(560px 260px at 88% -40%, rgba(255,255,255,.28), transparent 60%),
-      linear-gradient(135deg,
-        color-mix(in srgb, var(--cor) 82%, #0b1020),
-        color-mix(in srgb, var(--cor2) 82%, #0b1020));
+    background:color-mix(in srgb, var(--cor) 82%, #0b1020);
     color:#fff;
   }
   .capa-interna{
@@ -132,7 +128,7 @@
 
   /* ---------- Promocao relampago ---------- */
   #promo-relampago{
-    background:linear-gradient(90deg,#b91f1f,#dc2626);color:#fff;
+    background:#b91f1f;color:#fff;
     border-radius:var(--raio);padding:14px 16px;margin-bottom:16px;
     display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
     box-shadow:0 8px 22px rgba(185,31,31,.28);
@@ -419,7 +415,7 @@
   }
   /* ---------- Fiel a pagina atual da loja (preto/branco) ---------- */
   body{font-family:Arial,sans-serif;background:#fff;color:#000}
-  #faixa-topo{background:var(--cor2);color:#fff;height:35px;display:flex;align-items:center;overflow:hidden;font-weight:700;font-size:.92rem}
+  #faixa-topo{background:var(--cor);color:#fff;height:35px;display:flex;align-items:center;overflow:hidden;font-weight:700;font-size:.92rem}
   #faixa-topo[hidden]{display:none}
   .faixa-rolando{display:inline-flex;gap:18px;white-space:nowrap;padding-left:18px;animation:faixaRola 22s linear infinite}
   @keyframes faixaRola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -770,22 +766,22 @@
   :root{--cor-botao:var(--cor);
     --cor-escura:color-mix(in srgb,var(--cor) 84%,#000);
     --cor2-escura:color-mix(in srgb,var(--cor2) 84%,#000)}
-  #faixa-topo{background:linear-gradient(90deg,var(--cor),var(--cor2))}
-  #capa{background:linear-gradient(135deg,var(--cor-escura),var(--cor2-escura));color:#fff}
+  #faixa-topo{background:var(--cor)}
+  #capa{background:var(--cor-escura);color:#fff}
   #nome-loja{color:#fff}
   #horario-hoje{color:rgba(255,255,255,.94)}
   #logo-loja{background:#fff;color:var(--cor-escura)}
   .capa-acoes select,.capa-acoes button{background:var(--cor);color:#fff}
-  #botao-carrinho-topo{background:var(--cor2)}
+  #botao-carrinho-topo{background:var(--cor)}
   .chip{border-color:var(--cor);color:var(--cor-escura)}
   .chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
-  .chip.subcategoria.ativa{background:var(--cor2);border-color:var(--cor2)}
+  .chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor)}
   #marcas .chip,#categorias.com-imagem .chip{color:var(--cor-escura)}
   #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{background:transparent;color:var(--cor-escura)}
   #banners-pontos button.ativo::before{background:var(--cor)}
   .marcas-seta,.categorias-seta,#voltar-topo{background:var(--cor)}
-  .produto{background:linear-gradient(160deg,var(--cor-escura),var(--cor2-escura));color:#fff}
-  .produto .preco{color:color-mix(in srgb,var(--cor2) 32%,#fff)}
+  .produto{background:var(--cor-escura);color:#fff}
+  .produto .preco{color:color-mix(in srgb,var(--cor) 32%,#fff)}
   .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{background:#fff;color:var(--cor-escura)}
   .produto .botao-adicionar{background:#fff;color:var(--cor-escura)}
   .botao-escolher-sabores{background:#fff;color:var(--cor-escura);border-color:#fff}
@@ -802,12 +798,12 @@
   .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
   .novo-sabor button{background:var(--cor);border-color:var(--cor)}
   .quantidade button{color:var(--cor-escura)}
-  .popout-sabores{background:linear-gradient(165deg,color-mix(in srgb,var(--cor) 76%,#000),color-mix(in srgb,var(--cor2) 76%,#000));color:#fff}
+  .popout-sabores{background:color-mix(in srgb,var(--cor) 76%,#000);color:#fff}
   #fechar-sabores{background:rgba(255,255,255,.18);color:#fff}
   .busca-sabores{border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.28)}
   .sabor-foto-vazia{background:rgba(255,255,255,.2)}
   .sabor-qtd button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65)}
-  .botao-pronto-sabores{background:var(--cor2);color:#fff}
+  .botao-pronto-sabores{background:var(--cor);color:#fff}
   .tabela-medidas th{background:var(--cor)}
   #rodape{border-top:3px solid var(--cor)}
   .rodape-interna h4{color:var(--cor-escura)}
@@ -865,11 +861,11 @@
   #filtro-promocoes.ativo{background:var(--promo);color:#fff}
   .esqueleto-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
   .esqueleto-card{border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff}
-  .esqueleto-bloco{border-radius:8px;background:linear-gradient(90deg,#eef2f7 25%,#e2e8f0 50%,#eef2f7 75%);background-size:200% 100%;animation:esqueleto-pulso 1.2s infinite}
+  .esqueleto-bloco{border-radius:8px;background:#e2e8f0;animation:esqueleto-pulso 1.2s ease-in-out infinite alternate}
   .esqueleto-foto{aspect-ratio:4/3}
   .esqueleto-linha{height:14px;margin-top:10px}
   .esqueleto-linha.curta{width:55%}
-  @keyframes esqueleto-pulso{from{background-position:200% 0}to{background-position:-200% 0}}
+  @keyframes esqueleto-pulso{from{opacity:.55}to{opacity:1}}
   #fundo-foto-ampliada{position:fixed;inset:0;background:rgba(10,12,18,.88);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
   #fundo-foto-ampliada[hidden]{display:none}
   .foto-ampliada-caixa{max-width:min(920px,100%);max-height:100%;text-align:center}
@@ -895,24 +891,24 @@
   .item-carrinho{border-bottom:none}
   .item-sabores{border-top:none}
   .barra-checkout{border-top:none}
-  .carrinho-topo{background:linear-gradient(90deg,var(--cor),var(--cor2));color:#fff;
+  .carrinho-topo{background:var(--cor);color:#fff;
     border-radius:14px;padding:12px 14px}
   .carrinho-topo h2{color:#fff;margin:0}
   #fechar-carrinho{background:rgba(255,255,255,.22);color:#fff}
-  #checkout h2{background:linear-gradient(90deg,var(--cor),var(--cor2));color:#fff;
+  #checkout h2{background:var(--cor);color:#fff;
     border-radius:14px;padding:14px}
   #checkout h3{color:var(--cor-escura)}
   #checkout .campo label{color:var(--cor-escura)}
   #checkout .campo input,#checkout .campo textarea,#agendamento{
     border-color:var(--cor) !important}
   #checkout .campo input:focus,#checkout .campo textarea:focus,#agendamento:focus{
-    outline:3px solid color-mix(in srgb,var(--cor2) 35%,#fff);outline-offset:1px}
+    outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
   .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
   .item-total,.linha-total strong,.barra-checkout .barra-total strong{color:var(--cor-escura)}
   .quantidade{border-color:var(--cor)}
   .quantidade button{color:var(--cor-escura)}
   #finalizar-compra{background:var(--cor);color:#fff}
-  #continuar-comprando,#voltar-carrinho{background:var(--cor2);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor);color:#fff}
   .pix-caixa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     border-color:var(--cor);padding:10px 12px}
   .pix-codigo{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;
@@ -993,7 +989,7 @@
   #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
     border-color:var(--cor) !important;color:var(--cor-texto);background:#fff}
   #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
-    outline:3px solid color-mix(in srgb,var(--cor2) 35%,#fff);outline-offset:1px}
+    outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
   .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
   .quantidade{border-color:var(--cor)}
   .quantidade button,.quantidade strong{color:var(--cor-escura)}
@@ -1016,6 +1012,26 @@
      inclusive a caixa de sabores completa (sai o verde). */
   .produto .botao-adicionar:not(:disabled),
   .produto-caixa .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
+  /* ---------- Ajuste v6.7: sem degrade, botoes na 1a cor ----------
+     Padrao aprovado na Contabilidade v2.8: nenhuma superficie em
+     degrade. Faixa, capa e cards do produto na 1a cor do lojista
+     (escurecida onde ja era, para legibilidade); a cor de destaque
+     fica so em icones/marca/detalhes (ex.: selo do produto).
+     Botoes na 1a cor solida: + Carrinho igual ao Finalizar, Pronto
+     do popout, carrinho do topo, subcategoria ativa e Continuar
+     comprando/Voltar ao Carrinho com letra branca. Enviar Pedido
+     verde WhatsApp e selo Promocao vermelho seguem solidos.
+     Popout branco comercial, titulos Carrinho/Finalizar sem
+     background e palavras nas cores do lojista mantidos. */
+  #faixa-topo{background:var(--cor)}
+  #capa{background:var(--cor-escura)}
+  .produto{background:var(--cor-escura)}
+  #promo-relampago{background:#b91f1f}
+  .esqueleto-bloco{background:#e2e8f0}
+  #botao-carrinho-topo{background:var(--cor);color:#fff}
+  .chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor);color:#fff}
+  .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -1267,8 +1283,8 @@ function variacoesDemo(prefixo, tamanhos, cores, estoquesEspeciais) {
 }
 const IMAGEM_DEMO_M = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23312e81'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E";
 const IMAGEM_DEMO_U = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%236d28d9'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EU%3C/text%3E%3C/svg%3E";
-const FOTO_DEMO_1 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23312e81'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g)'/%3E%3Ccircle cx='330' cy='55' r='70' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='55' cy='255' r='55' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
-const FOTO_DEMO_2 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g)'/%3E%3Ccircle cx='70' cy='50' r='65' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='345' cy='250' r='58' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+const FOTO_DEMO_1 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23312e81'/%3E%3Ccircle cx='330' cy='55' r='70' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='55' cy='255' r='55' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+const FOTO_DEMO_2 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%237c3aed'/%3E%3Ccircle cx='70' cy='50' r='65' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='345' cy='250' r='58' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
 const DADOS_DEMO = {
   loja: {
     nome: "Loja Demonstração",
@@ -2226,8 +2242,8 @@ function renderizarBanners() {
     }
     const cores = Array.isArray(banner.cores) && banner.cores.length === 2
       ? banner.cores : [corSegura(estado.loja.cor, "#111111"), corSegura(estado.loja.cor2, corSegura(estado.loja.cor, "#111111"))];
-    return '<div class="banner"><div class="banner-arte" style="background:linear-gradient(120deg,' +
-      escapar(corSegura(cores[0])) + "," + escapar(corSegura(cores[1])) + ')">' +
+    return '<div class="banner"><div class="banner-arte" style="background:' +
+      escapar(corSegura(cores[0])) + '">' +
       "<strong>" + escapar(banner.titulo || estado.loja.nome) + "</strong>" +
       (banner.texto ? "<span>" + escapar(banner.texto) + "</span>" : "") +
       "</div></div>";
@@ -2374,8 +2390,8 @@ function htmlFoto(produto) {
   const cores = Array.isArray(produto.cores) && produto.cores.length === 2
     ? produto.cores : [corSegura(estado.loja && estado.loja.cor, "#111111"), corSegura(estado.loja && estado.loja.cor2, corSegura(estado.loja && estado.loja.cor, "#111111"))];
   const inicial = String(produto.nome || "?").trim().charAt(0).toUpperCase() || "?";
-  return '<div class="foto-inicial" aria-hidden="true" style="background:linear-gradient(135deg,' +
-    escapar(corSegura(cores[0])) + "," + escapar(corSegura(cores[1])) + ')"><span>' +
+  return '<div class="foto-inicial" aria-hidden="true" style="background:' +
+    escapar(corSegura(cores[0])) + '"><span>' +
     escapar(inicial) + "</span></div>";
 }
 
