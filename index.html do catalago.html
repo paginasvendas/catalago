@@ -1,0 +1,3526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Catálogo online da loja: veja os produtos, monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#4c1d95">
+<title>Catálogo da Loja</title>
+<style>
+  :root{
+    --cor:#6d28d9;
+    --cor2:#111827;
+    --cor-botao:color-mix(in srgb, var(--cor) 62%, #111827);
+    --cor-clara:color-mix(in srgb, var(--cor) 12%, #ffffff);
+    --texto:#172033;
+    --texto-suave:#556072;
+    --fundo:#f4f5f8;
+    --cartao:#ffffff;
+    --borda:#dde1ea;
+    --verde:#067647;
+    --verde-fundo:#dcfae6;
+    --vermelho:#b42318;
+    --vermelho-fundo:#fee4e2;
+    --promo:#b91c1c;
+    --sombra:0 10px 30px rgba(23,32,51,.12);
+    --raio:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--fundo);color:var(--texto);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button:disabled{cursor:not-allowed}
+  input,textarea{font:inherit;color:inherit}
+  img{display:block;max-width:100%}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid color-mix(in srgb, var(--cor) 65%, #ffffff);outline-offset:2px;border-radius:8px}
+
+  /* ---------- Faixa do topo ---------- */
+  #faixa-topo{
+    background:var(--cor);color:#fff;text-align:center;
+    font-size:.85rem;font-weight:600;line-height:1.35;
+    padding:9px 16px;
+  }
+
+  /* ---------- Capa da loja ---------- */
+  #capa{
+    background:color-mix(in srgb, var(--cor) 82%, #0b1020);
+    color:#fff;
+  }
+  .capa-interna{
+    max-width:1180px;margin:0 auto;padding:26px 16px 24px;
+    display:flex;align-items:center;gap:16px;
+  }
+  #logo-loja{
+    width:76px;height:76px;flex:0 0 76px;border-radius:22px;
+    background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    font-size:2rem;font-weight:800;
+  }
+  #logo-loja img{width:100%;height:100%;object-fit:cover}
+  .capa-texto{min-width:0}
+  #nome-loja{font-size:1.55rem;line-height:1.15;font-weight:800;overflow-wrap:break-word}
+  .capa-linha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+  .selo-status{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.82rem;font-weight:700;line-height:1;
+    padding:8px 12px;border-radius:999px;background:#fff;color:var(--texto);
+  }
+  .selo-status .ponto{width:9px;height:9px;border-radius:50%;background:var(--verde);flex:0 0 9px}
+  .selo-status.fechado .ponto{background:var(--vermelho)}
+  #horario-hoje{font-size:.88rem;color:rgba(255,255,255,.92)}
+  .selo-demo{
+    font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:7px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);color:#fff;
+  }
+  .link-medidas{
+    display:inline-flex;align-items:center;min-height:36px;
+    font-size:.82rem;font-weight:700;line-height:1;text-decoration:none;
+    padding:8px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);color:#fff;
+  }
+  .link-medidas:active{background:rgba(255,255,255,.18)}
+
+  /* ---------- Layout ---------- */
+  #layout{
+    max-width:1180px;margin:0 auto;padding:16px;
+    display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;
+  }
+  #conteudo{min-width:0}
+
+  /* ---------- Banners ---------- */
+  #banners{position:relative;margin-bottom:16px}
+  #banners-trilho{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    border-radius:var(--raio);scrollbar-width:none;background:var(--cartao);
+    box-shadow:var(--sombra);
+  }
+  #banners-trilho::-webkit-scrollbar{display:none}
+  .banner{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;max-height:560px;position:relative;overflow:hidden}
+  .banner img{width:100%;height:100%;object-fit:cover}
+  .banner-arte{
+    width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;
+    padding:20px 24px;color:#fff;position:relative;overflow:hidden;
+  }
+  .banner-arte::after{
+    content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+    background:rgba(255,255,255,.16);
+  }
+  .banner-arte strong{font-size:1.35rem;line-height:1.15;max-width:75%;position:relative;z-index:1}
+  .banner-arte span{margin-top:6px;font-size:.92rem;color:rgba(255,255,255,.92);max-width:75%;position:relative;z-index:1}
+  .banner-seta{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    width:44px;height:44px;border-radius:50%;background:rgba(17,24,39,.55);color:#fff;
+    font-size:1.35rem;line-height:1;display:none;align-items:center;justify-content:center;
+  }
+  .banner-seta.anterior{left:10px}
+  .banner-seta.proxima{right:10px}
+  #banners-pontos{display:flex;justify-content:center;gap:7px;margin-top:10px}
+  #banners-pontos button{
+    width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  }
+  #banners-pontos button::before{content:"";width:9px;height:9px;border-radius:50%;background:#c3c9d6}
+  #banners-pontos button.ativo::before{background:var(--cor-botao)}
+
+  /* ---------- Promocao relampago ---------- */
+  #promo-relampago{
+    background:#b91f1f;color:#fff;
+    border-radius:var(--raio);padding:14px 16px;margin-bottom:16px;
+    display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+    box-shadow:0 8px 22px rgba(185,31,31,.28);
+  }
+  #promo-relampago[hidden]{display:none}
+  #promo-relampago svg{width:26px;height:26px;flex:none}
+  #promo-relampago .promo-textos{flex:1 1 auto;min-width:0}
+  #promo-relampago strong{display:block;font-size:clamp(.92rem,3.9vw,1.05rem);line-height:1.2}
+  #promo-relampago small{opacity:.92}
+  #promo-contador{
+    margin-left:auto;flex:none;font-size:clamp(1.65rem,7.4vw,1.95rem);font-weight:900;
+    font-variant-numeric:tabular-nums;background:rgba(0,0,0,.24);
+    border-radius:11px;padding:6px 12px;white-space:nowrap;line-height:1.1;
+  }
+  @media (max-width:430px){
+    #promo-relampago{padding:12px 10px;gap:6px}
+    #promo-relampago svg{width:20px;height:20px}
+    #promo-contador{padding:5px 8px}
+  }
+
+  /* ---------- Busca e categorias ---------- */
+  #ferramentas{margin-bottom:14px}
+  .busca{position:relative}
+  .busca svg{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;color:var(--texto-suave);pointer-events:none;
+  }
+  #campo-busca{
+    width:100%;min-height:50px;border:1.5px solid var(--borda);border-radius:14px;
+    background:var(--cartao);padding:12px 14px 12px 44px;font-size:1rem;
+  }
+  #campo-busca::placeholder{color:#7a8395}
+  .rotulo-filtro{
+    display:block;margin-top:14px;font-size:.76rem;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave);
+  }
+  #categorias,#subcategorias,#marcas{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+  }
+  #subcategorias{margin-top:8px;padding-left:2px}
+  .chip{
+    flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;
+    background:var(--cartao);border:1.5px solid var(--borda);
+    font-weight:700;font-size:.93rem;color:var(--texto);
+    display:inline-flex;align-items:center;gap:9px;max-width:100%;
+  }
+  .chip img{
+    width:28px;height:28px;flex:0 0 28px;border-radius:50%;object-fit:cover;
+    border:1.5px solid var(--borda);background:var(--cor-clara);
+  }
+  .chip span{overflow-wrap:break-word}
+  .chip.ativa{background:var(--cor-botao);border-color:var(--cor-botao);color:#fff}
+  .chip.ativa img{border-color:rgba(255,255,255,.7)}
+  .chip.subcategoria{min-height:40px;padding:7px 14px;font-size:.88rem;background:var(--cor-clara)}
+  .chip.subcategoria.ativa{background:var(--cor-botao);color:#fff}
+
+  /* ---------- Grade de produtos ---------- */
+  #grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .produto{
+    background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(23,32,51,.05);
+  }
+  .produto-foto{position:relative;aspect-ratio:4/3;background:var(--cor-clara)}
+  .produto-foto img{width:100%;height:100%;object-fit:cover}
+  .foto-inicial{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.96);font-size:3.4rem;font-weight:800;position:relative;overflow:hidden;
+  }
+  .foto-inicial::before,.foto-inicial::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);
+  }
+  .foto-inicial::before{width:120px;height:120px;left:-42px;top:-52px}
+  .foto-inicial::after{width:86px;height:86px;right:-28px;bottom:-38px}
+  .foto-inicial span{position:relative;z-index:1;text-shadow:0 3px 14px rgba(0,0,0,.22)}
+  .selo-produto{
+    position:absolute;left:0;top:0;z-index:2;max-width:100%;
+    background:#111827;color:#fff;font-size:.74rem;font-weight:800;line-height:1.2;
+    padding:6px 10px;border-radius:999px;overflow-wrap:anywhere;
+  }
+  .selo-produto.promo{background:var(--promo)}
+  .selo-produto.esgotado{left:auto;right:0;top:0;background:#fff;color:var(--vermelho);border:1.5px solid var(--vermelho)}
+  .miniaturas{
+    position:absolute;left:8px;bottom:8px;z-index:3;max-width:calc(100% - 16px);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;
+  }
+  .miniaturas::-webkit-scrollbar{display:none}
+  .miniatura{
+    width:44px;height:44px;flex:0 0 44px;border-radius:11px;overflow:hidden;padding:0;
+    border:2px solid rgba(255,255,255,.9);background:#fff;
+    box-shadow:0 3px 10px rgba(17,24,39,.35);
+  }
+  .miniatura img{width:100%;height:100%;object-fit:cover}
+  .miniatura.ativa{border-color:var(--cor-botao);outline:2px solid #fff;outline-offset:1px}
+  .produto-corpo{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .produto-marca{
+    font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--texto-suave);overflow-wrap:anywhere;
+  }
+  .produto-nome{font-size:.99rem;font-weight:750;line-height:1.3;overflow-wrap:break-word}
+  .produto-descricao{
+    font-size:.85rem;line-height:1.4;color:var(--texto-suave);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .precos{margin-top:auto;padding-top:2px}
+  .preco-antigo{font-size:.84rem;color:var(--texto-suave);text-decoration:line-through;margin-right:7px}
+  .preco{font-size:1.14rem;font-weight:800;color:var(--cor-botao);white-space:nowrap}
+  .variacao-grupo{display:flex;flex-direction:column;gap:6px}
+  .rotulo-variacao{
+    font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--texto-suave);
+  }
+  .tamanhos,.cores{display:flex;flex-wrap:wrap;gap:7px}
+  .tamanhos.aviso,.cores.aviso{outline:2.5px solid var(--vermelho);outline-offset:3px;border-radius:10px}
+  .tamanho,.cor-opcao{
+    min-width:44px;min-height:44px;padding:9px 11px;border-radius:11px;
+    border:1.5px solid var(--borda);background:#fff;font-weight:750;font-size:.92rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;
+  }
+  .cor-opcao{border-radius:999px;padding:9px 14px}
+  .cor-opcao .bolinha{
+    width:16px;height:16px;flex:0 0 16px;border-radius:50%;
+    border:1.5px solid #c3c9d6;
+  }
+  .tamanho.selecionado,.cor-opcao.selecionado{background:var(--cor-botao);border-color:var(--cor-botao);color:#fff}
+  .tamanho:disabled,.cor-opcao:disabled{
+    color:#98a2b3;background:#f2f4f7;text-decoration:line-through;cursor:not-allowed;
+  }
+  .cor-opcao:disabled .bolinha{opacity:.45}
+  .botao-adicionar{
+    min-height:48px;width:100%;border-radius:13px;margin-top:3px;
+    background:var(--cor-botao);color:#fff;font-weight:800;font-size:.97rem;padding:12px;
+  }
+  .botao-adicionar:active{transform:scale(.985)}
+  .botao-adicionar:disabled{background:#e4e7ec;color:#667085}
+  #sem-resultados{
+    text-align:center;padding:42px 18px;background:var(--cartao);
+    border:1px dashed var(--borda);border-radius:var(--raio);color:var(--texto-suave);
+  }
+  #sem-resultados strong{display:block;color:var(--texto);font-size:1.05rem;margin-bottom:6px}
+  #limpar-filtros{
+    margin-top:14px;min-height:44px;padding:10px 20px;border-radius:999px;
+    background:var(--cor-botao);color:#fff;font-weight:750;
+  }
+
+  /* ---------- Carrinho / pedido ---------- */
+  #carrinho{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--cartao);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(17,24,39,.28);
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(106%);transition:transform .28s ease;
+  }
+  #carrinho.aberto{transform:translateY(0)}
+  #fundo-carrinho{
+    position:fixed;inset:0;z-index:55;background:rgba(17,24,39,.52);
+  }
+  .carrinho-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .carrinho-topo h2{font-size:1.18rem}
+  #fechar-carrinho{
+    width:44px;height:44px;border-radius:50%;background:#f2f4f7;
+    font-size:1.3rem;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 44px;
+  }
+  #carrinho-vazio{
+    text-align:center;color:var(--texto-suave);padding:24px 12px;
+    border:1px dashed var(--borda);border-radius:14px;line-height:1.45;
+  }
+  .item-carrinho{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;
+    padding:12px 0;border-bottom:1px solid var(--borda);
+  }
+  .item-nome{font-weight:750;line-height:1.35;overflow-wrap:break-word}
+  .item-detalhe{font-size:.86rem;color:var(--texto-suave);margin-top:2px}
+  .item-total{font-weight:800;white-space:nowrap}
+  .item-acoes{display:flex;align-items:center;gap:10px;grid-column:1 / -1}
+  .quantidade{display:inline-flex;align-items:center;border:1.5px solid var(--borda);border-radius:999px;overflow:hidden}
+  .quantidade button{
+    width:44px;height:44px;font-size:1.2rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .quantidade button:disabled{color:#b7bfce}
+  .quantidade strong{min-width:34px;text-align:center}
+  .remover-item{min-height:44px;padding:8px 6px;color:var(--vermelho);font-weight:750}
+  .linha-total{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 0 4px;font-size:1.06rem;
+  }
+  .linha-total strong{font-size:1.28rem;color:var(--cor-botao)}
+  .campo{margin-top:13px}
+  .campo label{display:block;font-weight:750;font-size:.92rem;margin-bottom:6px}
+  .campo input,.campo textarea{
+    width:100%;border:1.5px solid var(--borda);border-radius:13px;background:#fff;
+    padding:12px 14px;font-size:1rem;min-height:50px;
+  }
+  .campo textarea{min-height:74px;resize:vertical}
+  .campo input.invalido,.campo textarea.invalido{border-color:var(--vermelho)}
+  #aviso-pedido{
+    margin-top:12px;font-size:.92rem;line-height:1.45;font-weight:650;color:var(--vermelho);
+  }
+  #aviso-pedido.sucesso{color:var(--verde)}
+  #enviar-pedido{
+    width:100%;min-height:56px;margin-top:15px;border-radius:15px;padding:14px;
+    background:#128c4b;color:#fff;font-size:1.04rem;font-weight:850;
+    box-shadow:0 8px 20px rgba(18,140,75,.28);
+  }
+  #enviar-pedido:disabled{background:#c9d2c9;box-shadow:none;color:#5c6b5c}
+
+  /* ---------- Barra fixa do celular ---------- */
+  #barra-carrinho{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--borda);
+    box-shadow:0 -8px 26px rgba(17,24,39,.13);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:12px;
+  }
+  #barra-resumo{min-width:0;flex:1;line-height:1.3}
+  #barra-itens{display:block;font-size:.82rem;color:var(--texto-suave);font-weight:650}
+  #barra-total{display:block;font-size:1.13rem;font-weight:850;white-space:nowrap}
+  #ver-pedido{
+    min-height:52px;padding:12px 22px;border-radius:14px;flex:0 0 auto;
+    background:var(--cor-botao);color:#fff;font-weight:850;font-size:1rem;
+  }
+
+  /* ---------- Avisos e estados ---------- */
+  #aviso-flutuante{
+    position:fixed;left:50%;bottom:104px;z-index:80;transform:translate(-50%,16px);
+    max-width:calc(100vw - 32px);background:#111827;color:#fff;text-align:center;
+    font-weight:700;line-height:1.4;padding:13px 18px;border-radius:14px;box-shadow:var(--sombra);
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  }
+  #aviso-flutuante.visivel{opacity:1;transform:translate(-50%,0)}
+  #tela-estado{
+    max-width:520px;margin:56px auto;padding:0 16px;text-align:center;
+  }
+  .cartao-estado{
+    background:var(--cartao);border:1px solid var(--borda);border-radius:20px;
+    padding:38px 24px;box-shadow:var(--sombra);
+  }
+  .cartao-estado h1{font-size:1.35rem;margin-bottom:10px}
+  .cartao-estado p{color:var(--texto-suave);line-height:1.55}
+  .girando{
+    width:46px;height:46px;margin:0 auto 18px;border-radius:50%;
+    border:5px solid var(--cor-clara);border-top-color:var(--cor-botao);
+    animation:girar .8s linear infinite;
+  }
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .icone-estado{
+    width:56px;height:56px;margin:0 auto 16px;border-radius:50%;
+    background:var(--vermelho-fundo);color:var(--vermelho);
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;
+  }
+  #tentar-novamente{
+    margin-top:20px;min-height:50px;padding:12px 26px;border-radius:14px;
+    background:var(--cor-botao);color:#fff;font-weight:850;
+  }
+  .somente-leitor{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+
+  /* ---------- Telas maiores ---------- */
+  @media (min-width:560px){
+    #grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .banner{aspect-ratio:21/7}
+    .banner-seta{display:flex}
+    .banner-arte{padding-left:66px;padding-right:66px}
+    .banner-arte strong,.banner-arte span{max-width:100%}
+  }
+  @media (min-width:760px){
+    body{padding-bottom:0}
+    .capa-interna{padding:34px 24px 30px}
+    #logo-loja{width:92px;height:92px;flex-basis:92px;font-size:2.4rem}
+    #nome-loja{font-size:2rem}
+    #layout{grid-template-columns:minmax(0,1fr) 320px;padding:22px 24px 34px;gap:22px}
+    #grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #barra-carrinho,#fundo-carrinho,#fechar-carrinho{display:none !important}
+    #carrinho{
+      position:sticky;top:18px;max-height:calc(100dvh - 36px);
+      border:1px solid var(--borda);border-radius:20px;box-shadow:var(--sombra);
+      padding:20px;transform:none;
+    }
+    #aviso-flutuante{bottom:28px}
+  }
+  @media (min-width:1080px){
+    #grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .banner-arte strong{font-size:1.7rem}
+  }
+  /* ---------- Fiel a pagina atual da loja (preto/branco) ---------- */
+  body{font-family:Arial,sans-serif;background:#fff;color:#000}
+  #faixa-topo{background:var(--cor);color:#fff;height:35px;display:flex;align-items:center;overflow:hidden;font-weight:700;font-size:.92rem}
+  #faixa-topo[hidden]{display:none}
+  .faixa-rolando{display:inline-flex;gap:18px;white-space:nowrap;padding-left:18px;animation:faixaRola 22s linear infinite}
+  @keyframes faixaRola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  #capa{background:#fff;background-image:none;color:#000}
+  .chip.ativa{background:#000;border-color:#000;color:#fff}
+  #banners-pontos button.ativo::before{background:#000}
+  #ver-pedido{background:#000}
+  #marcas .chip:not(:has(img)) span:first-child{border:1px solid #ccc;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center}
+  .capa-interna{max-width:1200px;margin:auto;padding:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  #logo-loja{width:60px;height:60px;flex:0 0 60px;border-radius:50px;overflow:hidden;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem}
+  #logo-loja img{width:100%;height:100%;object-fit:cover;display:block}
+  .capa-texto{flex:1;min-width:120px}
+  #nome-loja{font-size:1.15rem;margin:0}
+  .selo-status{background:#128337;color:#fff;font-weight:700;padding:4px 12px;border-radius:25px;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+  .selo-status.fechado{background:#b91c1c}
+  #horario-hoje{font-size:.85rem;color:#333}
+  .capa-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .capa-acoes select,.capa-acoes button{background:#000;color:#fff;border:none;border-radius:5px;padding:8px 10px;font-weight:bold;font-size:.95rem;cursor:pointer;min-height:40px}
+  #botao-carrinho-topo{position:relative;font-size:1.15rem}
+  #contador-topo{position:absolute;top:-7px;right:-7px;background:#d90429;color:#fff;border-radius:50%;min-width:20px;height:20px;font-size:.72rem;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  #ferramentas{max-width:1200px;margin:auto;padding:10px}
+  .chip{background:#fff;color:#000;border:1.5px solid #000;border-radius:8px}
+  .chip.ativa{background:#000;color:#fff}
+  #marcas{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;padding:10px 2px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  #marcas::-webkit-scrollbar{display:none}
+  #marcas .chip{flex:0 0 96px;width:96px;min-width:96px;flex-direction:column;align-items:center;border:none;background:transparent;color:#000;padding:0;gap:6px;font-size:.9rem;scroll-snap-align:start}
+  #marcas .chip img{width:96px;height:96px;flex:0 0 96px;object-fit:cover;border-radius:8px;border:1px solid #ccc}
+  #marcas .chip span{display:block;width:96px;min-height:2.5em;text-align:center;line-height:1.25;overflow-wrap:break-word}
+  #marcas .chip:not(:has(img)) span:first-child{width:96px;height:96px;min-height:96px}
+  @media (min-width:760px){#marcas .chip{flex-basis:110px;width:110px;min-width:110px}#marcas .chip img{width:110px;height:110px;flex-basis:110px}#marcas .chip span{width:110px}#marcas .chip:not(:has(img)) span:first-child{width:110px;height:110px;min-height:110px}}
+  #marcas .chip.ativa span{text-decoration:underline;font-weight:800}
+  #grade{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-evenly;margin:10px auto;max-width:1200px}
+  .produto{background:#000;color:#fff;padding:10px;border-radius:8px;width:168px;box-shadow:0 2px 5px rgba(0,0,0,.2);position:relative}
+  @media (max-width:380px){.produto{width:calc(50% - 16px)}}
+  .produto-foto{aspect-ratio:auto;height:150px}
+  .produto-foto img,.produto .foto-inicial{height:150px;width:100%;object-fit:cover;border-radius:8px 8px 0 0;display:block}
+  .produto-corpo{padding:10px 2px 2px;gap:6px}
+  .produto-marca{min-height:1.2em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .produto-nome{min-height:2.6em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .precos{min-height:1.5em;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .miniaturas{left:6px;bottom:6px;gap:5px;padding:0;max-width:calc(100% - 12px)}
+  .miniatura{width:34px;height:34px;flex:0 0 34px;border-radius:8px;border-width:2px}
+  .tamanhos,.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .cores{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .produto .tamanho,.produto .cor-opcao{width:100%;min-width:0;height:44px;min-height:44px;padding:0 4px;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .produto .cor-opcao{font-size:.82rem;gap:5px;padding:0 3px}
+  .produto .cor-opcao .bolinha{width:12px;height:12px;flex:0 0 12px}
+  .produto-descricao{min-height:2.38em}
+  .produto-nome{font-size:14px;font-weight:bold;margin-top:5px;color:#fff}
+  .produto-marca,.produto-descricao{color:#ddd}
+  .produto .tamanho,.produto .cor-opcao{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:6px}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{background:#fff;color:#000}
+  .produto .botao-adicionar{background:#fff;color:#000;font-weight:800;width:100%;height:48px;min-height:48px;padding:0 8px;border:none;border-radius:6px;cursor:pointer;white-space:nowrap;font-size:1rem;display:flex;align-items:center;justify-content:center}
+  .rotulo-variacao{color:#ddd}
+  .produto .preco{font-size:16px;color:#fff}
+  .produto .preco-antigo{color:#bbb}
+  .selo-produto{position:absolute;top:0;left:0;padding:5px 10px;font-weight:bold;border-radius:8px 0 6px 0;color:#fff;background:red;z-index:10}
+  .selo-produto.esgotado{left:auto;right:0;top:0;border-radius:0 8px 0 6px}
+  /* Com selo principal e Esgotado juntos, encolhem para nao sobrepor */
+  .produto:has(> .selo-produto.esgotado) > .selo-produto{font-size:.6rem;padding:4px 6px;letter-spacing:-.2px}
+  .selo-produto.novidade{background:blue}
+  #rodape{background:#fff;color:#000;padding:20px;font-family:Arial,sans-serif;border-top:1px solid #ccc;margin-top:24px}
+  .rodape-interna{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;max-width:1200px;margin:auto}
+  .rodape-interna h4{margin:0 0 8px}
+  .rodape-interna a{color:#000}
+  .rodape-compartilhar-endereco{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:underline}
+  .rodape-compartilhar-endereco svg{width:20px;height:20px;flex:none}
+  .rodape-redes{display:flex;align-items:center;gap:10px}
+  .rodape-redes a{width:44px;height:44px;border:1.5px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000}
+  .rodape-redes svg{width:22px;height:22px;display:block}
+  #whatsapp-flutuante{position:fixed;left:20px;bottom:20px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:#25d366;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:65;color:#fff}
+  #whatsapp-flutuante svg{width:30px;height:30px;fill:#fff}
+  #voltar-topo{position:fixed;right:20px;bottom:96px;width:52px;height:52px;border:none;border-radius:50%;background:#000;color:#fff;font-size:1.45rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:64;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease}
+  #voltar-topo.visivel{opacity:1;pointer-events:auto;transform:translateY(0)}
+  @media (min-width:760px){#voltar-topo{bottom:24px}}
+  .opcao-entrega,.opcao-pagamento{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--borda);font-weight:650}
+  .opcao-entrega input,.opcao-pagamento input{width:22px;height:22px;flex:none}
+  .produto-caixa{width:min(560px,calc(100% - 8px))}.sabores-caixa{margin:12px 0;text-align:left}
+  .sabores-progresso{font-weight:800;margin-bottom:8px}
+  .sabor-linha{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #333;min-width:0}
+  .sabor-linha img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+  .sabor-nome{flex:1;min-width:0;font-weight:700;overflow-wrap:break-word}
+  .sabor-nome small{display:block;font-weight:400;opacity:.75}
+  .sabor-qtd{display:flex;align-items:center;gap:4px;flex:none}
+  .sabor-qtd button{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;font-size:1.1rem;cursor:pointer}
+  .sabor-qtd button:disabled{opacity:.3;cursor:not-allowed}
+  .pix-caixa{border:1.5px solid #000;border-radius:10px;padding:12px;margin:10px 0;word-break:break-all}
+  .pix-caixa button{background:#000;color:#fff;border:none;border-radius:6px;padding:9px 16px;font-weight:800;margin-top:8px;cursor:pointer}
+  #finalizar-compra,#enviar-pedido{background:#000;color:#fff;width:100%;padding:15px;border:none;cursor:pointer;font-weight:800;border-radius:8px;margin-top:14px;min-height:52px}
+  #continuar-comprando,#voltar-carrinho{background:#ccc;color:#000;width:100%;padding:13px;border:none;cursor:pointer;font-weight:700;border-radius:8px;margin-top:10px;min-height:48px}
+  #checkout h2{margin-top:6px}
+  .linha-taxa{display:flex;justify-content:space-between;padding:8px 0;font-weight:700}
+  #faixa-frete{margin:12px 0 4px;padding:11px 12px;border-radius:10px;background:#fff7e6;border:1.5px solid #f0b429;font-weight:700;line-height:1.35}
+  #faixa-frete.ganhou{background:#e7f7ec;border-color:#128337;color:#0b5c2a}
+  #faixa-frete[hidden]{display:none}
+  .frete-barra{height:8px;border-radius:99px;background:#e8e2d2;margin-top:8px;overflow:hidden}
+  .frete-barra i{display:block;height:100%;background:#f0b429;border-radius:99px;transition:width .25s ease}
+  #faixa-frete.ganhou .frete-barra{background:#cdeeda}
+  #faixa-frete.ganhou .frete-barra i{background:#128337}
+  .pix-valor{font-weight:800;margin-bottom:6px}
+  .pix-codigo{font-size:.78rem;line-height:1.45;word-break:break-all}
+  .pix-aviso{font-size:.85rem;margin-top:6px}
+
+  /* ---------- Ajustes v2.9 (prints do Paulo) ---------- */
+  .capa-acoes{flex:1 1 100%;width:100%;display:flex;gap:8px;align-items:center;padding-right:5px}
+  .capa-acoes select{flex:1 1 auto;min-width:0}
+  #botao-horarios,#botao-medidas{flex:0 1 auto;white-space:nowrap}
+  #botao-carrinho-topo{flex:0 0 54px;width:54px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  #contador-topo{top:-6px;right:-4px;z-index:2}
+  @media (min-width:760px){.capa-acoes{flex:1 1 420px;width:auto;max-width:600px;margin-left:auto}}
+  .marcas-carrossel{position:relative}
+  #marcas .chip img{object-fit:contain;background:#fff;padding:4px}
+  #marcas .chip span{display:flex;align-items:flex-start;justify-content:center;min-height:2.5em}
+  .marcas-seta{display:none;position:absolute;top:48px;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;font-size:1.5rem;line-height:1;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+  .marcas-seta.anterior{left:0}.marcas-seta.proxima{right:0}
+  @media (min-width:760px){.marcas-seta{display:flex}#marcas{margin-left:50px;margin-right:50px}.marcas-seta{top:60px}}
+  .tamanhos,.cores{gap:5px}
+  .produto .tamanho,.produto .cor-opcao{height:36px;min-height:36px;padding:0 2px;font-size:.85rem}
+  .produto .cor-opcao{font-size:.8rem;padding:0 2px}
+  .foto-bolinhas{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;display:flex;gap:2px;align-items:center;justify-content:center;max-width:calc(100% - 12px)}
+  .foto-bolinha{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;background:transparent}
+  .foto-bolinha::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 4px rgba(0,0,0,.55);transition:all .18s ease}
+  .foto-bolinha.ativa::before{width:10px;height:10px;background:#fff;outline:2px solid rgba(0,0,0,.55);outline-offset:1px}
+  #voltar-topo{right:14px;bottom:92px;width:46px;height:46px;font-size:1.25rem}
+
+  /* ---------- Ajustes v3.0 (prints do Paulo) ---------- */
+  /* Finalizar Pedido: secao do carrinho some por completo, sem espaco acima */
+  #secao-carrinho[hidden]{display:none}
+  #formulario-pedido{margin-top:0}
+  #checkout h2{margin-top:0}
+  /* Bandas/marcas como na pagina dele: quadro 4/3 (proporcao das artes),
+     imagem preenchendo sem faixa branca e sem cortar a arte */
+  #marcas .chip{flex-basis:128px;width:128px;min-width:128px}
+  #marcas .chip img{width:128px;height:96px;flex-basis:96px;object-fit:cover;padding:0;background:transparent}
+  #marcas .chip span{width:128px}
+  #marcas .chip:not(:has(img)) span:first-child{width:128px;height:96px;min-height:96px}
+  @media (min-width:760px){
+    #marcas .chip{flex-basis:147px;width:147px;min-width:147px}
+    #marcas .chip img{width:147px;height:110px;flex-basis:110px}
+    #marcas .chip span{width:147px}
+    #marcas .chip:not(:has(img)) span:first-child{width:147px;height:110px;min-height:110px}
+    .marcas-seta{top:55px}
+  }
+  /* ---------- Ajustes v3.1: mesmos ajustes na Bom Doce ---------- */
+  /* Topo distribuido tambem sem select de marcas (Bom Doce nao tem
+     marcas): Horarios ocupa o espaco ao lado do carrinho, sem buraco */
+  .capa-acoes:has(#select-marcas[hidden]) #botao-horarios{flex:1 1 auto}
+  /* Categorias em carrossel responsivo, igual as bandas: uma fileira
+     rolando na lateral, chips da mesma altura, nome sem quebrar */
+  .categorias-carrossel{position:relative}
+  #categorias,#subcategorias{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  #categorias::-webkit-scrollbar,#subcategorias::-webkit-scrollbar{display:none}
+  #categorias .chip,#subcategorias .chip{flex:0 0 auto;scroll-snap-align:start}
+  #categorias .chip span,#subcategorias .chip span{white-space:nowrap}
+  .categorias-seta{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;background:#000;color:#fff;font-size:1.5rem;line-height:1;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+  .categorias-seta.anterior{left:0}.categorias-seta.proxima{right:0}
+  @media (min-width:760px){.categorias-seta{display:flex}#categorias{margin-left:50px;margin-right:50px}}
+  /* Categoria com imagem vira quadro 4/3 igual as bandas: imagem
+     preenchendo, sem faixa branca e sem cortar a arte 4/3 */
+  #categorias.com-imagem .chip{flex:0 0 128px;width:128px;min-width:128px;flex-direction:column;align-items:center;border:none;background:transparent;color:#000;padding:0;gap:6px;font-size:.9rem;border-radius:0;min-height:0}
+  #categorias.com-imagem .chip img{width:128px;height:96px;flex:0 0 96px;object-fit:cover;padding:0;background:transparent;border-radius:8px;border:1px solid #ccc}
+  #categorias.com-imagem .chip span{display:flex;align-items:flex-start;justify-content:center;width:128px;min-height:2.5em;text-align:center;line-height:1.25;white-space:normal;overflow-wrap:break-word}
+  #categorias.com-imagem .chip:not(:has(img)) span{width:128px;height:96px;min-height:96px;align-items:center;border:1px solid #ccc;border-radius:8px;padding:8px}
+  #categorias.com-imagem .chip.ativa{background:transparent;color:#000}
+  #categorias.com-imagem .chip.ativa span{text-decoration:underline;font-weight:800}
+  @media (min-width:760px){
+    #categorias.com-imagem .chip{flex-basis:147px;width:147px;min-width:147px}
+    #categorias.com-imagem .chip img{width:147px;height:110px;flex-basis:110px}
+    #categorias.com-imagem .chip span{width:147px}
+    #categorias.com-imagem .chip:not(:has(img)) span{width:147px;height:110px;min-height:110px}
+  }
+  /* Caixa de doces: foto em 4/3 preenchendo o card largo, sem o corte
+     da altura fixa de 150px; bolinhas centradas embaixo da foto */
+  .produto-caixa .produto-foto{aspect-ratio:4/3;height:auto}
+  .produto-caixa .produto-foto img,.produto-caixa .foto-inicial{height:100%}
+  /* Seletor de sabores alinhado: linhas da mesma altura, foto ou
+     placeholder do mesmo tamanho, nome alinhado e -/+ enxutos iguais */
+  .sabores-progresso{line-height:1.35}
+  .sabor-linha{min-height:60px;gap:10px}
+  .sabor-linha img,.sabor-foto-vazia{width:44px;height:44px;flex:0 0 44px;border-radius:8px}
+  .sabor-foto-vazia{display:flex;align-items:center;justify-content:center;background:#333;color:#fff;font-weight:800;font-size:1.05rem}
+  .sabor-nome{line-height:1.3}
+  .sabor-qtd{gap:6px}
+  .sabor-qtd button{width:36px;height:36px;flex:0 0 36px;padding:0}
+  .sabor-qtd strong{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+
+  /* ---------- Ajustes v3.2: carrinho de sabores editavel (v4.6: sem linhas divisorias entre sabores) ---------- */
+  .item-sabores{grid-column:1 / -1;margin-top:4px;border-top:1px solid var(--borda)}
+  .item-sabores-progresso{font-weight:800;padding:10px 0 2px}
+  .carrinho-sabor{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0}
+  .carrinho-sabor-info{min-width:0}
+  .carrinho-sabor-nome{font-weight:750;overflow-wrap:break-word}
+  .carrinho-sabor-valor{color:#555;font-size:.92rem;margin-top:2px}
+  .carrinho-sabor .quantidade button{width:36px;height:36px}
+  .carrinho-sabor .quantidade strong{min-width:30px}
+  .remover-sabor{width:36px;height:36px;border:none;border-radius:50%;background:#fee2e2;color:#b91c1c;font-size:1.15rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .adicionar-sabores{width:100%;min-height:46px;margin-top:10px;border:1.5px solid #000;border-radius:8px;background:#fff;color:#000;font-weight:800;cursor:pointer}
+  .novos-sabores{margin-top:4px}
+  .novo-sabor{display:flex;align-items:center;gap:10px;padding:9px 0}
+  .novo-sabor-nome{flex:1;min-width:0;font-weight:700;overflow-wrap:break-word}
+  .novo-sabor-nome small{display:block;font-weight:400;color:#666}
+  .novo-sabor button{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1.5px solid #000;background:#000;color:#fff;font-size:1.15rem;cursor:pointer}
+  .novo-sabor button:disabled{opacity:.3;cursor:not-allowed}
+  #finalizar-compra:disabled{opacity:.45;cursor:not-allowed}
+  /* WhatsApp alinhado com voltar ao topo: mesma linha, altura e distancia
+     das bordas, acima da barra do carrinho */
+  #whatsapp-flutuante{left:14px;bottom:92px;width:46px;height:46px}
+  #whatsapp-flutuante svg{width:26px;height:26px}
+  #voltar-topo{right:14px;bottom:92px;width:46px;height:46px;transform:none}
+  #voltar-topo svg{width:22px;height:22px;display:block}
+  @media (min-width:760px){#whatsapp-flutuante{left:20px;bottom:24px}#voltar-topo{right:20px;bottom:24px}}
+  /* ---------- Ajustes v3.5 (prints do Paulo) ---------- */
+  /* Selo encostado no canto do CARD (nao so da foto): sem faixa preta
+     sobrando acima/a esquerda, arredondamento acompanhando o card */
+  .produto > .selo-produto{top:-1px;left:-1px;border-radius:8px 0 6px 0}
+  .produto > .selo-produto.esgotado{left:auto;right:-1px;top:-1px;border-radius:0 8px 0 6px}
+  /* Logo enchendo todo o circulo do topo, sem margem interna nem borda */
+  #logo-loja{border:none}
+  #logo-loja img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Icone do carrinho padrao: SVG de traco branco, centrado no botao */
+  .capa-acoes select,.capa-acoes button{min-height:44px}
+  #botao-carrinho-topo{color:#fff}
+  #botao-carrinho-topo svg{width:26px;height:26px;display:block;flex:none}
+  /* ---------- Ajustes v3.6 (prints do Paulo) ---------- */
+  /* Tamanhos/cores sem espaco vazio: fileira incompleta estica e
+     preenche a largura toda (GG/XGG sem buraco ao lado) */
+  .tamanhos,.cores{display:flex;flex-wrap:wrap;gap:4px}
+  .tamanhos .tamanho{flex:1 1 calc(33.333% - 4px);width:auto}
+  .cores .cor-opcao{flex:1 1 calc(50% - 4px);width:auto}
+  /* Padding menor e linha (borda) mais fina nos botoes de variacao */
+  .produto .tamanho,.produto .cor-opcao{height:32px;min-height:32px;padding:0;border-width:1px}
+  .produto .cor-opcao{gap:4px}
+  .variacao-grupo{gap:4px}
+  .produto-corpo{gap:5px}
+  /* Botao + Carrinho com height menor */
+  .produto .botao-adicionar{height:38px;min-height:38px;padding:0 8px;margin-top:1px}
+  /* ---------- Ajustes v3.7 (prints do Paulo) ---------- */
+  /* So loja de roupas (body.loja-roupas, marcado no renderizarCapa):
+     logo ampliada dentro do circulo para o desenho encostar na linha
+     (a imagem da logo tem margem branca propria; zoom calibrado com a
+     logo real das Camisetas de Bandas, texto sem corte feio) e select
+     do filtro (Bandas) so do tamanho do nome, com Horarios, Medidas e
+     carrinho na mesma linha. Demais lojas ficam como estavam. */
+  body.loja-roupas #logo-loja img{transform:translateY(2%) scale(1.42)}
+  body.loja-roupas .capa-acoes select{flex:0 0 auto;width:auto;max-width:140px;text-overflow:ellipsis}
+  @media (max-width:380px){
+    body.loja-roupas .capa-acoes{gap:6px}
+    body.loja-roupas .capa-acoes select,body.loja-roupas #botao-horarios,body.loja-roupas #botao-medidas{padding:8px}
+  }
+  /* ---------- Ajustes v3.8 (prints do Paulo) ---------- */
+  /* Menu da pagina distribuido responsivamente: fileira ocupando a
+     largura toda, botoes de texto dividindo o espaco igualmente,
+     mesma altura e gaps iguais, carrinho com largura fixa padrao,
+     sem vazio a direita. Vale para todas as lojas (na Bom Doce o
+     select some e Horarios + carrinho se distribuem). */
+  .capa-acoes{padding-right:0;flex-wrap:nowrap}
+  .capa-acoes select,#botao-horarios,#botao-medidas{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.loja-roupas .capa-acoes select{flex:1 1 0;width:auto;max-width:none}
+  #botao-carrinho-topo{flex:0 0 54px}
+  /* Popout da tabela de medidas: centralizado, responsivo, conteudo
+     rolando dentro quando alto; imagem e valores juntos */
+  #fundo-medidas{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  #fundo-medidas[hidden]{display:none}
+  .popout-medidas{background:#fff;color:#000;border-radius:16px;width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .popout-medidas-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .popout-medidas-topo h2{margin:0;font-size:1.2rem}
+  #fechar-medidas{flex:0 0 40px;width:40px;height:40px;border:none;border-radius:50%;background:#ececf1;color:#000;font-size:1.15rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .popout-medidas img{width:100%;height:auto;max-height:52dvh;object-fit:contain;display:block;border-radius:10px;background:#fff}
+  .tabela-medidas{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+  .tabela-medidas th,.tabela-medidas td{padding:9px 6px;text-align:center;border-bottom:1px solid #e5e7eb}
+  .tabela-medidas th{background:#000;color:#fff;font-size:.92rem}
+  .tabela-medidas th small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
+  .tabela-medidas td:first-child,.tabela-medidas th:first-child{text-align:left;font-weight:800}
+  .tabela-medidas tbody tr:nth-child(even){background:#f6f6f8}
+  /* ---------- Ajustes v4.0/v4.1: sabores compactos p/ muitos sabores ---------- */
+  .botao-escolher-sabores{width:100%;min-height:42px;border:1.5px solid #fff;background:#fff;color:#000;border-radius:9px;font-weight:800;cursor:pointer;padding:8px}
+  .estrela-especial{color:#f59e0b;font-weight:800}
+  .legenda-sabores{font-size:.85rem;opacity:.85;margin-top:2px}
+  #fundo-sabores{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 0}
+  #fundo-sabores[hidden]{display:none}
+  .popout-sabores{background:#111;color:#fff;border-radius:16px 16px 0 0;width:100%;max-width:560px;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  #conteudo-sabores{flex:1;min-height:0;display:flex;flex-direction:column}
+  @media(min-width:700px){#fundo-sabores{align-items:center}}
+  .popout-sabores-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .popout-sabores-topo h2{margin:0;font-size:1.15rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #fechar-sabores{flex:0 0 40px;width:40px;height:40px;border:none;border-radius:50%;background:#26262e;color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer}
+  .busca-sabores{width:100%;min-height:44px;border:1.5px solid #444;border-radius:10px;background:#1c1c22;color:#fff;padding:10px 12px;font-size:1rem;margin:12px 0 4px}
+  .lista-sabores-seletor{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
+  .lista-sabores-seletor .sabor-linha{min-height:54px}
+  .lista-sabores-seletor .sabor-linha img,.lista-sabores-seletor .sabor-foto-vazia{width:40px;height:40px;flex-basis:40px}
+  .sabores-sem-resultado{color:#bbb;padding:14px 2px;font-weight:650}
+  .popout-sabores-rodape{border-top:1px solid #333;padding-top:12px;margin-top:8px}
+  .popout-sabores-rodape .sabores-progresso{margin-bottom:10px}
+  .botao-pronto-sabores{width:100%;min-height:46px;border:none;border-radius:10px;background:#fff;color:#000;font-weight:850;cursor:pointer}
+  .novos-sabores-lista{max-height:260px;overflow-y:auto}
+  .busca-novos-sabores{width:100%;min-height:42px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;color:#000;padding:9px 11px;font-size:1rem;margin-top:10px}
+  .novos-sabores .sabores-sem-resultado{color:#555}
+  /* ---------- Ajuste v5.1: carrinho volta ate o topo ----------
+     Ultima palavra do Paulo: painel Carrinho/Finalizar Pedido na
+     tela toda, sem espaco acima (como na v4.2), para camisetas,
+     Bom Doce e qualquer loja futura criada pelo app. Rolagem
+     interna; fechar/voltar alcancaveis; botoes flutuantes somem
+     com o painel aberto. */
+  @media (max-width:759px){
+    #carrinho{top:0;height:100dvh;max-height:none;border-radius:0;
+      padding-top:18px}
+    body.carrinho-aberto #whatsapp-flutuante,
+    body.carrinho-aberto #voltar-topo{display:none !important}
+    #rodape{padding-bottom:118px}
+  }
+  /* ---------- Ajuste v4.9: + Carrinho verde na caixa de sabores ----------
+     Pedido do Paulo na Bom Doce: quando o botao + Carrinho aparece
+     (caixa completa, depois do Pronto), ele fica verde. So produto
+     caixa; camisetas e demais lojas seguem com o botao branco. */
+  .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
+  /* ---------- Ajuste v5.2: popout de sabores com respiro igual ----------
+     Pedido do Paulo com print circulando topo e rodape: na hora de
+     escolher o sabor, espaco um pouco maior em cima e o mesmo tamanho
+     embaixo, como um popout de verdade (antes encostava embaixo e o
+     titulo ficava apertado no topo). Carrinho/Finalizar segue ate o
+     topo como na v5.1. */
+  #fundo-sabores{align-items:center;padding:40px 12px}
+  .popout-sabores{border-radius:16px;height:calc(100dvh - 80px);
+    max-height:calc(100dvh - 80px)}
+  /* ---------- Ajuste v5.3: fundo travado atras do popout ----------
+     Pedido do Paulo: com o popout de sabores aberto, o conteudo
+     atras nao rola nem clica ate fechar. Mesmo bloqueio no popout
+     de medidas e no painel do carrinho. A lista do popout e o
+     painel rolam por dentro (overscroll contido); fechar, Pronto
+     ou Esc destrava e volta a posicao onde a pagina estava. */
+  body.fundo-travado{position:fixed;left:0;right:0;width:100%;
+    overflow:hidden;overscroll-behavior:none}
+  body.fundo-travado #whatsapp-flutuante,
+  body.fundo-travado #voltar-topo{display:none !important}
+  #fundo-sabores,#fundo-medidas,#fundo-carrinho{
+    overscroll-behavior:contain;touch-action:none}
+  .lista-sabores-seletor,.popout-medidas,#carrinho{
+    overscroll-behavior:contain;touch-action:pan-y}
+  /* ---------- Ajuste v5.5: cores da loja na pagina inteira ----------
+     Pedido do Paulo com prints: mudou as cores no app e a pagina nao
+     carregava (so a faixa). O bloco antigo preto/branco fixava #000
+     em topo, botoes e cards por cima de --cor/--cor2. Agora a cor
+     principal e a de destaque valem em tudo: faixa, capa, botoes do
+     topo (Bandas/Horarios/Medidas/carrinho), chips, cards, preco,
+     barra inferior, carrinho, finalizar, popout de sabores, medidas
+     e rodape. Selo Promocao vermelho, Aberto/Fechado e + Carrinho
+     verde da caixa seguem semanticos. */
+  :root{--cor-botao:var(--cor);
+    --cor-escura:color-mix(in srgb,var(--cor) 84%,#000);
+    --cor2-escura:color-mix(in srgb,var(--cor2) 84%,#000)}
+  #faixa-topo{background:var(--cor)}
+  #capa{background:var(--cor-escura);color:#fff}
+  #nome-loja{color:#fff}
+  #horario-hoje{color:rgba(255,255,255,.94)}
+  #logo-loja{background:#fff;color:var(--cor-escura)}
+  .capa-acoes select,.capa-acoes button{background:var(--cor);color:#fff}
+  #botao-carrinho-topo{background:var(--cor)}
+  .chip{border-color:var(--cor);color:var(--cor-escura)}
+  .chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+  .chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor)}
+  #marcas .chip,#categorias.com-imagem .chip{color:var(--cor-escura)}
+  #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{background:transparent;color:var(--cor-escura)}
+  #banners-pontos button.ativo::before{background:var(--cor)}
+  .marcas-seta,.categorias-seta,#voltar-topo{background:var(--cor)}
+  .produto{background:var(--cor-escura);color:#fff}
+  .produto .preco{color:color-mix(in srgb,var(--cor) 32%,#fff)}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{background:#fff;color:var(--cor-escura)}
+  .produto .botao-adicionar{background:#fff;color:var(--cor-escura)}
+  .botao-escolher-sabores{background:#fff;color:var(--cor-escura);border-color:#fff}
+  .selo-produto{background:var(--cor2)}
+  .selo-produto.promo{background:var(--promo)}
+  .selo-produto.esgotado{background:#fff;color:var(--vermelho)}
+  #ver-pedido{background:var(--cor)}
+  #barra-total{color:var(--cor-escura)}
+  .linha-total strong{color:var(--cor-escura)}
+  #finalizar-compra{background:var(--cor)}
+  #enviar-pedido{background:#128c4b}
+  .pix-caixa{border-color:var(--cor)}
+  .pix-caixa button{background:var(--cor)}
+  .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
+  .novo-sabor button{background:var(--cor);border-color:var(--cor)}
+  .quantidade button{color:var(--cor-escura)}
+  .popout-sabores{background:color-mix(in srgb,var(--cor) 76%,#000);color:#fff}
+  #fechar-sabores{background:rgba(255,255,255,.18);color:#fff}
+  .busca-sabores{border-color:rgba(255,255,255,.45);background:rgba(0,0,0,.28)}
+  .sabor-foto-vazia{background:rgba(255,255,255,.2)}
+  .sabor-qtd button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65)}
+  .botao-pronto-sabores{background:var(--cor);color:#fff}
+  .tabela-medidas th{background:var(--cor)}
+  #rodape{border-top:3px solid var(--cor)}
+  .rodape-interna h4{color:var(--cor-escura)}
+  .rodape-interna a{color:var(--cor-escura)}
+  .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
+  #aviso-flutuante{background:var(--cor-escura)}
+  /* ---------- Ajuste v5.6: popout de sabores sem linhas ----------
+     Print do Paulo com linhas azuis sobre as divisorias do popout
+     colorido: remover a linha sob o titulo/legenda, entre os
+     sabores e acima do progresso/Pronto. Espacamento limpo,
+     cores da loja mantidas. */
+  .lista-sabores-seletor .sabor-linha{border-top:none}
+  .popout-sabores-rodape{border-top:none}
+  /* ---------- Ajuste v5.7: popout de sabores em cor padrao ----------
+     Pedido do Paulo: "O popout quero numa cor padrao". O popout de
+     sabores volta ao preto/branco de antes das cores da loja;
+     o resto da pagina segue nas cores escolhidas. */
+  .popout-sabores{background:#111;color:#fff}
+  #fechar-sabores{background:#26262e;color:#fff}
+  .busca-sabores{border-color:#444;background:#1c1c22;color:#fff}
+  .popout-sabores .sabor-foto-vazia{background:#333;color:#fff}
+  .popout-sabores .sabor-qtd button{background:#000;border-color:#fff;color:#fff}
+  .botao-pronto-sabores{background:#fff;color:#000}
+  /* ---------- Ajuste v5.8: popout em cor comercial clara ----------
+     Pedido do Paulo: carregou preto; quer uma cor comercial que
+     combine com o fundo branco da loja e das outras futuras lojas.
+     Popout branco/claro padrao para qualquer loja, texto escuro,
+     seletores e Pronto em azul comercial neutro; o resto da pagina
+     segue nas cores escolhidas da loja. */
+  .popout-sabores{background:#fff;color:#1f2430;
+    box-shadow:0 18px 50px rgba(15,23,42,.28)}
+  #fechar-sabores{background:#eef2f7;color:#334155}
+  .busca-sabores{border-color:#d7dee8;background:#f6f8fb;color:#1f2430}
+  .popout-sabores .sabor-foto-vazia{background:#e8eef6;color:#2563eb}
+  .popout-sabores .sabor-qtd button{background:#fff;
+    border-color:#cbd5e1;color:#1f2430}
+  .popout-sabores .sabores-sem-resultado{color:#64748b}
+  .botao-pronto-sabores{background:#2563eb;color:#fff}
+  /* ---------- Ajuste v5.9: Pronto na cor principal da loja ----------
+     Pedido do Paulo: o botao Pronto assume a cor principal que o
+     lojista usar; o popout segue branco comercial padrao. Sem cor
+     salva, Pronto fica no azul comercial padrao. */
+  .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
+
+  /* ---------- Ajuste v6.0: layout padrao de venda ----------
+     Linha de confianca, ordenacao/promocoes, esqueleto, foto
+     ampliada, checkout com rotulos/observacao/barra fixa. */
+  .linha-confianca{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.86rem;font-weight:600;opacity:.96}
+  .linha-confianca span{display:inline-flex;align-items:center;gap:5px}
+  .linha-confianca svg{width:16px;height:16px;flex:none}
+  .ordenacao-linha{display:flex;gap:8px;align-items:center;margin:12px 0 4px}
+  .ordenacao-linha label{font-weight:700;font-size:.9rem}
+  #ordenar-produtos{flex:1;min-height:44px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;padding:8px 10px;font-size:.95rem;min-width:0}
+  #filtro-promocoes{min-height:44px;border:1.5px solid var(--promo);background:#fff;color:var(--promo);border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;flex:none}
+  #filtro-promocoes.ativo{background:var(--promo);color:#fff}
+  .esqueleto-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+  .esqueleto-card{border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff}
+  .esqueleto-bloco{border-radius:8px;background:#e2e8f0;animation:esqueleto-pulso 1.2s ease-in-out infinite alternate}
+  .esqueleto-foto{aspect-ratio:4/3}
+  .esqueleto-linha{height:14px;margin-top:10px}
+  .esqueleto-linha.curta{width:55%}
+  @keyframes esqueleto-pulso{from{opacity:.55}to{opacity:1}}
+  #fundo-foto-ampliada{position:fixed;inset:0;background:rgba(10,12,18,.88);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+  #fundo-foto-ampliada[hidden]{display:none}
+  .foto-ampliada-caixa{max-width:min(920px,100%);max-height:100%;text-align:center}
+  .foto-ampliada-caixa img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:14px;object-fit:contain;background:#fff}
+  .foto-ampliada-nome{color:#fff;font-weight:700;margin-top:10px}
+  #fechar-foto-ampliada{position:absolute;top:14px;right:14px;width:46px;height:46px;border:none;border-radius:50%;background:#fff;color:#111;font-size:26px;cursor:pointer}
+  .produto-foto img[data-foto-principal]{cursor:zoom-in}
+  #checkout .campo label{display:block;font-weight:700;margin:0 0 6px;font-size:.92rem}
+  #cliente-observacao{width:100%;min-height:74px;border:1.8px solid #000;border-radius:8px;padding:12px;font-size:15px;font-family:inherit;resize:vertical;box-sizing:border-box}
+  .barra-checkout{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(10px + env(safe-area-inset-bottom));margin-top:16px;border-top:1px solid #e5e7eb;display:flex;gap:12px;align-items:center;z-index:5}
+  .barra-checkout .barra-total{flex:none;line-height:1.15}
+  .barra-checkout .barra-total small{display:block;color:#64748b;font-weight:600}
+  .barra-checkout .barra-total strong{font-size:1.12rem}
+  .barra-checkout #enviar-pedido{flex:1;margin-top:0}
+  .rodape-local{font-weight:600;margin:0 0 6px}
+
+  /* ---------- Ajuste v6.1: checkout/carrinho nas cores, Pix minimizado ----------
+     Prints do Paulo: remover linhas de entrega/pagamento, chave Pix
+     minimizada com Copiar ao lado, carrinho e finalizar nas cores da
+     loja em todas as paginas, Continuar comprando com letra branca.
+     Mascaras e observacao da v6.0 conferidas e mantidas. */
+  .opcao-entrega,.opcao-pagamento{border-bottom:none}
+  .item-carrinho{border-bottom:none}
+  .item-sabores{border-top:none}
+  .barra-checkout{border-top:none}
+  .carrinho-topo{background:var(--cor);color:#fff;
+    border-radius:14px;padding:12px 14px}
+  .carrinho-topo h2{color:#fff;margin:0}
+  #fechar-carrinho{background:rgba(255,255,255,.22);color:#fff}
+  #checkout h2{background:var(--cor);color:#fff;
+    border-radius:14px;padding:14px}
+  #checkout h3{color:var(--cor-escura)}
+  #checkout .campo label{color:var(--cor-escura)}
+  #checkout .campo input,#checkout .campo textarea,#agendamento{
+    border-color:var(--cor) !important}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#agendamento:focus{
+    outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  .item-total,.linha-total strong,.barra-checkout .barra-total strong{color:var(--cor-escura)}
+  .quantidade{border-color:var(--cor)}
+  .quantidade button{color:var(--cor-escura)}
+  #finalizar-compra{background:var(--cor);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor);color:#fff}
+  .pix-caixa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border-color:var(--cor);padding:10px 12px}
+  .pix-codigo{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;word-break:normal;font-size:.86rem}
+  .pix-caixa button{flex:0 0 auto;margin-top:0;min-height:44px;
+    background:var(--cor);color:#fff;padding:10px 18px}
+  .pix-aviso{flex:1 1 100%;margin-top:0}
+  /* ---------- Ajuste v6.2: busca acima dos banners e textos padrao ----------
+     Prints do Paulo: barra de busca acima dos banners; remover linha
+     de confianca, Ordenar/Promocoes e Total geral duplicado; titulos
+     Carrinho/Finalizar Pedido sem X e sem background; textos do
+     rodape, carrinho e finalizar sem pegar as cores da loja. Botoes
+     principais seguem nas cores da loja com letra branca. */
+  .busca-acima-banners{margin:0 0 14px}
+  .carrinho-topo{background:none;color:#1f2430;border-radius:0;padding:2px 0 10px}
+  .carrinho-topo h2{color:#1f2430}
+  #checkout h2{background:none;color:#1f2430;border-radius:0;padding:2px 0 10px}
+  #carrinho,#checkout,#rodape{color:#1f2430}
+  #carrinho h2,#carrinho h3,#checkout h2,#checkout h3,#checkout .campo label,
+  #carrinho .item-nome,#carrinho .carrinho-sabor-nome,#carrinho .sabores-progresso,
+  #carrinho .linha-total,#carrinho .linha-total strong,#carrinho .item-total,
+  #checkout .opcao-entrega,#checkout .opcao-pagamento,#checkout .linha-total,
+  #checkout .linha-total strong,#checkout .barra-total,#checkout .barra-total small,
+  #checkout .barra-total strong,#checkout #faixa-frete-texto,#checkout .linha-taxa,
+  #rodape .rodape-interna h4,#rodape .rodape-interna p,#rodape .rodape-interna a,
+  #rodape .rodape-local{color:#1f2430}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,#carrinho .item-sabores{color:#475569}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:#cbd5e1 !important;color:#1f2430;background:#fff}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
+    outline:3px solid #dbeafe;outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:#1f2430}
+  .quantidade{border-color:#cbd5e1}
+  .quantidade button,.quantidade strong{color:#1f2430}
+  .pix-caixa{border-color:#cbd5e1;color:#1f2430}
+  .adicionar-sabores{border-color:#cbd5e1;color:#1f2430}
+  #rodape{border-top:1px solid #e5e7eb}
+  .rodape-redes a{border-color:#cbd5e1;color:#1f2430}
+  /* + Carrinho na cor principal escolhida pelo lojista, letra branca.
+     Caixa de sabores completa mantem o verde pedido na v4.9. */
+  .produto .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
+  .produto-caixa .botao-adicionar:not(:disabled){background:#15803d;color:#fff}
+  /* ---------- Ajuste v6.3: palavras nas cores do lojista ----------
+     Paulo: a v6.2 voltou as letras para o preto; check em todas as
+     palavras das paginas nas cores escolhidas pelo lojista, com
+     criterio comercial. Titulos, rotulos, destaques, precos e
+     totais na cor principal escurecida; texto corrido tingido da
+     cor da loja e legivel; secundario tingido mais suave. Titulos
+     Carrinho/Finalizar seguem sem X e sem background, so a cor da
+     letra muda. + Carrinho, inclusive caixa de sabores completa,
+     na mesma cor do Finalizar Compra (cor principal), nao verde. */
+  :root{--cor-texto:color-mix(in srgb,var(--cor) 62%,#1f2430);
+    --cor-suave:color-mix(in srgb,var(--cor) 42%,#475569)}
+  .rotulo-filtro{color:var(--cor-escura)}
+  .busca svg{color:var(--cor-escura)}
+  #campo-busca{border-color:var(--cor);color:var(--cor-texto)}
+  #campo-busca::placeholder{color:var(--cor-suave)}
+  #sem-resultados strong{color:var(--cor-escura)}
+  #sem-resultados{color:var(--cor-suave)}
+  #barra-itens{color:var(--cor-suave)}
+  #barra-total{color:var(--cor-escura)}
+  .carrinho-topo{background:none;color:var(--cor-escura)}
+  .carrinho-topo h2{color:var(--cor-escura)}
+  #checkout h2{background:none;color:var(--cor-escura)}
+  #carrinho,#checkout,#rodape{color:var(--cor-texto)}
+  #carrinho h2,#carrinho h3,#checkout h2,#checkout h3,#checkout .campo label,
+  #carrinho .item-nome,#carrinho .carrinho-sabor-nome,#carrinho .sabores-progresso,
+  #carrinho .item-sabores-progresso,#carrinho .linha-total strong,
+  #carrinho .item-total,#checkout .linha-total strong,
+  #checkout .barra-total strong,#rodape .rodape-interna h4{color:var(--cor-escura)}
+  #carrinho .linha-total,#checkout .opcao-entrega,#checkout .opcao-pagamento,
+  #checkout .linha-total,#checkout .barra-total,#checkout #faixa-frete-texto,
+  #checkout .linha-taxa,#rodape .rodape-interna p,#rodape .rodape-local,
+  .pix-codigo{color:var(--cor-texto)}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,#carrinho .item-sabores,
+  #checkout .barra-total small,#carrinho-vazio{color:var(--cor-suave)}
+  #rodape .rodape-interna a{color:var(--cor-escura)}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:var(--cor) !important;color:var(--cor-texto);background:#fff}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
+    outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  .quantidade{border-color:var(--cor)}
+  .quantidade button,.quantidade strong{color:var(--cor-escura)}
+  .pix-caixa{border-color:var(--cor);color:var(--cor-texto)}
+  .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
+  #rodape{border-top:3px solid var(--cor)}
+  .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
+  .popout-sabores{color:var(--cor-texto)}
+  .popout-sabores h2{color:var(--cor-escura)}
+  .popout-sabores .legenda-sabores{color:var(--cor-suave)}
+  .popout-sabores .sabor-nome{color:var(--cor-texto)}
+  .popout-sabores .sabores-progresso{color:var(--cor-escura)}
+  .popout-sabores .busca-sabores{border-color:var(--cor);color:var(--cor-texto)}
+  .popout-sabores .sabor-qtd button{border-color:var(--cor);color:var(--cor-escura)}
+  .popout-sabores .sabor-qtd strong{color:var(--cor-escura)}
+  .popout-medidas{color:var(--cor-texto)}
+  .popout-medidas h2{color:var(--cor-escura)}
+  .tabela-medidas td{color:var(--cor-texto)}
+  /* + Carrinho igual ao Finalizar Compra: cor principal, letra branca,
+     inclusive a caixa de sabores completa (sai o verde). */
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled){background:var(--cor);color:#fff}
+  /* ---------- Ajuste v6.7: sem degrade, botoes na 1a cor ----------
+     Padrao aprovado na Contabilidade v2.8: nenhuma superficie em
+     degrade. Faixa, capa e cards do produto na 1a cor do lojista
+     (escurecida onde ja era, para legibilidade); a cor de destaque
+     fica so em icones/marca/detalhes (ex.: selo do produto).
+     Botoes na 1a cor solida: + Carrinho igual ao Finalizar, Pronto
+     do popout, carrinho do topo, subcategoria ativa e Continuar
+     comprando/Voltar ao Carrinho com letra branca. Enviar Pedido
+     verde WhatsApp e selo Promocao vermelho seguem solidos.
+     Popout branco comercial, titulos Carrinho/Finalizar sem
+     background e palavras nas cores do lojista mantidos. */
+  #faixa-topo{background:var(--cor)}
+  #capa{background:var(--cor-escura)}
+  .produto{background:var(--cor-escura)}
+  #promo-relampago{background:#b91f1f}
+  .esqueleto-bloco{background:#e2e8f0}
+  #botao-carrinho-topo{background:var(--cor);color:#fff}
+  .chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor);color:#fff}
+  .botao-pronto-sabores{background:var(--cor-pronto,#2563eb);color:#fff}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div id="faixa-topo" hidden></div>
+
+<header id="capa" hidden>
+  <div class="capa-interna">
+    <div id="logo-loja" aria-hidden="true"><span id="logo-inicial">L</span></div>
+    <div class="capa-texto">
+      <h1 id="nome-loja">Loja</h1>
+      <div class="capa-linha">
+        <span id="selo-status" class="selo-status"><span id="selo-status-texto">Aberto agora</span></span>
+        <span id="horario-hoje"></span>
+        <span id="selo-demo" class="selo-demo" hidden>Demonstração</span>
+      </div>
+    </div>
+    <div class="capa-acoes">
+      <select id="select-marcas" aria-label="Filtrar"></select>
+      <button id="botao-horarios" type="button">Horários</button>
+      <button id="botao-medidas" type="button" hidden>Medidas</button>
+      <button id="botao-carrinho-topo" type="button" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span id="contador-topo">0</span></button>
+    </div>
+  </div>
+  <div id="popup-horarios" hidden style="max-width:1200px;margin:auto;padding:0 10px 12px"></div>
+</header>
+
+<div id="fundo-medidas" hidden>
+  <div class="popout-medidas" role="dialog" aria-modal="true" aria-labelledby="titulo-medidas">
+    <div class="popout-medidas-topo">
+      <h2 id="titulo-medidas">Tabela de medidas</h2>
+      <button id="fechar-medidas" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="conteudo-medidas"></div>
+  </div>
+</div>
+
+<div id="fundo-sabores" hidden>
+  <div class="popout-sabores" role="dialog" aria-modal="true" aria-labelledby="titulo-sabores">
+    <div class="popout-sabores-topo">
+      <div><h2 id="titulo-sabores">Escolha os sabores</h2><div id="legenda-sabores" class="legenda-sabores" hidden><span class="estrela-especial">★</span> Sabor especial</div></div>
+      <button id="fechar-sabores" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="conteudo-sabores"></div>
+  </div>
+</div>
+
+<section id="tela-estado" aria-live="polite">
+  <div class="cartao-estado">
+    <div id="estado-carregando">
+      <h1>Carregando loja…</h1>
+      <p>Um instante, já mostramos os produtos.</p>
+      <div class="esqueleto-grade" aria-hidden="true">
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+        <div class="esqueleto-card"><div class="esqueleto-bloco esqueleto-foto"></div><div class="esqueleto-bloco esqueleto-linha"></div><div class="esqueleto-bloco esqueleto-linha curta"></div></div>
+      </div>
+    </div>
+    <div id="estado-erro" hidden>
+      <div class="icone-estado" aria-hidden="true">!</div>
+      <h1>Loja indisponível</h1>
+      <p id="mensagem-erro">Não conseguimos abrir esta loja agora. Confira o link ou tente novamente em alguns minutos.</p>
+      <button id="tentar-novamente" type="button">Tentar novamente</button>
+    </div>
+  </div>
+</section>
+
+<main id="layout" hidden>
+  <section id="conteudo" aria-label="Produtos da loja">
+      <div class="busca busca-acima-banners">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <label class="somente-leitor" for="campo-busca">Buscar produto pelo nome ou marca</label>
+        <input id="campo-busca" type="search" placeholder="Buscar produto ou marca" autocomplete="off">
+      </div>
+    <section id="banners" aria-label="Destaques da loja" hidden>
+      <div id="banners-trilho"></div>
+      <button id="banner-anterior" class="banner-seta anterior" type="button" aria-label="Banner anterior" hidden>‹</button>
+      <button id="banner-proxima" class="banner-seta proxima" type="button" aria-label="Próximo banner" hidden>›</button>
+      <div id="banners-pontos" aria-label="Escolher banner"></div>
+    </section>
+
+    <section id="promo-relampago" aria-label="Promoção relâmpago" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      <span class="promo-textos"><strong id="promo-titulo">Promoção relâmpago</strong><small id="promo-texto"></small></span>
+      <span id="promo-contador">00:00:00</span>
+    </section>
+
+    <div id="ferramentas">
+      <span class="rotulo-filtro" id="rotulo-categorias">Categorias</span>
+      <div class="categorias-carrossel" id="categorias-carrossel">
+        <button class="categorias-seta anterior" id="categorias-anterior" type="button" aria-label="Categorias anteriores">‹</button>
+        <nav id="categorias" aria-label="Filtrar por categoria"></nav>
+        <button class="categorias-seta proxima" id="categorias-proxima" type="button" aria-label="Próximas categorias">›</button>
+      </div>
+      <nav id="subcategorias" aria-label="Filtrar por subcategoria" hidden></nav>
+      <span class="rotulo-filtro" id="rotulo-marcas">Marcas</span>
+      <div class="marcas-carrossel" id="marcas-carrossel">
+        <button class="marcas-seta anterior" id="marcas-anterior" type="button" aria-label="Marcas anteriores">‹</button>
+        <nav id="marcas" aria-label="Filtrar por marca"></nav>
+        <button class="marcas-seta proxima" id="marcas-proxima" type="button" aria-label="Próximas marcas">›</button>
+      </div>
+    </div>
+
+    <div id="grade" aria-live="polite"></div>
+
+    <div id="sem-resultados" hidden>
+      <strong>Nenhum produto encontrado</strong>
+      Tente outro nome ou ajuste os filtros de categoria e marca.
+      <br>
+      <button id="limpar-filtros" type="button">Limpar busca e filtros</button>
+    </div>
+  </section>
+
+  <aside id="carrinho" aria-label="Seu pedido">
+    <div id="secao-carrinho">
+    <div class="carrinho-topo">
+      <h2>Carrinho</h2>
+    </div>
+
+    <div id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha um produto para começar.</div>
+    <div id="itens-carrinho"></div>
+
+    <div class="linha-total" id="linha-total" hidden>
+      <span>Total:</span>
+      <strong id="total-carrinho">R$ 0,00</strong>
+    </div>
+    <button id="finalizar-compra" type="button" hidden>Finalizar Compra</button>
+    <button id="continuar-comprando" type="button">Continuar comprando</button>
+    </div>
+
+    <form id="formulario-pedido" novalidate hidden>
+      <div id="checkout">
+      <h2>Finalizar Pedido</h2>
+      <h3>Contato:</h3>
+      <div class="campo">
+        <label for="cliente-nome">Seu nome</label>
+        <input id="cliente-nome" type="text" autocomplete="name" placeholder="Digite seu nome" maxlength="80" aria-label="Seu nome">
+      </div>
+      <div class="campo">
+        <label for="cliente-telefone">Seu telefone (com DDD)</label>
+        <input id="cliente-telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Digite seu telefone" maxlength="16" aria-label="Seu telefone">
+      </div>
+      <h3 style="margin-top:22px">Forma de Entrega:</h3>
+      <label class="opcao-entrega"><input type="radio" name="entrega" value="retirada" checked> Retirar no Local</label>
+      <label class="opcao-entrega"><input type="radio" name="entrega" value="entrega"> Entrega</label>
+      <div id="faixa-frete" hidden><span id="faixa-frete-texto"></span><div class="frete-barra"><i id="faixa-frete-barra" style="width:0%"></i></div></div>
+      <div id="endereco-entrega" hidden>
+        <p id="endereco-cidade" style="font-weight:700;margin:12px 0 4px"></p>
+        <div class="campo"><label for="cliente-rua">Rua</label><input id="cliente-rua" type="text" placeholder="Digite nome da rua" maxlength="120" aria-label="Rua"></div>
+        <div class="campo"><label for="cliente-numero">Número</label><input id="cliente-numero" type="text" placeholder="Digite nº da casa" maxlength="20" aria-label="Número"></div>
+        <div class="campo"><label for="cliente-bairro">Bairro</label><input id="cliente-bairro" type="text" placeholder="Digite o bairro" maxlength="80" aria-label="Bairro"></div>
+        <div class="linha-taxa"><span>Taxa de Entrega:</span><span id="taxa-entrega-valor">R$ 0,00</span></div>
+      </div>
+      <div class="campo">
+        <label for="agendamento">*Agende seu pedido (obrigatório)</label>
+        <select id="agendamento" style="width:100%;padding:12px;border:1.8px solid #000;border-radius:8px;background:#fff;font-size:15px">
+          <option value="">Escolha o horário de agendamento</option>
+        </select>
+      </div>
+      <h3 style="margin-top:22px">Forma de Pagamento:</h3>
+      <div id="formas-pagamento"></div>
+      <div class="campo">
+        <label for="cliente-observacao">Observação (opcional)</label>
+        <textarea id="cliente-observacao" maxlength="300" placeholder="Ex.: sem amendoim, cartão de aniversário, troca de tamanho"></textarea>
+      </div>
+      <p id="aviso-pedido" role="alert" hidden></p>
+      <div class="barra-checkout">
+        <span class="barra-total"><small>Total geral</small><strong id="total-barra-checkout">R$ 0,00</strong></span>
+        <button id="enviar-pedido" type="submit">Enviar Pedido</button>
+      </div>
+      <button id="voltar-carrinho" type="button">Voltar ao Carrinho</button>
+      </div>
+    </form>
+  </aside>
+</main>
+
+<footer id="rodape" hidden>
+  <div class="rodape-interna">
+    <div><h4>Contato</h4><p id="rodape-contato"></p></div>
+    <div id="rodape-endereco-bloco" hidden><h4>Endereço</h4><p id="rodape-local" class="rodape-local" hidden></p><p><a href="#" id="rodape-compartilhar" class="rodape-compartilhar-endereco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>Compartilhar endereço</a></p></div>
+    <div><h4>Pagamentos</h4><p id="rodape-pagamentos"></p></div>
+    <div id="rodape-redes-bloco" hidden><h4>Redes sociais</h4><p class="rodape-redes" id="rodape-redes"></p></div>
+  </div>
+</footer>
+
+<a id="whatsapp-flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+</a>
+
+<button id="voltar-topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 15 12 8 19 15"></polyline></svg></button>
+
+<div id="fundo-carrinho" hidden></div>
+
+<div id="barra-carrinho" hidden>
+  <div id="barra-resumo">
+    <span id="barra-itens">0 itens</span>
+    <span id="barra-total">R$ 0,00</span>
+  </div>
+  <button id="ver-pedido" type="button">Carrinho</button>
+</div>
+
+<div id="aviso-flutuante" role="status" aria-live="polite"></div>
+
+<div id="fundo-foto-ampliada" hidden>
+  <button id="fechar-foto-ampliada" type="button" aria-label="Fechar foto">&times;</button>
+  <figure class="foto-ampliada-caixa">
+    <img id="foto-ampliada" alt="">
+    <figcaption id="foto-ampliada-nome" class="foto-ampliada-nome"></figcaption>
+  </figure>
+</div>
+
+<script>
+"use strict";
+/* Configuracao do servidor (Supabase): preencher URL e chave publicavel
+   quando o projeto estiver criado. Sem preencher, a pagina abre em
+   modo demonstracao, com dados ficticios embutidos. */
+const SERVIDOR = { url: "https://rwtnpnjdmuroerlzsaiv.supabase.co", chavePublicavel: "sb_publishable_lZ1NHlXc1j8aHyO0Aj1ASA_iIBPi4Fh" };
+
+/* ---------------- Dados de demonstracao ---------------- */
+/* Loja ficticia, so para demonstracao: categorias com subcategorias,
+   marcas inventadas e variacoes de tamanho/cor com estoque por
+   combinacao, no mesmo formato do catalogo_publico do servidor. */
+function variacoesDemo(prefixo, tamanhos, cores, estoquesEspeciais) {
+  const lista = [];
+  let ordem = 1;
+  tamanhos.forEach((tamanho) => {
+    (cores.length ? cores : [""]).forEach((cor) => {
+      const chave = tamanho + "|" + cor;
+      const especial = estoquesEspeciais &&
+        Object.prototype.hasOwnProperty.call(estoquesEspeciais, chave);
+      lista.push({
+        id: prefixo + "-v" + ordem,
+        tamanho: tamanho,
+        cor: cor,
+        estoque: especial ? estoquesEspeciais[chave] : 3 + ((ordem * 7) % 6),
+        sku: prefixo.toUpperCase() + "-" + tamanho +
+          (cor ? "-" + cor.slice(0, 3).toUpperCase() : ""),
+        ordem: ordem
+      });
+      ordem += 1;
+    });
+  });
+  return lista;
+}
+const IMAGEM_DEMO_M = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23312e81'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E";
+const IMAGEM_DEMO_U = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%236d28d9'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EU%3C/text%3E%3C/svg%3E";
+const FOTO_DEMO_1 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23312e81'/%3E%3Ccircle cx='330' cy='55' r='70' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='55' cy='255' r='55' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+const FOTO_DEMO_2 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%237c3aed'/%3E%3Ccircle cx='70' cy='50' r='65' fill='white' fill-opacity='.16'/%3E%3Ccircle cx='345' cy='250' r='58' fill='white' fill-opacity='.14'/%3E%3Ctext x='200' y='178' font-size='120' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E";
+const DADOS_DEMO = {
+  loja: {
+    nome: "Loja Demonstração",
+    slug: "loja-demonstracao",
+    whatsapp: "5511999999999",
+    logo_url: "",
+    medidas_url: "",
+    medidas: [],
+    cor: "#6d28d9", cor2: "#111827",
+    faixa_topo: "Entrega grátis acima de R$ 120,00 • Envio em até 1h • Parcelamos no cartão",
+    faixa_textos: ["Entrega grátis acima de R$ 120,00", "Envio em até 1h", "Parcelamos no cartão"],
+    endereco: "Rua Demonstração, 100 – Centro",
+    redes_sociais: { instagram: "@loja.demonstracao", facebook: "loja.demonstracao", tiktok: "@loja.demonstracao", linkedin: "loja-demonstracao" },
+    rotulo_filtro: "Marcas",
+    entrega: { taxa: 10, frete_gratis_acima: 120, cidade: "Cidade Demonstração" },
+    pagamentos: { pix: { ativo: true, chave: "loja-demonstracao@exemplo.com.br", link: "" },
+      cartao_entrega: true, dinheiro_entrega: true, cartao_retirada: true, dinheiro_retirada: false },
+    promo_relampago: { ativa: true, titulo: "Promoção relâmpago", texto: "Selecionados com preço especial", termina_em: new Date(Date.now() + 2 * 86400000).toISOString() },
+    horarios: {
+      seg: { abre: "09:00", fecha: "18:00", fechado: false },
+      ter: { abre: "09:00", fecha: "18:00", fechado: false },
+      qua: { abre: "09:00", fecha: "18:00", fechado: false },
+      qui: { abre: "09:00", fecha: "18:00", fechado: false },
+      sex: { abre: "09:00", fecha: "18:00", fechado: false },
+      sab: { abre: "09:00", fecha: "13:00", fechado: false },
+      dom: { abre: "09:00", fecha: "13:00", fechado: true }
+    }
+  },
+  categorias: [
+    { id: "masculino", pai_id: null, nome: "Masculino", imagem_url: IMAGEM_DEMO_M, ordem: 1 },
+    { id: "masc-camisetas", pai_id: "masculino", nome: "Camisetas", imagem_url: "", ordem: 1 },
+    { id: "masc-moletons", pai_id: "masculino", nome: "Moletons", imagem_url: "", ordem: 2 },
+    { id: "feminino", pai_id: null, nome: "Feminino", imagem_url: "", ordem: 2 },
+    { id: "fem-vestidos", pai_id: "feminino", nome: "Vestidos", imagem_url: "", ordem: 1 },
+    { id: "calcados", pai_id: null, nome: "Calçados", imagem_url: "", ordem: 3 },
+    { id: "calc-tenis", pai_id: "calcados", nome: "Tênis", imagem_url: "", ordem: 1 },
+    { id: "calc-sandalias", pai_id: "calcados", nome: "Sandálias", imagem_url: "", ordem: 2 },
+    { id: "acessorios", pai_id: null, nome: "Acessórios", imagem_url: "", ordem: 4 },
+    { id: "sortidos", pai_id: null, nome: "Sortidos", imagem_url: "", ordem: 5 }
+  ],
+  sabores: [
+    { id: "sabor-brigadeiro", nome: "Brigadeiro tradicional", descricao: "", foto_url: "", estoque: null, preco_adicional: 0, ordem: 1 },
+    { id: "sabor-beijinho", nome: "Beijinho", descricao: "", foto_url: "", estoque: null, preco_adicional: 0, ordem: 2 },
+    { id: "sabor-ninho", nome: "Leite Ninho", descricao: "", foto_url: "", estoque: 20, preco_adicional: 0, ordem: 3 },
+    { id: "sabor-morango", nome: "Morango", descricao: "", foto_url: "", estoque: null, preco_adicional: 0, ordem: 4 },
+    { id: "sabor-pacoca", nome: "Paçoca", descricao: "", foto_url: "", estoque: null, preco_adicional: 0, ordem: 5 },
+    { id: "sabor-churros", nome: "Churros", descricao: "", foto_url: "", estoque: 0, preco_adicional: 0, ordem: 6 }
+  ],
+  marcas: [
+    { id: "urbanfit", nome: "UrbanFit", imagem_url: IMAGEM_DEMO_U, ordem: 1 },
+    { id: "passo-livre", nome: "Passo Livre", imagem_url: "", ordem: 2 },
+    { id: "essenza", nome: "Essenza", imagem_url: "", ordem: 3 }
+  ],
+  produtos: [
+    { id: "demo-1", categoria_id: "masc-camisetas", marca_id: "urbanfit", marca_nome: "UrbanFit", sku: "CAM-BAS", nome: "Camiseta Básica Masculina", descricao: "Malha de algodão, modelagem confortável.", preco: 69.9, preco_promo: 59.9, selo: "", foto_url: FOTO_DEMO_1, fotos: [FOTO_DEMO_1, FOTO_DEMO_2], cores: ["#312e81", "#7c3aed"], variacoes: variacoesDemo("demo-1", ["P", "M", "G", "GG", "XGG"], ["Preto", "Branco", "Azul"], { "P|Branco": 0, "XGG|Azul": 0, "GG|Preto": 2 }) },
+    { id: "demo-2", categoria_id: "masc-moletons", marca_id: "urbanfit", marca_nome: "UrbanFit", sku: "MOL-CAP", nome: "Moletom Masculino com Capuz", descricao: "Flanelado por dentro, bolso canguru.", preco: 149.9, preco_promo: null, selo: "", foto_url: "", cores: ["#111827", "#4b5563"], variacoes: variacoesDemo("demo-2", ["P", "M", "G", "GG"], ["Cinza", "Preto"], { "P|Cinza": 0 }) },
+    { id: "demo-3", categoria_id: "feminino", marca_id: "essenza", marca_nome: "Essenza", sku: "CAM-FLO", nome: "Camiseta Feminina Floral", descricao: "Tecido leve, estampa floral delicada.", preco: 64.9, preco_promo: null, selo: "Novidade", foto_url: "", cores: ["#831843", "#db2777"], variacoes: variacoesDemo("demo-3", ["P", "M", "G", "GG"], ["Rosa", "Branco"], { "GG|Rosa": 0 }) },
+    { id: "demo-4", categoria_id: "fem-vestidos", marca_id: "essenza", marca_nome: "Essenza", sku: "VES-MID", nome: "Vestido Midi Floral", descricao: "Comprimento midi, caimento soltinho.", preco: 159.9, preco_promo: 129.9, selo: "", foto_url: "", cores: ["#7f1d1d", "#ea580c"], variacoes: variacoesDemo("demo-4", ["P", "M", "G"], ["Azul", "Vermelho"], { "P|Vermelho": 0 }) },
+    { id: "demo-5", categoria_id: "calc-tenis", marca_id: "passo-livre", marca_nome: "Passo Livre", sku: "TEN-RUN", nome: "Tênis Runner", descricao: "Solado macio para caminhada e corrida leve.", preco: 249.9, preco_promo: 199.9, selo: "", foto_url: "", cores: ["#0f766e", "#06b6d4"], variacoes: variacoesDemo("demo-5", ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"], ["Preto", "Branco"], { "40|Preto": 0, "34|Branco": 0, "44|Branco": 0 }) },
+    { id: "demo-6", categoria_id: "calc-tenis", marca_id: "urbanfit", marca_nome: "UrbanFit", sku: "TEN-CAS", nome: "Tênis Casual Urbano", descricao: "Para o dia a dia, fácil de combinar.", preco: 189.9, preco_promo: null, selo: "Novidade", foto_url: "", cores: ["#374151", "#9ca3af"], variacoes: variacoesDemo("demo-6", ["35", "36", "37", "38", "39", "40", "41", "42", "43"], ["Cinza", "Preto"], { "43|Cinza": 0 }) },
+    { id: "demo-7", categoria_id: "acessorios", marca_id: "passo-livre", marca_nome: "Passo Livre", sku: "BON-AJU", nome: "Boné Ajustável", descricao: "Ajustável, bordado frontal.", preco: 44.9, preco_promo: null, selo: "", foto_url: "", cores: ["#14532d", "#16a34a"], variacoes: [{ id: "demo-7-v1", tamanho: "Único", cor: "", estoque: 8, sku: "BON-AJU-U", ordem: 1 }] },
+    { id: "demo-8", categoria_id: "acessorios", marca_id: "essenza", marca_nome: "Essenza", sku: "MOC-URB", nome: "Mochila Urbana", descricao: "Bolso para notebook e alças acolchoadas.", preco: 179.9, preco_promo: null, selo: "Novidade", foto_url: "", cores: ["#92400e", "#d97706"], variacoes: [] },
+    { id: "demo-caixa-8", categoria_id: "sortidos", marca_id: null, marca_nome: "", sku: "", nome: "Caixa c/ 08 unidades", descricao: "Até 2 sabores", preco: 13, preco_promo: null, selo: "Mais vendido", foto_url: "", fotos: [], cores: [], variacoes: [], tipo: "caixa", lugares: 8, max_sabores: 2, estoque_caixas: null },
+    { id: "demo-caixa-12", categoria_id: "sortidos", marca_id: null, marca_nome: "", sku: "", nome: "Caixa c/ 12 unidades", descricao: "Até 3 sabores", preco: 20, preco_promo: null, selo: "Novidade", foto_url: "", fotos: [], cores: [], variacoes: [], tipo: "caixa", lugares: 12, max_sabores: 3, estoque_caixas: null },
+    { id: "demo-avulso", categoria_id: "sortidos", marca_id: null, marca_nome: "", sku: "", nome: "Brigadeiro avulso", descricao: "Unidade", preco: 2.5, preco_promo: null, selo: "", foto_url: "", fotos: [], cores: [], variacoes: [{ id: "demo-avulso-v1", tamanho: "Unidade", cor: "", estoque: 30, sku: "", ordem: 1 }], tipo: "avulso" },
+    { id: "demo-9", categoria_id: "calc-sandalias", marca_id: "passo-livre", marca_nome: "Passo Livre", sku: "SAN-FEM", nome: "Sandália Feminina", descricao: "Tiras confortáveis para o verão.", preco: 99.9, preco_promo: null, selo: "", foto_url: "", cores: ["#a16207", "#eab308"], variacoes: variacoesDemo("demo-9", ["34", "35", "36", "37", "38", "39"], ["Bege", "Preto"], {}).map((v) => ({ id: v.id, tamanho: v.tamanho, cor: v.cor, estoque: 0, sku: v.sku, ordem: v.ordem })) }
+  ],
+  banners: [
+    { imagem_url: "", tipo: "mobile", titulo: "Novidades da semana", texto: "Roupas, calçados e acessórios novos na loja", cores: ["#4c1d95", "#9333ea"] },
+    { imagem_url: "", tipo: "mobile", titulo: "Promoção em selecionados", texto: "Modelos com preço especial por tempo limitado", cores: ["#7f1d1d", "#dc2626"] },
+    { imagem_url: "", tipo: "desktop", titulo: "Novidades da semana", texto: "Roupas, calçados e acessórios novos na loja", cores: ["#4c1d95", "#9333ea"] },
+    { imagem_url: "", tipo: "desktop", titulo: "Promoção em selecionados", texto: "Modelos com preço especial por tempo limitado", cores: ["#7f1d1d", "#dc2626"] }
+  ]
+};
+
+/* ---------------- Estado ---------------- */
+const estado = {
+  slug: "",
+  demo: false,
+  carregando: true,
+  erro: null,
+  loja: null,
+  categorias: [],
+  marcas: [],
+  produtos: [],
+  sabores: [],
+  banners: [],
+  carrinho: [],
+  categoriaAtiva: "todas",
+  filtroCategoria: "todas",
+  filtroCategoriaPai: "todas",
+  filtroSubcategoria: "todas",
+  marcaAtiva: "todas",
+  filtroMarca: "todas",
+  busca: "",
+  filtroBusca: "",
+  tamanhosSelecionados: {},
+  coresSelecionadas: {},
+  selecoes: {},
+  saboresSelecionados: {},
+  seletorSaboresProdutoId: null,
+  buscaSaboresSeletor: "",
+  fotosSelecionadas: {},
+  cliente: { nome: "", telefone: "", observacao: "", entrega: "retirada", rua: "", numero: "", bairro: "", agendamento: "", pagamento: "" },
+  total: 0,
+  quantidadeItens: 0
+};
+
+const $ = (id) => document.getElementById(id);
+const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const formatarPreco = (valor) => moeda.format(Number(valor) || 0);
+
+function escapar(texto) {
+  return String(texto == null ? "" : texto)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function urlSegura(url) {
+  const texto = String(url || "").trim();
+  if (/^https?:\/\//i.test(texto) || /^data:image\//i.test(texto)) return texto;
+  return "";
+}
+function corSegura(cor, padrao) {
+  const texto = String(cor || "").trim();
+  return /^#[0-9a-fA-F]{6}$/.test(texto) ? texto : (padrao || "#6d28d9");
+}
+function precoEfetivo(produto) {
+  const promo = Number(produto.preco_promo);
+  return promo > 0 ? promo : Number(produto.preco) || 0;
+}
+function variacoesDoProduto(produto) {
+  return Array.isArray(produto.variacoes) ? produto.variacoes : [];
+}
+function temVariacoes(produto) {
+  return variacoesDoProduto(produto).length > 0;
+}
+function valoresVariacao(produto, campo) {
+  const valores = [];
+  variacoesDoProduto(produto).forEach((variacao) => {
+    const valor = variacao[campo] == null ? "" : String(variacao[campo]).trim();
+    if (valor && !valores.includes(valor)) valores.push(valor);
+  });
+  return valores;
+}
+/* Rotulo da variacao por ramo (v4.4, corrigido na v4.8): Volume/Peso/
+   Numeracao/Tamanho; Unico/Unidade sem rotulo. Sem ramo, deduz pelo
+   valor COM numero antes da unidade: a grade de letras P/M/G/GG/XGG
+   nunca vira Peso (o G sozinho nao e grama) nem Volume (L nao e litro).
+   Loja legada das camisetas sem ramo gravado e roupas pelo slug. */
+function rotuloVariacao(valores) {
+  const lista = (valores || []).map((v) => String(v || "").trim()).filter(Boolean);
+  if (lista.length && lista.every((v) => /^(único|unico|unidade)$/i.test(v))) return "";
+  const ramo = estado.loja ? String(estado.loja.ramo || "") : "";
+  if (ramo === "cosmeticos") return "Volume";
+  if (ramo === "pet") return "Peso";
+  if (ramo === "calcados") return "Numeração";
+  if (ramo === "roupas" || ramo === "outro") return "Tamanho";
+  if (!ramo && estado.loja && estado.loja.slug === "camisetas-de-bandas") return "Tamanho";
+  if (lista.length && lista.every((v) => /^(pp|p|m|g|gg|xg|xgg|xxg|eg|u)$/i.test(v))) return "Tamanho";
+  if (lista.some((v) => /\d\s*(ml|litros?|l)\b/i.test(v))) return "Volume";
+  if (lista.some((v) => /\d\s*(kg|gramas?|g)\b/i.test(v))) return "Peso";
+  if (lista.length && lista.every((v) => /^\d{2}$/.test(v))) return "Numeração";
+  return "Tamanho";
+}
+/* Banda/marca uma vez so no card (v4.8): se o nome do produto ja traz
+   a banda (ex.: "CAMISETA AC/DC", marca "AC/DC"; "CAMISETA SABBATH",
+   marca "Black Sabbath"), a linha da marca some. */
+function marcaJaNoNome(marca, nome) {
+  const limpar = (t) => normalizar(String(t || "")).replace(/[^a-z0-9]+/g, " ").trim();
+  const m = limpar(marca), n = " " + limpar(nome) + " ";
+  if (!m || !n.trim()) return false;
+  if (n.includes(" " + m + " ")) return true;
+  return m.split(" ").some((parte) => parte.length >= 3 && n.includes(" " + parte + " "));
+}
+function detalheVariacao(tamanho) {
+  const valor = String(tamanho || "").trim();
+  if (!valor || /^(único|unico|unidade)$/i.test(valor)) return "";
+  const rotulo = rotuloVariacao([valor]);
+  return rotulo ? rotulo + " " + valor : valor;
+}
+function temTamanhos(produto) {
+  return valoresVariacao(produto, "tamanho").length > 0;
+}
+function temCores(produto) {
+  return valoresVariacao(produto, "cor").length > 0;
+}
+function saboresDaLoja() { return (estado.sabores || []).filter((x) => x.ativo !== false); }
+function saborEsgotado(sabor) { return sabor.estoque !== null && sabor.estoque !== undefined && Number(sabor.estoque) <= 0; }
+function escolhaSabores(produto) { return estado.saboresSelecionados[produto.id] || {}; }
+function totalEscolhaSabores(produto) { return Object.values(escolhaSabores(produto)).reduce((a, q) => a + Number(q || 0), 0); }
+function saboresDistintosEscolhidos(produto) { return Object.values(escolhaSabores(produto)).filter((q) => Number(q) > 0).length; }
+function textoBuscaSabor(texto) {
+  return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+function htmlLinhaSaborSeletor(produto, sabor) {
+  const qtdSabor = Number(escolhaSabores(produto)[sabor.id] || 0);
+  const esgot = saborEsgotado(sabor);
+  const completo = totalEscolhaSabores(produto) >= Number(produto.lugares);
+  const limiteDistintos = qtdSabor === 0 && saboresDistintosEscolhidos(produto) >= Number(produto.max_sabores);
+  return '<div class="sabor-linha" data-busca-sabor="' + escapar(textoBuscaSabor(sabor.nome)) + '">' +
+    (urlSegura(sabor.foto_url) ? '<img src="' + escapar(urlSegura(sabor.foto_url)) + '" alt="">' : '<span class="sabor-foto-vazia" aria-hidden="true">' + escapar(String(sabor.nome || "?").trim().charAt(0).toUpperCase() || "?") + "</span>") +
+    '<span class="sabor-nome">' + escapar(sabor.nome) +
+      (sabor.especial ? ' <span class="estrela-especial" title="Sabor especial" aria-label="Sabor especial">\u2605</span>' : "") +
+      (esgot ? "<small>Esgotado</small>" : "") + "</span>" +
+    '<span class="sabor-qtd">' +
+      '<button type="button" data-sabor-menos="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Tirar um ' + escapar(sabor.nome) + '"' + (qtdSabor <= 0 ? " disabled" : "") + ">\u2212</button>" +
+      "<strong>" + qtdSabor + "</strong>" +
+      '<button type="button" data-sabor-mais="' + escapar(sabor.id) + '" data-produto="' + escapar(produto.id) + '" aria-label="Adicionar um ' + escapar(sabor.nome) + '"' + (esgot || completo || limiteDistintos ? " disabled" : "") + ">+</button>" +
+    "</span></div>";
+}
+function htmlSeletorSabores(produto) {
+  const sabores = saboresDaLoja();
+  const busca = textoBuscaSabor(estado.buscaSaboresSeletor);
+  const visiveis = sabores.filter((sabor) => !busca || textoBuscaSabor(sabor.nome).includes(busca));
+  return (sabores.length > 6
+      ? '<input class="busca-sabores" id="busca-sabores-seletor" type="search" placeholder="Buscar sabor" aria-label="Buscar sabor" value="' + escapar(estado.buscaSaboresSeletor || "") + '">'
+      : "") +
+    '<div class="lista-sabores-seletor" id="lista-sabores-seletor">' +
+      visiveis.map((sabor) => htmlLinhaSaborSeletor(produto, sabor)).join("") +
+      (visiveis.length ? "" : '<div class="sabores-sem-resultado">Nenhum sabor com esse nome.</div>') +
+    "</div>" +
+    '<div class="popout-sabores-rodape">' +
+      '<div class="sabores-progresso">' + totalEscolhaSabores(produto) + " de " + produto.lugares + " doces \u00b7 at\u00e9 " + produto.max_sabores + " sabores</div>" +
+      '<button type="button" class="botao-pronto-sabores" id="pronto-sabores">Pronto</button>' +
+    "</div>";
+}
+function atualizarSeletorSabores() {
+  const fundo = $("fundo-sabores");
+  if (!fundo || fundo.hidden || !estado.seletorSaboresProdutoId) return;
+  const produto = estado.produtos.find((p) => String(p.id) === String(estado.seletorSaboresProdutoId));
+  if (!produto) { fecharSeletorSabores(); return; }
+  const listaAntes = $("lista-sabores-seletor");
+  const rolagem = listaAntes ? listaAntes.scrollTop : 0;
+  const buscaAntes = $("busca-sabores-seletor");
+  const focado = document.activeElement === buscaAntes;
+  const cursor = focado ? buscaAntes.selectionStart : null;
+  $("titulo-sabores").textContent = produto.nome;
+  $("legenda-sabores").hidden = !saboresDaLoja().some((x) => x.especial);
+  $("conteudo-sabores").innerHTML = htmlSeletorSabores(produto);
+  const lista = $("lista-sabores-seletor");
+  if (lista) lista.scrollTop = rolagem;
+  if (focado) {
+    const busca = $("busca-sabores-seletor");
+    if (busca) { busca.focus(); try { busca.setSelectionRange(cursor, cursor); } catch (e) {} }
+  }
+}
+
+/* Trava do fundo (v5.3): contador por painel aberto, para fechar um
+   nao destravar com outro ainda aberto. Guarda a rolagem e devolve
+   a pagina exatamente onde estava ao fechar o ultimo. */
+const paineisAbertos = new Set();
+let rolagemAntesTrava = null;
+function travarFundo(nome) {
+  if (!paineisAbertos.size) {
+    rolagemAntesTrava = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-rolagemAntesTrava) + "px";
+    document.body.classList.add("fundo-travado");
+  }
+  paineisAbertos.add(nome);
+}
+function destravarFundo(nome) {
+  paineisAbertos.delete(nome);
+  if (paineisAbertos.size) return;
+  document.body.classList.remove("fundo-travado");
+  document.body.style.top = "";
+  if (rolagemAntesTrava !== null) window.scrollTo({top:rolagemAntesTrava,behavior:"instant"});
+  rolagemAntesTrava = null;
+}
+function abrirSeletorSabores(produtoId) {
+  estado.seletorSaboresProdutoId = produtoId;
+  estado.buscaSaboresSeletor = "";
+  travarFundo("sabores");
+  $("fundo-sabores").hidden = false;
+  atualizarSeletorSabores();
+}
+function fecharSeletorSabores() {
+  estado.seletorSaboresProdutoId = null;
+  estado.buscaSaboresSeletor = "";
+  const fundo = $("fundo-sabores");
+  if (fundo) fundo.hidden = true;
+  destravarFundo("sabores");
+}
+function alterarSabor(produtoId, saborId, delta) {
+  const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
+  const sabor = saboresDaLoja().find((x) => String(x.id) === String(saborId));
+  if (!produto || !sabor || produto.tipo !== "caixa") return false;
+  const escolha = Object.assign({}, escolhaSabores(produto));
+  const atual = Number(escolha[saborId] || 0);
+  const nova = atual + delta;
+  if (nova < 0) return false;
+  if (delta > 0) {
+    if (saborEsgotado(sabor)) { mostrarAviso("Sabor " + sabor.nome + " esgotado."); return false; }
+    if (totalEscolhaSabores(produto) >= Number(produto.lugares)) { mostrarAviso("A caixa já está completa com " + produto.lugares + " doces."); return false; }
+    if (atual === 0 && saboresDistintosEscolhidos(produto) >= Number(produto.max_sabores)) { mostrarAviso("Esta caixa aceita até " + produto.max_sabores + " sabores diferentes."); return false; }
+    if (sabor.estoque !== null && sabor.estoque !== undefined && nova > Number(sabor.estoque)) { mostrarAviso("Sabor " + sabor.nome + " sem estoque suficiente."); return false; }
+  }
+  if (nova === 0) delete escolha[saborId]; else escolha[saborId] = nova;
+  estado.saboresSelecionados[produto.id] = escolha;
+  renderizarProdutos();
+  atualizarSeletorSabores();
+  return true;
+}
+function esgotado(produto) {
+  if (produto.tipo === "caixa") {
+    if (produto.estoque_caixas !== null && produto.estoque_caixas !== undefined && Number(produto.estoque_caixas) <= 0) return true;
+    return !saboresDaLoja().some((x) => !saborEsgotado(x));
+  }
+  return temVariacoes(produto) &&
+    variacoesDoProduto(produto).every((v) => !(Number(v.estoque) > 0));
+}
+function encontrarVariacao(produto, tamanho, cor) {
+  const tam = tamanho == null ? "" : String(tamanho).trim();
+  const c = cor == null ? "" : String(cor).trim();
+  return variacoesDoProduto(produto).find((v) =>
+    String(v.tamanho == null ? "" : v.tamanho).trim() === tam &&
+    String(v.cor == null ? "" : v.cor).trim() === c) || null;
+}
+function estoqueCombinacao(produto, tamanho, cor) {
+  if (!temVariacoes(produto)) return Infinity;
+  const variacao = encontrarVariacao(produto, tamanho, cor);
+  return variacao ? Number(variacao.estoque) || 0 : 0;
+}
+function estoqueDoTamanho(produto, rotulo) {
+  if (!temVariacoes(produto)) return Infinity;
+  return variacoesDoProduto(produto)
+    .filter((v) => String(v.tamanho == null ? "" : v.tamanho).trim() === String(rotulo).trim())
+    .reduce((soma, v) => soma + (Number(v.estoque) || 0), 0);
+}
+/* Uma opcao (tamanho ou cor) esta disponivel quando existe combinacao
+   com estoque respeitando a outra dimensao ja selecionada. */
+function opcaoDisponivel(produto, campo, valor, selecao) {
+  const outro = campo === "tamanho" ? "cor" : "tamanho";
+  const outroSelecionado = selecao && selecao[outro] ? String(selecao[outro]) : "";
+  return variacoesDoProduto(produto).some((v) =>
+    String(v[campo] == null ? "" : v[campo]).trim() === String(valor).trim() &&
+    (!outroSelecionado ||
+      String(v[outro] == null ? "" : v[outro]).trim() === outroSelecionado) &&
+    Number(v.estoque) > 0);
+}
+function marcaDoProduto(produto) {
+  if (produto.marca_nome) return String(produto.marca_nome);
+  const marca = (estado.marcas || []).find((m) => String(m.id) === String(produto.marca_id));
+  return marca ? String(marca.nome || "") : "";
+}
+function ordenarPorOrdem(lista) {
+  return (Array.isArray(lista) ? lista.slice() : []).sort((a, b) => {
+    const ordemA = Number(a.ordem), ordemB = Number(b.ordem);
+    const aTem = Number.isFinite(ordemA), bTem = Number.isFinite(ordemB);
+    if (aTem && bTem && ordemA !== ordemB) return ordemA - ordemB;
+    if (aTem !== bTem) return aTem ? -1 : 1;
+    return String(a.nome || a.titulo || "").localeCompare(String(b.nome || b.titulo || ""), "pt-BR");
+  });
+}
+function categoriaPorId(id) {
+  return (estado.categorias || []).find((c) => String(c.id) === String(id)) || null;
+}
+function categoriasPai() {
+  return ordenarPorOrdem((estado.categorias || []).filter((c) =>
+    !c.pai_id || !categoriaPorId(c.pai_id)));
+}
+function filhasDe(id) {
+  return ordenarPorOrdem((estado.categorias || []).filter((c) =>
+    c.pai_id != null && String(c.pai_id) === String(id)));
+}
+function idsCategoriaComFilhas(id) {
+  const ids = new Set([String(id)]);
+  let cresceu = true;
+  while (cresceu) {
+    cresceu = false;
+    (estado.categorias || []).forEach((c) => {
+      if (c.pai_id != null && ids.has(String(c.pai_id)) && !ids.has(String(c.id))) {
+        ids.add(String(c.id));
+        cresceu = true;
+      }
+    });
+  }
+  return ids;
+}
+function categoriaRaiz(id) {
+  let atual = categoriaPorId(id);
+  const vistos = new Set();
+  while (atual && atual.pai_id && categoriaPorId(atual.pai_id) &&
+         !vistos.has(String(atual.id))) {
+    vistos.add(String(atual.id));
+    atual = categoriaPorId(atual.pai_id);
+  }
+  return atual ? atual.id : id;
+}
+function definirFiltroCategoria(id) {
+  const valor = id == null || id === "" ? "todas" : id;
+  estado.filtroCategoria = valor;
+  estado.categoriaAtiva = valor;
+  if (valor === "todas") {
+    estado.filtroCategoriaPai = "todas";
+    estado.filtroSubcategoria = "todas";
+  } else {
+    const raiz = categoriaRaiz(valor);
+    estado.filtroCategoriaPai = raiz;
+    estado.filtroSubcategoria = String(valor) === String(raiz) ? "todas" : valor;
+  }
+}
+function definirFiltroMarca(id) {
+  const valor = id == null || id === "" ? "todas" : id;
+  estado.filtroMarca = valor;
+  estado.marcaAtiva = valor;
+}
+
+let temporizadorAviso = null;
+function mostrarAviso(mensagem) {
+  const aviso = $("aviso-flutuante");
+  aviso.textContent = mensagem;
+  aviso.classList.add("visivel");
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => aviso.classList.remove("visivel"), 3200);
+}
+function mostrarAvisoPedido(mensagem, sucesso) {
+  const aviso = $("aviso-pedido");
+  aviso.textContent = mensagem || "";
+  aviso.classList.toggle("sucesso", !!sucesso);
+  aviso.hidden = !mensagem;
+}
+
+/* ---------------- Slug e servidor ---------------- */
+function lerSlug() {
+  const parametros = new URLSearchParams(window.location.search);
+  const daConsulta = parametros.get("loja") || parametros.get("negocio");
+  if (daConsulta) return daConsulta.trim();
+  const partes = window.location.pathname.split("/").filter(Boolean);
+  for (let i = partes.length - 1; i >= 0; i--) {
+    const parte = decodeURIComponent(partes[i]);
+    if (parte && !parte.includes(".")) return parte;
+  }
+  return "";
+}
+function modoDemo() {
+  const parametros = new URLSearchParams(window.location.search);
+  return parametros.get("demo") === "1" || !SERVIDOR.url || !SERVIDOR.chavePublicavel;
+}
+async function chamarRpc(funcao, corpo) {
+  const base = String(SERVIDOR.url).replace(/\/+$/, "");
+  const resposta = await fetch(base + "/rest/v1/rpc/" + funcao, {
+    method: "POST",
+    headers: {
+      "apikey": SERVIDOR.chavePublicavel,
+      "Authorization": "Bearer " + SERVIDOR.chavePublicavel,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(corpo)
+  });
+  let dados = null;
+  try { dados = await resposta.json(); } catch (e) { dados = null; }
+  if (!resposta.ok) {
+    const detalhe = dados && (dados.message || dados.erro || dados.error);
+    throw new Error(detalhe ? String(detalhe) : "Erro " + resposta.status);
+  }
+  return Array.isArray(dados) ? (dados[0] || null) : dados;
+}
+
+/* ---------------- Horario de funcionamento ---------------- */
+const CHAVES_DIA = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+function minutos(horario) {
+  const partes = String(horario || "").split(":");
+  const h = Number(partes[0]), m = Number(partes[1]);
+  return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
+}
+/* Aceita o formato do app {abre,fecha,fechado} e o antigo
+   {inicio,fim,aberto}; dia sem registro = fechado. */
+function horarioDoDia(loja, chave) {
+  const horarios = (loja && loja.horarios) || {};
+  const x = horarios[chave];
+  if (!x || typeof x !== "object") return null;
+  return { abre: String(x.abre || x.inicio || ""), fecha: String(x.fecha || x.fim || ""),
+    fechado: x.fechado !== undefined ? !!x.fechado : (x.aberto !== undefined ? !x.aberto : false) };
+}
+function situacaoHoje(loja) {
+  const horarios = (loja && loja.horarios) || {};
+  const hoje = horarioDoDia(loja, CHAVES_DIA[new Date().getDay()]);
+  if (!hoje || hoje.fechado) return { aberto: false, texto: "Hoje fechado" };
+  const abre = minutos(hoje.abre), fecha = minutos(hoje.fecha);
+  if (abre === null || fecha === null) return { aberto: false, texto: "" };
+  const agora = new Date().getHours() * 60 + new Date().getMinutes();
+  const aberto = fecha > abre ? (agora >= abre && agora < fecha) : (agora >= abre || agora < fecha);
+  return { aberto, texto: "Hoje: " + hoje.abre + " às " + hoje.fecha };
+}
+
+/* ---------------- Pagamento, entrega e agendamento ----------------
+   Mesmo jeito da pagina atual da loja: cliente escolhe entrega ou
+   retirada, agenda o horario e combina a forma de pagamento; tudo
+   vai na mensagem do WhatsApp, sem pagamento dentro da pagina. */
+function normalizarPagamentos(pg) {
+  const padrao = { pix: { ativo: true, chave: "", link: "" },
+    cartao_entrega: true, dinheiro_entrega: true,
+    cartao_retirada: false, dinheiro_retirada: false };
+  if (!pg || typeof pg !== "object") return padrao;
+  const pix = (pg.pix && typeof pg.pix === "object") ? pg.pix : {};
+  const bool = (v, d) => v === undefined || v === null ? d : !!v;
+  return {
+    pix: { ativo: bool(pix.ativo, padrao.pix.ativo),
+      chave: String(pix.chave || ""), link: String(pix.link || "") },
+    cartao_entrega: bool(pg.cartao_entrega, padrao.cartao_entrega),
+    dinheiro_entrega: bool(pg.dinheiro_entrega, padrao.dinheiro_entrega),
+    cartao_retirada: bool(pg.cartao_retirada, padrao.cartao_retirada),
+    dinheiro_retirada: bool(pg.dinheiro_retirada, padrao.dinheiro_retirada)
+  };
+}
+function opcoesPagamento() {
+  const pg = normalizarPagamentos(estado.loja && estado.loja.pagamentos);
+  const opcoes = [];
+  if (pg.pix.ativo) opcoes.push({ valor: "Pix", rotulo: "Pix (copia e cola)", pix: true });
+  if (pg.cartao_entrega && pg.dinheiro_entrega)
+    opcoes.push({ valor: "Pagamento na entrega (Dinheiro, Cartão)", rotulo: "Pagamento na entrega", detalhe: "Dinheiro, Cartão (Visa, Master, Elo)" });
+  else if (pg.cartao_entrega) opcoes.push({ valor: "Cartão na entrega", rotulo: "Cartão na entrega (maquininha)" });
+  else if (pg.dinheiro_entrega) opcoes.push({ valor: "Dinheiro na entrega", rotulo: "Dinheiro na entrega" });
+  /* v6.4: Pagamento na retirada removido do checkout a pedido do Paulo;
+     ficam Pix e Pagamento na entrega. Se estava selecionado, o
+     renderizarCheckout volta para a primeira opcao valida. */
+  return opcoes;
+}
+function normalizarEntrega(e) {
+  e = (e && typeof e === "object") ? e : {};
+  const tempos = [15, 30, 60, 120, 300, 600];
+  const tempo = Number(e.tempo_minimo_min !== undefined ? e.tempo_minimo_min : e.tempoMinimoMin);
+  return { taxa: Math.max(0, Number(e.taxa) || 0),
+    frete_gratis_acima: Math.max(0, Number(e.frete_gratis_acima) || 0),
+    cidade: String(e.cidade || ""),
+    tempo_minimo_min: tempos.includes(tempo) ? tempo : 120 };
+}
+function taxaEntregaAtual() {
+  if (estado.cliente.entrega !== "entrega") return 0;
+  const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
+  if (cfg.frete_gratis_acima > 0 && estado.total >= cfg.frete_gratis_acima) return 0;
+  return cfg.taxa;
+}
+function gerarHorariosAgendamento() {
+  const horarios = (estado.loja && estado.loja.horarios) || {};
+  const dias = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  const tempoMinimo = normalizarEntrega(estado.loja && estado.loja.entrega).tempo_minimo_min;
+  let limite = new Date(Date.now() + tempoMinimo * 60 * 1000);
+  const resto = limite.getMinutes() % 20;
+  if (resto) limite.setMinutes(limite.getMinutes() + (20 - resto));
+  limite.setSeconds(0, 0);
+  const opcoes = [];
+  for (let d = 0; d < 14 && opcoes.length < 60; d++) {
+    const dia = new Date(limite.getFullYear(), limite.getMonth(), limite.getDate() + d);
+    const cfg = horarioDoDia(estado.loja, CHAVES_DIA[dia.getDay()]);
+    if (!cfg || cfg.fechado) continue;
+    const abre = minutos(cfg.abre), fecha = minutos(cfg.fecha);
+    if (abre === null || fecha === null || fecha <= abre) continue;
+    for (let m = abre; m < fecha && opcoes.length < 60; m += 20) {
+      const quando = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(),
+        Math.floor(m / 60), m % 60);
+      if (quando < limite) continue;
+      const dd = String(quando.getDate()).padStart(2, "0");
+      const mm = String(quando.getMonth() + 1).padStart(2, "0");
+      const hh = String(quando.getHours()).padStart(2, "0");
+      const mi = String(quando.getMinutes()).padStart(2, "0");
+      opcoes.push({ valor: quando.toISOString(),
+        rotulo: dias[quando.getDay()] + " " + dd + "/" + mm + " às " + hh + ":" + mi });
+    }
+  }
+  return opcoes;
+}
+
+/* Pix copia e cola com valor: BR Code (EMV) gerado da chave da loja. */
+function crc16Pix(texto) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < texto.length; i++) {
+    crc ^= texto.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++)
+      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+    crc &= 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+function campoPix(id, valor) {
+  return id + String(valor.length).padStart(2, "0") + valor;
+}
+function normalizarTextoPix(texto, maximo, padrao) {
+  const limpo = String(texto || "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toUpperCase()
+    .replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  return (limpo || padrao).slice(0, maximo).trim() || padrao;
+}
+function chavePixValida(chave) {
+  const bruto = String(chave || "").trim();
+  if (!bruto || /\s/.test(bruto)) return "";
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(bruto)) return bruto.toLowerCase();
+  if (/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(bruto))
+    return bruto.toLowerCase();
+  const digitos = bruto.replace(/\D/g, "");
+  if (bruto.startsWith("+") && digitos.length >= 12 && digitos.length <= 13)
+    return "+" + digitos;
+  if (digitos.length === 11 || digitos.length === 14) return digitos;
+  if (digitos.length === 10) return "+55" + digitos;
+  if (digitos.length === 13 && digitos.startsWith("55")) return "+" + digitos;
+  return "";
+}
+function gerarPixCopiaCola(chave, valor, nomeLoja, cidade) {
+  const chaveOk = chavePixValida(chave);
+  const total = Math.round(Number(valor) * 100) / 100;
+  if (!chaveOk || !(total > 0)) return "";
+  const conta = campoPix("00", "br.gov.bcb.pix") + campoPix("01", chaveOk);
+  let codigo = campoPix("00", "01") + campoPix("26", conta) +
+    campoPix("52", "0000") + campoPix("53", "986") +
+    campoPix("54", total.toFixed(2)) + campoPix("58", "BR") +
+    campoPix("59", normalizarTextoPix(nomeLoja, 25, "LOJA")) +
+    campoPix("60", normalizarTextoPix(cidade, 15, "BRASIL")) +
+    campoPix("62", campoPix("05", "***")) + "6304";
+  return codigo + crc16Pix(codigo);
+}
+function totalComTaxaAtual() {
+  recalcularTotais();
+  return estado.total + taxaEntregaAtual();
+}
+function htmlPixCheckout(pg) {
+  if (!pg.pix.chave && !pg.pix.link) return "";
+  const total = totalComTaxaAtual();
+  const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
+  const codigo = gerarPixCopiaCola(pg.pix.chave, total,
+    estado.loja && estado.loja.nome, cfg.cidade);
+  /* v6.1: chave/codigo minimizado em uma linha, botao Copiar ao lado.
+     O clique copia o codigo completo com o valor (gerado de novo no
+     clique), nao o texto resumido da tela. */
+  const resumir = (texto) => texto.length > 34
+    ? texto.slice(0, 22) + "\u2026" + texto.slice(-6) : texto;
+  let html = '<div class="pix-caixa" id="pix-caixa">';
+  if (codigo) {
+    html += '<div class="pix-codigo" id="pix-codigo" title="Codigo Pix minimizado">' +
+      escapar(resumir(codigo)) + '</div>' +
+      '<button type="button" id="copiar-pix-chave">Copiar</button>';
+  } else if (pg.pix.chave) {
+    html += '<div class="pix-codigo" id="pix-chave">' + escapar(resumir(pg.pix.chave)) + '</div>' +
+      '<button type="button" id="copiar-pix-chave">Copiar</button>' +
+      '<div class="pix-aviso">Informe o valor de ' + formatarPreco(total) + ' ao pagar.</div>';
+  }
+  if (pg.pix.link && !pg.pix.chave)
+    html += '<div class="pix-codigo" id="pix-link">' + escapar(resumir(pg.pix.link)) + '</div>' +
+      '<button type="button" id="copiar-pix-link">Copiar</button>';
+  return html + "</div>";
+}
+function renderizarCheckout() {
+  const pg = normalizarPagamentos(estado.loja && estado.loja.pagamentos);
+  const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
+  $("endereco-cidade").textContent = cfg.cidade ? "Endereço em " + cfg.cidade : "Endereço de entrega";
+  const opcoes = opcoesPagamento();
+  if (!opcoes.some((o) => o.valor === estado.cliente.pagamento))
+    estado.cliente.pagamento = opcoes.length ? opcoes[0].valor : "";
+  $("formas-pagamento").innerHTML = opcoes.map((o) =>
+    '<label class="opcao-pagamento"><input type="radio" name="pagamento" value="' +
+      escapar(o.valor) + '"' + (estado.cliente.pagamento === o.valor ? " checked" : "") +
+      "> <span>" + escapar(o.rotulo) +
+      (o.detalhe ? "<br><small>" + escapar(o.detalhe) + "</small>" : "") +
+      "</span></label>" +
+    (o.pix && estado.cliente.pagamento === o.valor ? htmlPixCheckout(pg) : "")
+  ).join("");
+  const ag = $("agendamento");
+  const atual = estado.cliente.agendamento;
+  ag.innerHTML = '<option value="">Escolha o horário de agendamento</option>' +
+    gerarHorariosAgendamento().map((o) =>
+      '<option value="' + escapar(o.valor) + '"' +
+      (atual === o.valor ? " selected" : "") + ">" + escapar(o.rotulo) + "</option>").join("");
+  atualizarTotaisCheckout();
+}
+function atualizarTotaisCheckout() {
+  recalcularTotais();
+  const taxa = taxaEntregaAtual();
+  const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
+  $("endereco-entrega").hidden = estado.cliente.entrega !== "entrega";
+  $("taxa-entrega-valor").textContent =
+    (cfg.frete_gratis_acima > 0 && estado.total >= cfg.frete_gratis_acima && taxa === 0)
+      ? "GRÁTIS" : formatarPreco(taxa);
+  const faixa = $("faixa-frete");
+  if (faixa) {
+    if (cfg.frete_gratis_acima > 0) {
+      const falta = Math.round((cfg.frete_gratis_acima - estado.total) * 100) / 100;
+      faixa.hidden = false;
+      faixa.classList.toggle("ganhou", falta <= 0);
+      $("faixa-frete-texto").textContent = falta > 0
+        ? "Faltam " + formatarPreco(falta) + " para você ganhar frete grátis na entrega"
+        : "Você ganhou frete grátis na entrega!";
+      $("faixa-frete-barra").style.width =
+        Math.min(100, Math.max(0, estado.total / cfg.frete_gratis_acima * 100)) + "%";
+    } else faixa.hidden = true;
+  }
+  const caixaPix = $("pix-caixa");
+  if (caixaPix) {
+    const pg = normalizarPagamentos(estado.loja && estado.loja.pagamentos);
+    const novo = htmlPixCheckout(pg);
+    if (novo) caixaPix.outerHTML = novo;
+  }
+  const totalBarra = $("total-barra-checkout");
+  if (totalBarra) totalBarra.textContent = formatarPreco(estado.total + taxa);
+}
+function copiarTextoPagina(texto, mensagem) {
+  if (!texto) return;
+  const feito = () => mostrarAviso(mensagem);
+  const reserva = () => {
+    const area = document.createElement("textarea");
+    area.value = texto; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    let copiou = false;
+    try { copiou = document.execCommand("copy"); } catch (e) {}
+    area.remove();
+    if (copiou) feito(); else mostrarAviso(texto);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(texto).then(feito, reserva);
+  else reserva();
+}
+const REDES_SOCIAIS_PAGINA = [
+  ["instagram", "Instagram", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>'],
+  ["facebook", "Facebook", '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>'],
+  ["tiktok", "TikTok", '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.2 2.7-3V3h3.1z"/></svg>'],
+  ["linkedin", "LinkedIn", '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>']
+];
+function urlRedeSocial(rede, valor) {
+  let v = String(valor || "").trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  v = v.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
+  if (!v || /\s/.test(v)) return "";
+  if (/^(www\.)?(instagram|facebook|tiktok|linkedin)\.com\//i.test(v)) return "https://" + v;
+  if (rede === "instagram") return "https://www.instagram.com/" + v;
+  if (rede === "facebook") return "https://www.facebook.com/" + v;
+  if (rede === "tiktok") return "https://www.tiktok.com/@" + v;
+  if (rede === "linkedin") return "https://www.linkedin.com/" + (v.includes("/") ? v : "in/" + v);
+  return "";
+}
+function renderizarRodape() {
+  const loja = estado.loja || {};
+  const numero = numeroWhatsapp();
+  const pg = normalizarPagamentos(loja.pagamentos);
+  const formas = [];
+  if (pg.pix.ativo) formas.push("Pix");
+  if (pg.cartao_entrega) formas.push("Cartão");
+  if (pg.dinheiro_entrega) formas.push("Dinheiro");
+  $("rodape-contato").innerHTML = numero
+    ? '<a href="https://wa.me/' + numero + '" target="_blank" rel="noopener">' +
+      escapar(mascararTelefone(numero.replace(/^55/, ""))) + "</a>" : "";
+  /* Cidade/bairro escritos para quem retira; endereco completo so
+     no compartilhar, como o Paulo definiu. */
+  const cfgRodape = normalizarEntrega(loja.entrega);
+  const enderecoTexto = String(loja.endereco || "").trim();
+  const bairroRodape = enderecoTexto.includes("\u2013")
+    ? enderecoTexto.split("\u2013").pop().trim()
+    : (enderecoTexto.includes("-") ? enderecoTexto.split("-").pop().trim() : "");
+  const localRodape = [bairroRodape, cfgRodape.cidade].filter(Boolean).join(" \u00b7 ");
+  $("rodape-local").textContent = localRodape;
+  $("rodape-local").hidden = !localRodape;
+  $("rodape-endereco-bloco").hidden = !enderecoTexto && !localRodape;
+  $("rodape-pagamentos").textContent = formas.join(" • ");
+  const redes = (loja.redes_sociais && typeof loja.redes_sociais === "object") ? loja.redes_sociais : {};
+  const linksRedes = REDES_SOCIAIS_PAGINA.map(([chave, nome, icone]) => {
+    const url = urlRedeSocial(chave, redes[chave]);
+    return url ? '<a href="' + escapar(url) + '" target="_blank" rel="noopener" aria-label="' + nome + '" title="' + nome + '">' + icone + "</a>" : "";
+  }).filter(Boolean);
+  $("rodape-redes").innerHTML = linksRedes.join("");
+  $("rodape-redes-bloco").hidden = !linksRedes.length;
+  $("rodape").hidden = false;
+  const flutuante = $("whatsapp-flutuante");
+  flutuante.hidden = !numero;
+  if (numero) flutuante.href = "https://wa.me/" + numero;
+}
+
+/* ---------------- Renderizacao ---------------- */
+/* v3.7: em loja de roupas o select do filtro fica so do tamanho do
+   nome escolhido (sem o vazio do botao largo); o teto de largura no
+   CSS corta nome comprido com reticencias sem estourar a linha. */
+let contextoMedidaTexto = null;
+function ajustarLarguraSelect() {
+  /* v3.8: menu distribuido responsivamente (flex:1 nos botoes de
+     texto); o select nao usa mais largura inline medida pelo nome. */
+  const select = $("select-marcas");
+  if (select) select.style.width = "";
+}
+/* Valores da tabela de medidas (lojas.medidas: [{tamanho,a,b,c}] em
+   cm). Linha sem tamanho ou sem nenhum valor nao vai para a pagina. */
+function normalizarMedidasValores(loja) {
+  const lista = loja && Array.isArray(loja.medidas) ? loja.medidas : [];
+  return lista.map((linha) => {
+    if (!linha || typeof linha !== "object") return null;
+    const numero = (v) => {
+      if (v === null || v === undefined || v === "") return null;
+      const n = Number(String(v).replace(",", "."));
+      return Number.isFinite(n) && n > 0 ? n : null;
+    };
+    const item = { tamanho: String(linha.tamanho || "").trim(),
+      a: numero(linha.a), b: numero(linha.b), c: numero(linha.c) };
+    return item.tamanho && (item.a !== null || item.b !== null || item.c !== null) ? item : null;
+  }).filter(Boolean);
+}
+function formatarCm(valor) {
+  if (valor === null || valor === undefined) return "-";
+  return String(valor).replace(".", ",");
+}
+/* Popout de medidas: imagem e tabela de valores juntos, sem abrir
+   outra aba/navegador. Fecha no X, tocando fora e com Esc. */
+function abrirPopoutMedidas() {
+  const loja = estado.loja || {};
+  const medidasUrl = urlSegura(loja.medidas_url);
+  const valores = normalizarMedidasValores(loja);
+  let conteudo = "";
+  if (medidasUrl) conteudo += '<img src="' + escapar(medidasUrl) + '" alt="Tabela de medidas">';
+  if (valores.length) {
+    conteudo += '<table class="tabela-medidas"><thead><tr><th>Tamanho</th>' +
+      '<th>A<small>comprimento (cm)</small></th><th>B<small>manga (cm)</small></th>' +
+      '<th>C<small>largura (cm)</small></th></tr></thead><tbody>' +
+      valores.map((v) => "<tr><td>" + escapar(v.tamanho) + "</td><td>" + formatarCm(v.a) +
+        "</td><td>" + formatarCm(v.b) + "</td><td>" + formatarCm(v.c) + "</td></tr>").join("") +
+      "</tbody></table>";
+  }
+  $("conteudo-medidas").innerHTML = conteudo;
+  travarFundo("medidas");
+  $("fundo-medidas").hidden = false;
+  $("fechar-medidas").focus();
+}
+function fecharPopoutMedidas() { $("fundo-medidas").hidden = true; destravarFundo("medidas"); }
+function renderizarCapa() {
+  const loja = estado.loja;
+  /* Sem cor salva, mantem o preto atual da pagina (nao inventa cor);
+     sem cor2 (servidor sem o SQL novo), o destaque acompanha a
+     principal, que ja reflete sozinha. */
+  const corPrincipal = corSegura(loja.cor, "#111111");
+  document.documentElement.style.setProperty("--cor", corPrincipal);
+  document.documentElement.style.setProperty("--cor2", corSegura(loja.cor2, corPrincipal));
+  document.documentElement.style.setProperty("--cor-pronto", corSegura(loja.cor, "#2563eb"));
+  const metaTema = document.querySelector('meta[name="theme-color"]');
+  if (metaTema) metaTema.setAttribute("content", corPrincipal);
+  document.title = loja.nome + " — Catálogo";
+
+  const faixa = $("faixa-topo");
+  const partesFaixa = (Array.isArray(loja.faixa_textos) && loja.faixa_textos.length
+    ? loja.faixa_textos
+    : String(loja.faixa_topo || "").split("•"))
+    .map((x) => String(x || "").trim()).filter(Boolean);
+  if (partesFaixa.length) {
+    // Repete a sequencia o bastante para a faixa preta passar sem
+    // buraco, mesmo com um texto curto; copias pares para o loop.
+    const tamanho = partesFaixa.join(" • ").length;
+    const copias = Math.max(1, Math.ceil(140 / Math.max(1, tamanho))) * 2;
+    const sequencia = Array.from({ length: copias }, () => partesFaixa).flat();
+    const duracao = Math.max(18, Math.round(tamanho * copias / 2 * 0.32));
+    faixa.innerHTML = '<div class="faixa-rolando" style="animation-duration:' + duracao + 's">' +
+      sequencia.map((parte) => "<span>" + escapar(parte) + "</span><span>•</span>").join("") + "</div>";
+  } else {
+    faixa.innerHTML = "";
+  }
+  faixa.hidden = !partesFaixa.length;
+
+  $("nome-loja").textContent = loja.nome || "Loja";
+  const logo = $("logo-loja");
+  const logoUrl = urlSegura(loja.logo_url);
+  if (logoUrl) {
+    logo.innerHTML = '<img src="' + escapar(logoUrl) + '" alt="">';
+  } else {
+    logo.innerHTML = "<span>" + escapar(String(loja.nome || "L").trim().charAt(0).toUpperCase() || "L") + "</span>";
+  }
+  const situacao = situacaoHoje(loja);
+  $("selo-status").classList.toggle("fechado", !situacao.aberto);
+  $("selo-status-texto").textContent = situacao.aberto ? "Aberto agora" : "Fechado";
+  $("horario-hoje").textContent = situacao.texto;
+  const medidasUrl = urlSegura(loja.medidas_url);
+  /* Tabela de medidas so para vestuario (roupas/calcados). Ramo
+     conhecido sem medida (doces/comidas e demais) esconde o botao
+     mesmo se houver tabela gravada. Loja antiga sem ramo (camisetas
+     importadas) mantem pelo slug/tabela presente. */
+  const valoresMedidas = normalizarMedidasValores(loja);
+  const ramo = String(loja.ramo || "");
+  const ramoTemMedidas = ramo === "roupas" || ramo === "calcados" ||
+    (!ramo && (loja.slug === "camisetas-de-bandas" || !!medidasUrl || !!valoresMedidas.length));
+  const ehRoupas = ramo === "roupas" || (!ramo && loja.slug === "camisetas-de-bandas");
+  document.body.classList.toggle("loja-roupas", ehRoupas);
+  const botaoMedidas = $("botao-medidas");
+  botaoMedidas.hidden = !(ramoTemMedidas && (medidasUrl || valoresMedidas.length));
+  botaoMedidas.onclick = abrirPopoutMedidas;
+  const rotuloFiltro = loja.rotulo_filtro || "Marcas";
+  $("rotulo-marcas").textContent = rotuloFiltro;
+  const select = $("select-marcas");
+  select.innerHTML = '<option value="todas">' + escapar(rotuloFiltro) + "</option>" +
+    ordenarPorOrdem(estado.marcas || []).map((m) =>
+      '<option value="' + escapar(m.id) + '"' +
+      (String(estado.filtroMarca) === String(m.id) ? " selected" : "") + ">" +
+      escapar(m.nome) + "</option>").join("");
+  select.hidden = !(estado.marcas || []).length;
+  ajustarLarguraSelect();
+  $("selo-demo").hidden = !estado.demo;
+  $("capa").hidden = false;
+}
+
+let relogioPromo = null;
+function normalizarPromoRelampago(pr) {
+  pr = (pr && typeof pr === "object") ? pr : {};
+  return {
+    ativa: !!(pr.ativa || pr.ativo),
+    titulo: String(pr.titulo || "Promoção relâmpago"),
+    texto: String(pr.texto || ""),
+    termina_em: String(pr.termina_em || pr.fim || "")
+  };
+}
+function textoContadorPromo(termina) {
+  const ms = new Date(termina) - Date.now();
+  if (!(ms > 0)) return "00:00:00";
+  const seg = Math.floor(ms / 1000);
+  const d = Math.floor(seg / 86400);
+  const h = Math.floor((seg % 86400) / 3600);
+  const m = Math.floor((seg % 3600) / 60);
+  const s = seg % 60;
+  const dd = (n) => String(n).padStart(2, "0");
+  return (d ? d + "d " : "") + dd(h) + ":" + dd(m) + ":" + dd(s);
+}
+function renderizarPromoRelampago() {
+  const pr = normalizarPromoRelampago(
+    estado.loja && (estado.loja.promo_relampago || estado.promo_relampago));
+  const secao = $("promo-relampago");
+  const fim = new Date(pr.termina_em);
+  const ativa = pr.ativa && pr.termina_em && fim > new Date();
+  if (relogioPromo) { clearInterval(relogioPromo); relogioPromo = null; }
+  secao.hidden = !ativa;
+  if (!ativa) return;
+  $("promo-titulo").textContent = pr.titulo;
+  $("promo-texto").textContent = pr.texto;
+  $("promo-texto").hidden = !pr.texto;
+  const atualizar = () => {
+    if (new Date(pr.termina_em) <= new Date()) {
+      secao.hidden = true;
+      if (relogioPromo) clearInterval(relogioPromo);
+      relogioPromo = null;
+      return;
+    }
+    $("promo-contador").textContent = textoContadorPromo(pr.termina_em);
+  };
+  atualizar();
+  relogioPromo = setInterval(atualizar, 1000);
+}
+let bannersVisiveis = [];
+function bannersParaTela() {
+  const larga = window.innerWidth >= 700;
+  const filtrados = ordenarPorOrdem(estado.banners).filter((banner) => {
+    const tipo = String(banner.tipo || "").toLowerCase();
+    if (tipo.includes("desk")) return larga;
+    if (tipo.includes("mob") || tipo.includes("celular")) return !larga;
+    return true;
+  });
+  return filtrados;
+}
+function renderizarBanners() {
+  bannersVisiveis = bannersParaTela();
+  const secao = $("banners");
+  if (!bannersVisiveis.length) { secao.hidden = true; return; }
+  secao.hidden = false;
+  $("banners-trilho").innerHTML = bannersVisiveis.map((banner) => {
+    const imagem = urlSegura(banner.imagem_url);
+    if (imagem) {
+      return '<div class="banner"><img src="' + escapar(imagem) + '" alt=""></div>';
+    }
+    const cores = Array.isArray(banner.cores) && banner.cores.length === 2
+      ? banner.cores : [corSegura(estado.loja.cor, "#111111"), corSegura(estado.loja.cor2, corSegura(estado.loja.cor, "#111111"))];
+    return '<div class="banner"><div class="banner-arte" style="background:' +
+      escapar(corSegura(cores[0])) + '">' +
+      "<strong>" + escapar(banner.titulo || estado.loja.nome) + "</strong>" +
+      (banner.texto ? "<span>" + escapar(banner.texto) + "</span>" : "") +
+      "</div></div>";
+  }).join("");
+  const varios = bannersVisiveis.length > 1;
+  $("banner-anterior").hidden = !varios;
+  $("banner-proxima").hidden = !varios;
+  $("banners-pontos").innerHTML = varios
+    ? bannersVisiveis.map((_, i) =>
+        '<button type="button" data-banner="' + i + '" aria-label="Ir para o banner ' + (i + 1) + '"' +
+        (i === 0 ? ' class="ativo"' : "") + "></button>").join("")
+    : "";
+  $("banners-trilho").scrollLeft = 0;
+}
+function indiceBannerAtual() {
+  const trilho = $("banners-trilho");
+  if (!trilho.clientWidth) return 0;
+  return Math.min(bannersVisiveis.length - 1, Math.max(0, Math.round(trilho.scrollLeft / trilho.clientWidth)));
+}
+function irParaBanner(indice) {
+  const trilho = $("banners-trilho");
+  const destino = (indice + bannersVisiveis.length) % bannersVisiveis.length;
+  trilho.scrollTo({ left: destino * trilho.clientWidth, behavior: "smooth" });
+}
+
+function htmlChip(item, ativa, atributo, classeExtra) {
+  const imagem = urlSegura(item.imagem_url);
+  return '<button type="button" class="chip' + (classeExtra ? " " + classeExtra : "") +
+    (ativa ? " ativa" : "") + '" ' + atributo + '="' + escapar(item.id) +
+    '" aria-pressed="' + ativa + '">' +
+    (imagem ? '<img src="' + escapar(imagem) + '" alt="" loading="lazy">' : "") +
+    "<span>" + escapar(item.nome) + "</span></button>";
+}
+function renderizarCategorias() {
+  const pais = categoriasPai();
+  const temCategorias = pais.length > 0;
+  $("rotulo-categorias").hidden = !temCategorias;
+  $("categorias").hidden = !temCategorias;
+  $("categorias-carrossel").hidden = !temCategorias;
+  if (!temCategorias) { $("subcategorias").hidden = true; return; }
+  /* Categoria com imagem usa o quadro 4/3 das bandas; sem imagem,
+     continua chip em carrossel (Bom Doce e camisetas hoje). */
+  $("categorias").classList.toggle("com-imagem",
+    pais.some((categoria) => urlSegura(categoria.imagem_url)));
+  const chips = [htmlChip({ id: "todas", nome: "Todas" },
+    estado.filtroCategoria === "todas", "data-categoria")];
+  pais.forEach((categoria) => {
+    chips.push(htmlChip(categoria,
+      String(estado.filtroCategoriaPai) === String(categoria.id), "data-categoria"));
+  });
+  $("categorias").innerHTML = chips.join("");
+
+  /* Subcategorias: filhas da categoria escolhida; se a escolhida e uma
+     filha sem filhas, mostra as irmas para poder trocar. */
+  let base = null;
+  if (estado.filtroCategoria !== "todas") {
+    if (filhasDe(estado.filtroCategoria).length) {
+      base = estado.filtroCategoria;
+    } else {
+      const escolhida = categoriaPorId(estado.filtroCategoria);
+      base = escolhida && escolhida.pai_id ? escolhida.pai_id : null;
+    }
+  }
+  const filhas = base ? filhasDe(base) : [];
+  const navSub = $("subcategorias");
+  if (!filhas.length) { navSub.hidden = true; navSub.innerHTML = ""; return; }
+  navSub.hidden = false;
+  const chipsSub = [htmlChip({ id: base, nome: "Todas" },
+    String(estado.filtroCategoria) === String(base), "data-categoria", "subcategoria")];
+  filhas.forEach((categoria) => {
+    chipsSub.push(htmlChip(categoria,
+      String(estado.filtroCategoria) === String(categoria.id), "data-categoria", "subcategoria"));
+  });
+  navSub.innerHTML = chipsSub.join("");
+}
+function renderizarMarcas() {
+  const marcas = ordenarPorOrdem(estado.marcas || []);
+  const temMarcas = marcas.length > 0;
+  $("rotulo-marcas").hidden = !temMarcas;
+  $("marcas").hidden = !temMarcas;
+  $("marcas-carrossel").hidden = !temMarcas;
+  if (!temMarcas) return;
+  const chips = [htmlChip({ id: "todas", nome: "Todas" },
+    estado.filtroMarca === "todas", "data-marca")];
+  marcas.forEach((marca) => {
+    chips.push(htmlChip(marca,
+      String(estado.filtroMarca) === String(marca.id), "data-marca"));
+  });
+  $("marcas").innerHTML = chips.join("");
+}
+
+function normalizar(texto) {
+  return String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function produtosFiltrados() {
+  const busca = normalizar(estado.busca.trim());
+  const idsCategoria = estado.filtroCategoria === "todas"
+    ? null : idsCategoriaComFilhas(estado.filtroCategoria);
+  const marcaEscolhida = estado.filtroMarca === "todas" ? null
+    : (estado.marcas || []).find((m) => String(m.id) === String(estado.filtroMarca));
+  return estado.produtos.filter((produto) => {
+    const naCategoria = !idsCategoria ||
+      idsCategoria.has(String(produto.categoria_id));
+    const naMarca = estado.filtroMarca === "todas" ||
+      String(produto.marca_id) === String(estado.filtroMarca) ||
+      (marcaEscolhida && normalizar(marcaDoProduto(produto)) ===
+        normalizar(marcaEscolhida.nome));
+    const naBusca = !busca ||
+      normalizar(produto.nome).includes(busca) ||
+      normalizar(marcaDoProduto(produto)).includes(busca) ||
+      normalizar(produto.descricao).includes(busca);
+    return naCategoria && naMarca && naBusca;
+  }).map((produto, indice) => ({ produto, indice }))
+    .sort((a, b) => {
+      const esgotA = esgotado(a.produto) ? 1 : 0;
+      const esgotB = esgotado(b.produto) ? 1 : 0;
+      if (esgotA !== esgotB) return esgotA - esgotB;
+        return precoEfetivo(b.produto) - precoEfetivo(a.produto) || a.indice - b.indice;
+      return a.indice - b.indice;
+    }).map((item) => item.produto);
+}
+
+function fotosDoProduto(produto) {
+  const fotos = [];
+  (Array.isArray(produto.fotos) ? produto.fotos : []).forEach((url) => {
+    const segura = urlSegura(url);
+    if (segura && !fotos.includes(segura)) fotos.push(segura);
+  });
+  const principal = urlSegura(produto.foto_url);
+  if (principal && !fotos.includes(principal)) fotos.unshift(principal);
+  return fotos;
+}
+function indiceFotoSelecionada(produto, fotos) {
+  const indice = Number(estado.fotosSelecionadas[produto.id]) || 0;
+  return Math.min(Math.max(indice, 0), Math.max(fotos.length - 1, 0));
+}
+function htmlFoto(produto) {
+  const fotos = fotosDoProduto(produto);
+  if (fotos.length) {
+    const foto = fotos[indiceFotoSelecionada(produto, fotos)];
+    return '<img data-foto-principal="' + escapar(produto.id) + '" src="' + escapar(foto) +
+      '" alt="' + escapar(produto.nome) + '" loading="lazy">';
+  }
+  const cores = Array.isArray(produto.cores) && produto.cores.length === 2
+    ? produto.cores : [corSegura(estado.loja && estado.loja.cor, "#111111"), corSegura(estado.loja && estado.loja.cor2, corSegura(estado.loja && estado.loja.cor, "#111111"))];
+  const inicial = String(produto.nome || "?").trim().charAt(0).toUpperCase() || "?";
+  return '<div class="foto-inicial" aria-hidden="true" style="background:' +
+    escapar(corSegura(cores[0])) + '"><span>' +
+    escapar(inicial) + "</span></div>";
+}
+
+const BOLINHAS_COR = {
+  preto: "#111827", branco: "#ffffff", azul: "#2563eb", rosa: "#ec4899",
+  cinza: "#9ca3af", vermelho: "#dc2626", verde: "#16a34a", bege: "#d6c7a8",
+  marrom: "#92400e", amarelo: "#eab308", roxo: "#7c3aed", laranja: "#ea580c",
+  dourado: "#d4af37", prata: "#c0c6ce", vinho: "#7f1d1d", lilas: "#c4b5fd"
+};
+function bolinhaDaCor(cor) {
+  const texto = String(cor || "").trim();
+  if (/^#[0-9a-fA-F]{3,8}$/.test(texto)) return texto;
+  return BOLINHAS_COR[normalizar(texto)] || "";
+}
+
+function renderizarProdutos() {
+  const lista = produtosFiltrados();
+  $("sem-resultados").hidden = lista.length > 0;
+  $("grade").innerHTML = lista.map((produto) => {
+    const promo = Number(produto.preco_promo) > 0;
+    const semEstoque = esgotado(produto);
+    const desconto = promo && Number(produto.preco) > Number(produto.preco_promo)
+      ? Math.round((1 - Number(produto.preco_promo) / Number(produto.preco)) * 100) : 0;
+    const seloBruto = promo ? ("Promoção" + (desconto > 0 ? " \u2212" + desconto + "%" : "")) : (produto.selo || "");
+    const selo = seloBruto === "Mais vendido" ? "+ Vendido" : seloBruto;
+    const marcaBruta = marcaDoProduto(produto);
+    const marca = marcaJaNoNome(marcaBruta, produto.nome) ? "" : marcaBruta;
+    const selecao = estado.selecoes[produto.id] || {};
+    const tamanhos = valoresVariacao(produto, "tamanho");
+    const cores = valoresVariacao(produto, "cor");
+
+    const rotuloVar = rotuloVariacao(tamanhos);
+    const grupoTamanhos = tamanhos.length
+      ? '<div class="variacao-grupo">' + (rotuloVar ? '<span class="rotulo-variacao">' + escapar(rotuloVar) + "</span>" : "") +
+        '<div class="tamanhos" data-tamanhos="' + escapar(produto.id) +
+        '" role="group" aria-label="' + escapar(rotuloVar || "Opções") + " de " + escapar(produto.nome) + '">' +
+        tamanhos.map((tamanho) => {
+          const disponivel = opcaoDisponivel(produto, "tamanho", tamanho, selecao);
+          const ativo = String(selecao.tamanho || "") === tamanho;
+          return '<button type="button" class="tamanho' + (ativo ? " selecionado" : "") +
+            '" data-produto="' + escapar(produto.id) + '" data-tamanho="' + escapar(tamanho) +
+            '" aria-pressed="' + ativo + '"' + (disponivel ? "" : " disabled") +
+            ' aria-label="' + escapar(detalheVariacao(tamanho) || tamanho) + (disponivel ? "" : " (indisponível nesta cor)") + '">' +
+            escapar(tamanho) + "</button>";
+        }).join("") + "</div></div>"
+      : "";
+    const grupoCores = cores.length
+      ? '<div class="variacao-grupo"><span class="rotulo-variacao">Cor</span>' +
+        '<div class="cores" data-cores="' + escapar(produto.id) +
+        '" role="group" aria-label="Cores de ' + escapar(produto.nome) + '">' +
+        cores.map((cor) => {
+          const disponivel = opcaoDisponivel(produto, "cor", cor, selecao);
+          const ativo = String(selecao.cor || "") === cor;
+          const bolinha = bolinhaDaCor(cor);
+          return '<button type="button" class="cor-opcao' + (ativo ? " selecionado" : "") +
+            '" data-produto="' + escapar(produto.id) + '" data-cor="' + escapar(cor) +
+            '" aria-pressed="' + ativo + '"' + (disponivel ? "" : " disabled") +
+            ' aria-label="Cor ' + escapar(cor) + (disponivel ? "" : " (indisponível neste tamanho)") + '">' +
+            (bolinha ? '<span class="bolinha" aria-hidden="true" style="background:' +
+              escapar(bolinha) + '"></span>' : "") +
+            escapar(cor) + "</button>";
+        }).join("") + "</div></div>"
+      : "";
+
+    const fotos = fotosDoProduto(produto);
+    const indiceFoto = indiceFotoSelecionada(produto, fotos);
+    const miniaturas = fotos.length > 1
+      ? '<div class="foto-bolinhas" role="group" aria-label="Fotos de ' + escapar(produto.nome) + '">' +
+        fotos.map((foto, indice) =>
+          '<button type="button" class="foto-bolinha' + (indice === indiceFoto ? " ativa" : "") +
+          '" data-foto-produto="' + escapar(produto.id) + '" data-foto-indice="' + indice +
+          '" aria-pressed="' + (indice === indiceFoto) +
+          '" aria-label="Ver foto ' + (indice + 1) + " de " + escapar(produto.nome) + '"></button>'
+        ).join("") + "</div>"
+      : "";
+
+    const totalSaboresCard = produto.tipo === "caixa" ? totalEscolhaSabores(produto) : 0;
+    const caixaCompleta = produto.tipo === "caixa" && totalSaboresCard >= Number(produto.lugares);
+    const grupoSabores = produto.tipo === "caixa"
+      ? '<div class="sabores-caixa" data-sabores="' + escapar(produto.id) + '">' +
+        '<div class="sabores-progresso">Escolha os sabores: ' + totalSaboresCard + " de " + produto.lugares + " doces \u00b7 at\u00e9 " + produto.max_sabores + " sabores</div>" +
+        '<button type="button" class="botao-escolher-sabores" data-abrir-sabores="' + escapar(produto.id) + '">' +
+          (totalSaboresCard === 0 ? "Escolher sabores" : !caixaCompleta ? "Continuar escolhendo sabores" : "Trocar sabores") +
+        "</button></div>"
+      : "";
+    const botaoAdicionar = produto.tipo !== "caixa" || caixaCompleta
+      ? '<button type="button" class="botao-adicionar" data-adicionar="' + escapar(produto.id) + '"' +
+        (semEstoque ? " disabled" : "") + ">" + (semEstoque ? "Esgotado" : "+ Carrinho") + "</button>"
+      : "";
+    return '<article class="produto' + (produto.tipo==='caixa' ? ' produto-caixa' : '') + '">' +
+      (selo ? '<span class="selo-produto' + (promo ? " promo" : selo === "Novidade" ? " novidade" : "") + '">' + escapar(selo) + "</span>" : "") +
+      (semEstoque ? '<span class="selo-produto esgotado">Esgotado</span>' : "") +
+      '<div class="produto-foto">' + htmlFoto(produto) +
+        miniaturas +
+      "</div>" +
+      '<div class="produto-corpo">' +
+        (marca ? '<div class="produto-marca">' + escapar(marca) + "</div>" : "") +
+        '<h3 class="produto-nome">' + escapar(produto.nome) + "</h3>" +
+        (produto.descricao ? '<p class="produto-descricao">' + escapar(produto.descricao) + "</p>" : "") +
+        '<div class="precos">' +
+          (promo ? '<span class="preco-antigo">' + formatarPreco(produto.preco) + "</span>" : "") +
+          '<span class="preco">' + (produto.tipo === "caixa" ? "A partir " : "") + formatarPreco(precoEfetivo(produto)) + "</span>" +
+        "</div>" +
+        grupoTamanhos +
+        grupoCores +
+        grupoSabores +
+        botaoAdicionar +
+      "</div></article>";
+  }).join("");
+}
+
+function recalcularTotais() {
+  estado.quantidadeItens = estado.carrinho.reduce((soma, item) => soma + item.qtd, 0);
+  estado.total = estado.carrinho.reduce((soma, item) => soma + item.qtd * item.preco, 0);
+  return estado.total;
+}
+function produtoDoItem(item) {
+  return estado.produtos.find((p) => String(p.id) === String(item.produto_id)) || null;
+}
+function itemEhCaixa(item) {
+  const produto = produtoDoItem(item);
+  return !!produto && produto.tipo === "caixa";
+}
+function totalDocesItem(item) {
+  return (item.sabores || []).reduce((a, x) => a + (Number(x.quantidade) || 0), 0);
+}
+function precoBaseCaixa(item, produto) {
+  if (Number(item.preco_base) > 0) return Number(item.preco_base);
+  const adicionais = (item.sabores || []).reduce((a, x) =>
+    a + (Number(x.quantidade) || 0) * (Number(x.preco_adicional) || 0), 0);
+  const derivado = (Number(item.preco) || 0) - adicionais;
+  return derivado > 0 ? derivado : precoEfetivo(produto);
+}
+function atualizarPrecoCaixa(item) {
+  const produto = produtoDoItem(item);
+  if (!produto || produto.tipo !== "caixa") return;
+  item.preco_base = precoBaseCaixa(item, produto);
+  item.preco = Math.round((item.preco_base + (item.sabores || []).reduce((a, x) =>
+    a + (Number(x.quantidade) || 0) * (Number(x.preco_adicional) || 0), 0)) * 100) / 100;
+  item.composicao = (item.sabores || []).map((x) => x.sabor_id + ":" + x.quantidade).sort().join("|");
+}
+function caixaIncompleta(item) {
+  const produto = produtoDoItem(item);
+  return !!produto && produto.tipo === "caixa" &&
+    totalDocesItem(item) !== Number(produto.lugares);
+}
+function htmlSaboresCarrinho(item, indice) {
+  const produto = produtoDoItem(item);
+  if (!produto || produto.tipo !== "caixa") return "";
+  atualizarPrecoCaixa(item);
+  const lugares = Number(produto.lugares) || 0;
+  const maxSabores = Number(produto.max_sabores) || 0;
+  const total = totalDocesItem(item);
+  const valorDoceBase = lugares ? item.preco_base / lugares : 0;
+  const linhas = (item.sabores || []).map((escolha, indiceSabor) => {
+    const sabor = saboresDaLoja().find((y) => String(y.id) === String(escolha.sabor_id));
+    const adicional = Number(escolha.preco_adicional) || 0;
+    const valorSabor = escolha.quantidade * (valorDoceBase + adicional);
+    const semEstoque = !sabor || saborEsgotado(sabor) ||
+      (sabor.estoque !== null && sabor.estoque !== undefined &&
+       (escolha.quantidade + 1) * item.qtd > Number(sabor.estoque));
+    return '<div class="carrinho-sabor">' +
+      '<div class="carrinho-sabor-info"><div class="carrinho-sabor-nome">' + escapar(escolha.nome) +
+      ((escolha.especial || (sabor && sabor.especial)) ? ' <span class="estrela-especial" title="Sabor especial">\u2605</span>' : "") + "</div>" +
+      "</div>" +
+      '<span class="quantidade">' +
+        '<button type="button" data-sabor-carrinho-menos="' + indice + '" data-indice-sabor="' + indiceSabor + '" aria-label="Tirar um ' + escapar(escolha.nome) + '"' + (escolha.quantidade <= 1 ? " disabled" : "") + ">−</button>" +
+        "<strong>" + escolha.quantidade + "</strong>" +
+        '<button type="button" data-sabor-carrinho-mais="' + indice + '" data-indice-sabor="' + indiceSabor + '" aria-label="Adicionar um ' + escapar(escolha.nome) + '"' + (total >= lugares || semEstoque ? " disabled" : "") + ">+</button>" +
+      "</span>" +
+      '<button type="button" class="remover-sabor" data-remover-sabor="' + indice + '" data-indice-sabor="' + indiceSabor + '" aria-label="Remover sabor ' + escapar(escolha.nome) + '">×</button>' +
+    "</div>";
+  }).join("");
+  const faltam = Math.max(0, lugares - total);
+  let adicionar = "";
+  if (faltam > 0) {
+    adicionar = '<button type="button" class="adicionar-sabores" data-adicionar-sabores="' + indice + '">Adicionar mais sabores</button>';
+    if (item._adicionarSabores) {
+      const escolhidos = new Set((item.sabores || []).map((x) => String(x.sabor_id)));
+      const limiteDistintos = (item.sabores || []).length >= maxSabores;
+      const disponiveis = saboresDaLoja().filter((sabor) => !escolhidos.has(String(sabor.id)));
+      adicionar += '<div class="novos-sabores">' +
+        (disponiveis.length > 6 ? '<input class="busca-novos-sabores" type="search" placeholder="Buscar sabor" aria-label="Buscar sabor" data-busca-novos-sabores="' + indice + '">' : "") +
+        '<div class="novos-sabores-lista">' + (disponiveis.length ? disponiveis.map((sabor) => {
+        const semEstoque = saborEsgotado(sabor) ||
+          (sabor.estoque !== null && sabor.estoque !== undefined && item.qtd > Number(sabor.estoque));
+        return '<div class="novo-sabor" data-busca-sabor="' + escapar(textoBuscaSabor(sabor.nome)) + '"><span class="novo-sabor-nome">' + escapar(sabor.nome) +
+          (sabor.especial ? ' <span class="estrela-especial" title="Sabor especial">\u2605</span>' : "") +
+          (saborEsgotado(sabor) ? "<small>Esgotado</small>" : "") +
+          '</span><button type="button" data-novo-sabor="' + indice + '" data-sabor-id="' + escapar(sabor.id) + '" aria-label="Adicionar sabor ' + escapar(sabor.nome) + '"' +
+          (limiteDistintos || semEstoque ? " disabled" : "") + ">+</button></div>";
+      }).join("") : '<div class="novo-sabor"><span class="novo-sabor-nome">Nenhum outro sabor disponível</span></div>') +
+        '<div class="sabores-sem-resultado" data-sem-resultado-sabores hidden>Nenhum sabor com esse nome.</div></div></div>';
+    }
+  }
+  return '<div class="item-sabores">' +
+    '<div class="item-sabores-progresso">' + String(total).padStart(2, "0") + "/" + String(lugares).padStart(2, "0") + " doces</div>" +
+    linhas + adicionar + "</div>";
+}
+function renderizarCarrinho() {
+  estado.carrinho.forEach((item) => { if (itemEhCaixa(item)) atualizarPrecoCaixa(item); });
+  recalcularTotais();
+  const vazio = estado.carrinho.length === 0;
+  const incompleta = estado.carrinho.some(caixaIncompleta);
+  $("carrinho-vazio").hidden = !vazio;
+  $("linha-total").hidden = vazio;
+  $("total-carrinho").textContent = formatarPreco(estado.total);
+  $("barra-itens").textContent = estado.quantidadeItens === 1
+    ? "1 item" : estado.quantidadeItens + " itens";
+  $("barra-total").textContent = formatarPreco(estado.total);
+  $("contador-topo").textContent = estado.quantidadeItens;
+  $("finalizar-compra").hidden = vazio;
+  $("finalizar-compra").disabled = incompleta;
+  $("finalizar-compra").textContent = incompleta
+    ? "Complete os sabores da caixa" : "Finalizar Compra";
+  if (vazio) $("formulario-pedido").hidden = true;
+  atualizarTotaisCheckout();
+  $("itens-carrinho").innerHTML = estado.carrinho.map((item, indice) => {
+    const caixa = itemEhCaixa(item);
+    const produto = produtoDoItem(item);
+    return '<div class="item-carrinho">' +
+      "<div>" +
+        '<div class="item-nome">' + escapar(item.nome) + "</div>" +
+        '<div class="item-detalhe">' +
+          (caixa
+            ? escapar(item.descricao || (produto && produto.descricao) || "")
+            : [marcaJaNoNome(item.marca_nome || item.marca || "", item.nome) ? "" : (item.marca_nome || item.marca || ""),
+               detalheVariacao(item.tamanho),
+               item.cor ? "Cor " + item.cor : ""]
+                .filter(Boolean).map(escapar).join(" · ") +
+              (((item.marca_nome || item.marca) && !marcaJaNoNome(item.marca_nome || item.marca || "", item.nome)) || item.tamanho || item.cor ? " · " : "") +
+              formatarPreco(item.preco) + " cada") +
+        "</div>" +
+      "</div>" +
+      '<div class="item-total">' + formatarPreco(item.preco * item.qtd) + "</div>" +
+      (caixa ? htmlSaboresCarrinho(item, indice) : "") +
+      '<div class="item-acoes">' +
+        '<span class="quantidade">' +
+          '<button type="button" data-diminuir="' + indice + '" aria-label="Diminuir quantidade de ' + escapar(item.nome) + '"' + (item.qtd <= 1 ? " disabled" : "") + ">−</button>" +
+          "<strong aria-label=\"Quantidade\">" + item.qtd + "</strong>" +
+          '<button type="button" data-aumentar="' + indice + '" aria-label="Aumentar quantidade de ' + escapar(item.nome) + '">+</button>' +
+        "</span>" +
+        '<button type="button" class="remover-item" data-remover="' + indice + '">Remover</button>' +
+      "</div>" +
+    "</div>";
+  }).join("");
+}
+
+/* ---------------- Carrinho ---------------- */
+function destacarGrupo(produtoId, atributo) {
+  const grupo = document.querySelector(
+    "[" + atributo + '="' + CSS.escape(String(produtoId)) + '"]');
+  if (grupo) {
+    grupo.classList.add("aviso");
+    grupo.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(() => grupo.classList.remove("aviso"), 2400);
+  }
+}
+
+/* Aceita adicionarAoCarrinho(produtoId, tamanho, qtd) e tambem
+   adicionarAoCarrinho({ produto_id, tamanho, cor, quantidade })
+   (variacao_id tambem e aceito no objeto). Sem tamanho/cor, usa a
+   selecao feita nos botoes do produto. */
+function adicionarAoCarrinho(produtoId, tamanho, qtd) {
+  let cor;
+  let variacaoId;
+  if (produtoId && typeof produtoId === "object") {
+    const opcoes = produtoId;
+    qtd = opcoes.quantidade != null ? opcoes.quantidade : opcoes.qtd;
+    tamanho = opcoes.tamanho;
+    cor = opcoes.cor;
+    variacaoId = opcoes.variacao_id != null ? opcoes.variacao_id : opcoes.variacaoId;
+    produtoId = opcoes.produto_id != null ? opcoes.produto_id : opcoes.id;
+  }
+  const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
+  if (!produto) return false;
+  if (esgotado(produto)) { mostrarAviso("Este produto está esgotado."); return false; }
+  if (produto.tipo === "caixa") {
+    let escolhas = null;
+    if (produtoId && typeof produtoId === "object") {}
+    const opcoesSabores = (arguments[0] && typeof arguments[0] === "object") ? arguments[0].sabores : null;
+    if (Array.isArray(opcoesSabores) && opcoesSabores.length) {
+      escolhas = opcoesSabores.map((x) => {
+        const sabor = saboresDaLoja().find((y) => String(y.id) === String(x.sabor_id || x.id) || y.nome === x.nome);
+        return sabor ? { sabor_id: sabor.id, nome: sabor.nome, quantidade: Math.max(0, Number(x.quantidade) || 0), preco_adicional: Number(sabor.preco_adicional) || 0, especial: !!sabor.especial } : null;
+      }).filter((x) => x && x.quantidade > 0);
+    } else {
+      escolhas = Object.entries(escolhaSabores(produto)).map(([saborId, q]) => {
+        const sabor = saboresDaLoja().find((y) => String(y.id) === String(saborId));
+        return sabor ? { sabor_id: sabor.id, nome: sabor.nome, quantidade: Number(q) || 0, preco_adicional: Number(sabor.preco_adicional) || 0, especial: !!sabor.especial } : null;
+      }).filter((x) => x && x.quantidade > 0);
+    }
+    const totalDoces = escolhas.reduce((a, x) => a + x.quantidade, 0);
+    if (totalDoces !== Number(produto.lugares)) {
+      mostrarAviso("Escolha " + produto.lugares + " doces para completar a caixa (" + totalDoces + "/" + produto.lugares + ").");
+      destacarGrupo(produto.id, "data-sabores");
+      return false;
+    }
+    if (escolhas.length > Number(produto.max_sabores)) {
+      mostrarAviso("Esta caixa aceita até " + produto.max_sabores + " sabores diferentes.");
+      return false;
+    }
+    for (const escolha of escolhas) {
+      const sabor = saboresDaLoja().find((y) => String(y.id) === String(escolha.sabor_id));
+      if (!sabor || saborEsgotado(sabor) || (sabor.estoque !== null && sabor.estoque !== undefined && escolha.quantidade > Number(sabor.estoque))) {
+        mostrarAviso("Sabor " + escolha.nome + " indisponível ou sem estoque suficiente.");
+        return false;
+      }
+    }
+    const quantidadeCaixa = Math.max(1, Number(qtd) || 1);
+    if (produto.estoque_caixas !== null && produto.estoque_caixas !== undefined && quantidadeCaixa > Number(produto.estoque_caixas)) {
+      mostrarAviso("Quantidade máxima de caixas disponível: " + produto.estoque_caixas + ".");
+      return false;
+    }
+    const precoCaixa = precoEfetivo(produto) + escolhas.reduce((a, x) => a + x.quantidade * x.preco_adicional, 0);
+    const chaveComposicao = escolhas.map((x) => x.sabor_id + ":" + x.quantidade).sort().join("|");
+    const existenteCaixa = estado.carrinho.find((item) => String(item.produto_id) === String(produto.id) && item.composicao === chaveComposicao);
+    if (existenteCaixa) existenteCaixa.qtd += quantidadeCaixa;
+    else estado.carrinho.push({
+      produto_id: produto.id, variacao_id: null, sku: produto.sku || "", nome: produto.nome,
+      marca: marcaDoProduto(produto), marca_nome: marcaDoProduto(produto), tamanho: "", cor: "",
+      qtd: quantidadeCaixa, preco: Math.round(precoCaixa * 100) / 100, preco_base: precoEfetivo(produto), descricao: produto.descricao || "", sabores: escolhas, composicao: chaveComposicao
+    });
+    estado.saboresSelecionados[produto.id] = {};
+    renderizarCarrinho(); renderizarProdutos();
+    /* Pedido do Paulo na Bom Doce: depois de escolher os sabores e
+       adicionar ao carrinho, ja abre o painel do carrinho. */
+    abrirCarrinho();
+    return true;
+  }
+
+  const selecao = estado.selecoes[produto.id] || {};
+  let tamanhoEscolhido = tamanho != null && tamanho !== "" ? String(tamanho).trim() : "";
+  let corEscolhida = cor != null && cor !== "" ? String(cor).trim() : "";
+  const tamanhoInformado = !!tamanhoEscolhido;
+  const corInformada = !!corEscolhida;
+
+  if (variacaoId != null && variacaoId !== "") {
+    const variacao = variacoesDoProduto(produto)
+      .find((v) => String(v.id) === String(variacaoId));
+    if (!variacao) { mostrarAviso("Esta variação não está disponível."); return false; }
+    tamanhoEscolhido = variacao.tamanho == null ? "" : String(variacao.tamanho).trim();
+    corEscolhida = variacao.cor == null ? "" : String(variacao.cor).trim();
+  }
+
+  if (temVariacoes(produto)) {
+    if (!tamanhoEscolhido && selecao.tamanho) tamanhoEscolhido = String(selecao.tamanho);
+    if (!corEscolhida && selecao.cor) corEscolhida = String(selecao.cor);
+
+    /* Chamada antiga so com tamanho (sem cor): completa com a cor
+       selecionada, se servir, ou com a primeira cor com estoque
+       naquele tamanho. Pelo botao da pagina, sem nada informado,
+       a escolha de tamanho e cor continua obrigatoria. */
+    if (tamanhoInformado && !corInformada && temCores(produto)) {
+      if (!(corEscolhida && estoqueCombinacao(produto, tamanhoEscolhido, corEscolhida) > 0)) {
+        const disponivel = variacoesDoProduto(produto).find((v) =>
+          String(v.tamanho == null ? "" : v.tamanho).trim() === tamanhoEscolhido &&
+          String(v.cor == null ? "" : v.cor).trim() && Number(v.estoque) > 0);
+        corEscolhida = disponivel ? String(disponivel.cor).trim() : "";
+      }
+    }
+    if (corInformada && !tamanhoInformado && temTamanhos(produto) && !tamanhoEscolhido) {
+      const disponivel = variacoesDoProduto(produto).find((v) =>
+        String(v.cor == null ? "" : v.cor).trim() === corEscolhida &&
+        String(v.tamanho == null ? "" : v.tamanho).trim() && Number(v.estoque) > 0);
+      tamanhoEscolhido = disponivel ? String(disponivel.tamanho).trim() : "";
+    }
+
+    if (temTamanhos(produto) && !tamanhoEscolhido) {
+      mostrarAviso("Escolha um tamanho para adicionar.");
+      destacarGrupo(produto.id, "data-tamanhos");
+      return false;
+    }
+    if (temCores(produto) && !corEscolhida) {
+      mostrarAviso("Escolha uma cor para adicionar.");
+      destacarGrupo(produto.id, "data-cores");
+      return false;
+    }
+  }
+
+  const variacao = temVariacoes(produto)
+    ? encontrarVariacao(produto, tamanhoEscolhido, corEscolhida) : null;
+  if (temVariacoes(produto) && !variacao) {
+    mostrarAviso("Esta combinação de tamanho e cor não está disponível.");
+    return false;
+  }
+  const estoque = variacao ? Number(variacao.estoque) || 0 : Infinity;
+  if (estoque <= 0) {
+    mostrarAviso("Esta combinação de tamanho e cor está esgotada.");
+    return false;
+  }
+
+  estado.selecoes[produto.id] = { tamanho: tamanhoEscolhido, cor: corEscolhida };
+  if (tamanhoEscolhido) estado.tamanhosSelecionados[produto.id] = tamanhoEscolhido;
+  if (corEscolhida) estado.coresSelecionadas[produto.id] = corEscolhida;
+
+  const quantidade = Math.max(1, Number(qtd) || 1);
+  const existente = estado.carrinho.find((item) =>
+    String(item.produto_id) === String(produto.id) &&
+    String(item.variacao_id || "") === String(variacao ? variacao.id : "") &&
+    String(item.tamanho || "") === tamanhoEscolhido &&
+    String(item.cor || "") === corEscolhida);
+  const novaQtd = (existente ? existente.qtd : 0) + quantidade;
+  if (novaQtd > estoque) {
+    mostrarAviso("Quantidade máxima disponível para esta variação: " + estoque + ".");
+    if (!existente) return false;
+    existente.qtd = estoque;
+  } else if (existente) {
+    existente.qtd = novaQtd;
+  } else {
+    estado.carrinho.push({
+      produto_id: produto.id,
+      variacao_id: variacao ? variacao.id : null,
+      sku: variacao && variacao.sku ? variacao.sku : (produto.sku || ""),
+      nome: produto.nome,
+      marca: marcaDoProduto(produto),
+      marca_nome: marcaDoProduto(produto),
+      tamanho: tamanhoEscolhido,
+      cor: corEscolhida,
+      qtd: quantidade,
+      preco: precoEfetivo(produto)
+    });
+  }
+  renderizarCarrinho();
+  renderizarProdutos();
+  mostrarAviso("Adicionado ao carrinho.");
+  return true;
+}
+
+/* ---------------- Mensagem e pedido ---------------- */
+function montarMensagem(codigo, totalInformado) {
+  let dados = {};
+  if (codigo && typeof codigo === "object") {
+    dados = codigo;
+    totalInformado = dados.total;
+    codigo = dados.codigo;
+  }
+  recalcularTotais();
+  const cliente = Object.assign({}, estado.cliente, dados.cliente && typeof dados.cliente === "object" ? dados.cliente : {});
+  const nome = dados.nome || cliente.nome || $("cliente-nome").value.trim();
+  const telefone = dados.telefone || cliente.telefone || $("cliente-telefone").value.trim();
+  const entrega = dados.entrega || cliente.entrega || "retirada";
+  const pagamento = dados.pagamento || cliente.pagamento || "";
+  const agendamento = dados.agendamento || cliente.agendamento || "";
+  const totalProdutos = estado.total;
+  const taxa = dados.taxa_entrega != null ? Number(dados.taxa_entrega)
+    : (entrega === "entrega" ? taxaEntregaAtual() : 0);
+  const totalGeral = Number(totalInformado) > 0 ? Number(totalInformado) : totalProdutos + taxa;
+  const cfg = normalizarEntrega(estado.loja && estado.loja.entrega);
+  const linhas = ["Pedido *#" + (codigo || "") + "*", "", "*Cliente*",
+    "Nome: " + nome,
+    "Telefone: wa.me/" + String(telefone).replace(/\D/g, ""), ""];
+  if (entrega === "entrega") {
+    const rua = dados.rua || cliente.rua || "", numero = dados.numero || cliente.numero || "",
+      bairro = dados.bairro || cliente.bairro || "";
+    linhas.push("*Endereço de entrega*", "Rua: " + rua, "Número: " + numero, "Bairro: " + bairro);
+    const partes = [rua, numero, bairro].map((x) => String(x).trim()).filter(Boolean).join(", ");
+    if (partes) {
+      const enderecoMaps = partes + (cfg.cidade ? ", " + cfg.cidade : "");
+      linhas.push("📍 Localização: https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(enderecoMaps));
+    }
+    linhas.push("");
+  } else {
+    linhas.push("*Retirar no Local*", "");
+  }
+  if (agendamento) {
+    const quando = new Date(agendamento);
+    if (!isNaN(quando)) {
+      const dd = String(quando.getDate()).padStart(2, "0");
+      const mm = String(quando.getMonth() + 1).padStart(2, "0");
+      const hh = String(quando.getHours()).padStart(2, "0");
+      const mi = String(quando.getMinutes()).padStart(2, "0");
+      linhas.push("*Data:* " + dd + "/" + mm + "/" + quando.getFullYear() +
+        " *Horário:* " + hh + ":" + mi, "");
+    }
+  }
+  estado.carrinho.forEach((item) => {
+    linhas.push("*" + item.nome + "*");
+    const detalhe = [detalheVariacao(item.tamanho),
+      item.cor ? "Cor " + item.cor : ""].filter(Boolean).join(" · ") || "Quantidade";
+    linhas.push("- " + detalhe + ": " + item.qtd);
+    if ((item.sabores || []).length) {
+      linhas.push("Sabores:");
+      item.sabores.forEach((x) => linhas.push("- " + x.quantidade + "x " + x.nome + (x.especial ? " \u2605" : "")));
+    }
+    linhas.push("R$ " + (item.preco * item.qtd).toFixed(2), "");
+  });
+  linhas.push("Total produtos: R$ " + totalProdutos.toFixed(2));
+  if (entrega === "entrega")
+    linhas.push("Taxa de entrega: " + (taxa === 0 ? "GRATIS" : "R$ " + taxa.toFixed(2)));
+  linhas.push("Total geral: R$ " + totalGeral.toFixed(2), "");
+  if (pagamento) linhas.push("Forma de pagamento: " + pagamento);
+  const observacao = dados.observacao || cliente.observacao || "";
+  if (String(observacao).trim()) linhas.push("Observação: " + String(observacao).trim());
+  linhas.push("Código do pedido: " + (codigo || ""));
+  return linhas.join("\n");
+}
+
+async function registrarPedido() {
+  recalcularTotais();
+  if (estado.demo) {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    const taxa = taxaEntregaAtual();
+    return { codigo: "PD-DEMO", total: estado.total + taxa,
+      total_produtos: estado.total, taxa_entrega: taxa };
+  }
+  const resultado = await chamarRpc("registrar_pedido", {
+    p_slug: estado.slug,
+    p_cliente: estado.cliente.nome,
+    p_telefone: estado.cliente.telefone.replace(/\D/g, ""),
+    p_itens: estado.carrinho.map((item) => ({
+      produto_id: item.produto_id,
+      variacao_id: item.variacao_id || null,
+      tamanho: item.tamanho || null,
+      cor: item.cor || null,
+      quantidade: item.qtd,
+      sabores: (item.sabores || []).map((x) => ({ sabor_id: x.sabor_id, quantidade: x.quantidade }))
+    })),
+    p_pagamento: estado.cliente.pagamento || null,
+    p_entrega: {
+      tipo: estado.cliente.entrega,
+      rua: estado.cliente.rua || null,
+      numero: estado.cliente.numero || null,
+      bairro: estado.cliente.bairro || null,
+      cidade: normalizarEntrega(estado.loja && estado.loja.entrega).cidade || null,
+      agendamento: estado.cliente.agendamento || null
+    }
+  });
+  if (!resultado || resultado.erro || !resultado.codigo) {
+    throw new Error(resultado && resultado.erro ? String(resultado.erro) : "Pedido não registrado.");
+  }
+  return resultado;
+}
+
+function numeroWhatsapp() {
+  let numero = String((estado.loja && estado.loja.whatsapp) || "").replace(/\D/g, "");
+  if ((numero.length === 10 || numero.length === 11) && !numero.startsWith("55")) {
+    numero = "55" + numero;
+  }
+  return numero;
+}
+
+function mascararTelefone(valor) {
+  const digitos = String(valor || "").replace(/\D/g, "").slice(0, 11);
+  if (digitos.length <= 2) return digitos ? "(" + digitos : "";
+  if (digitos.length <= 6) return "(" + digitos.slice(0, 2) + ") " + digitos.slice(2);
+  if (digitos.length <= 10) {
+    return "(" + digitos.slice(0, 2) + ") " + digitos.slice(2, 6) + "-" + digitos.slice(6);
+  }
+  return "(" + digitos.slice(0, 2) + ") " + digitos.slice(2, 7) + "-" + digitos.slice(7);
+}
+
+async function enviarPedido(evento) {
+  evento.preventDefault();
+  sincronizarCliente();
+  mostrarAvisoPedido("");
+  if (!estado.carrinho.length) {
+    mostrarAvisoPedido("Adicione pelo menos um produto ao carrinho.");
+    return;
+  }
+  if (estado.carrinho.some(caixaIncompleta)) {
+    mostrarAvisoPedido("Complete os sabores da caixa antes de enviar o pedido.");
+    $("formulario-pedido").hidden = true;
+    $("secao-carrinho").hidden = false;
+    return;
+  }
+  const campoNome = $("cliente-nome"), campoTelefone = $("cliente-telefone");
+  campoNome.classList.toggle("invalido", !estado.cliente.nome);
+  const telefoneValido = estado.cliente.telefone.replace(/\D/g, "").length >= 10;
+  campoTelefone.classList.toggle("invalido", !telefoneValido);
+  if (!estado.cliente.nome) {
+    mostrarAvisoPedido("Informe seu nome para enviar o pedido.");
+    campoNome.focus();
+    return;
+  }
+  if (!telefoneValido) {
+    mostrarAvisoPedido("Informe um telefone válido com DDD.");
+    campoTelefone.focus();
+    return;
+  }
+  if (estado.cliente.entrega === "entrega" &&
+      (!estado.cliente.rua || !estado.cliente.numero || !estado.cliente.bairro)) {
+    mostrarAvisoPedido("Informe rua, número e bairro para a entrega.");
+    return;
+  }
+  if (!estado.cliente.agendamento) {
+    mostrarAvisoPedido("Escolha o horário de agendamento.");
+    $("agendamento").focus();
+    return;
+  }
+  if (opcoesPagamento().length && !estado.cliente.pagamento) {
+    mostrarAvisoPedido("Escolha a forma de pagamento.");
+    return;
+  }
+  const whatsapp = numeroWhatsapp();
+  if (!whatsapp) {
+    mostrarAvisoPedido("Esta loja ainda não informou o WhatsApp para pedidos.");
+    return;
+  }
+  const botao = $("enviar-pedido");
+  botao.disabled = true;
+  botao.textContent = "Enviando…";
+  try {
+    const registro = await registrarPedido();
+    const mensagem = montarMensagem({ codigo: registro.codigo, total: registro.total, taxa_entrega: registro.taxa_entrega });
+    const endereco = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(mensagem);
+    mostrarAvisoPedido("Pedido realizado com sucesso! Seu número de pedido é: " + registro.codigo + ". Abrindo o WhatsApp…", true);
+    const janela = window.open(endereco, "_blank");
+    if (!janela) window.location.href = endereco;
+  } catch (erro) {
+    mostrarAvisoPedido("Não foi possível registrar o pedido agora. Confira sua conexão e tente novamente.");
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Enviar Pedido";
+  }
+}
+
+/* ---------------- Interacoes ---------------- */
+function sincronizarCliente() {
+  estado.cliente.nome = $("cliente-nome").value.trim();
+  estado.cliente.telefone = $("cliente-telefone").value.trim();
+  const entrega = document.querySelector('input[name="entrega"]:checked');
+  estado.cliente.entrega = entrega ? entrega.value : "retirada";
+  estado.cliente.rua = $("cliente-rua").value.trim();
+  estado.cliente.numero = $("cliente-numero").value.trim();
+  estado.cliente.bairro = $("cliente-bairro").value.trim();
+  estado.cliente.observacao = $("cliente-observacao").value.trim();
+  estado.cliente.agendamento = $("agendamento").value;
+  const pagamento = document.querySelector('input[name="pagamento"]:checked');
+  if (pagamento) estado.cliente.pagamento = pagamento.value;
+  atualizarTotaisCheckout();
+}
+function abrirCarrinho() {
+  $("aviso-flutuante").classList.remove("visivel");
+  $("carrinho").classList.add("aberto");
+  document.body.classList.add("carrinho-aberto");
+  travarFundo("carrinho");
+  $("fundo-carrinho").hidden = false;
+  $("continuar-comprando").focus();
+}
+function fecharCarrinho() {
+  $("carrinho").classList.remove("aberto");
+  document.body.classList.remove("carrinho-aberto");
+  $("fundo-carrinho").hidden = true;
+  destravarFundo("carrinho");
+  $("ver-pedido").focus();
+}
+
+function ligarEventos() {
+  $("campo-busca").addEventListener("input", (evento) => {
+    estado.busca = evento.target.value;
+    estado.filtroBusca = evento.target.value;
+    renderizarProdutos();
+  });
+  const aoClicarCategoria = (evento) => {
+    const botao = evento.target.closest("[data-categoria]");
+    if (!botao) return;
+    definirFiltroCategoria(botao.dataset.categoria);
+    renderizarCategorias();
+    renderizarProdutos();
+  };
+  $("categorias").addEventListener("click", aoClicarCategoria);
+  $("subcategorias").addEventListener("click", aoClicarCategoria);
+  $("marcas").addEventListener("click", (evento) => {
+    const botao = evento.target.closest("[data-marca]");
+    if (!botao) return;
+    definirFiltroMarca(botao.dataset.marca);
+    renderizarMarcas();
+    renderizarProdutos();
+  });
+  const fecharFotoAmpliada = () => {
+    $("fundo-foto-ampliada").hidden = true;
+    destravarFundo("foto");
+  };
+  $("fechar-foto-ampliada").addEventListener("click", fecharFotoAmpliada);
+  $("fundo-foto-ampliada").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-foto-ampliada")) fecharFotoAmpliada();
+  });
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && !$("fundo-foto-ampliada").hidden) fecharFotoAmpliada();
+  });
+  $("limpar-filtros").addEventListener("click", () => {
+    estado.busca = "";
+    estado.filtroBusca = "";
+    definirFiltroCategoria("todas");
+    definirFiltroMarca("todas");
+    $("campo-busca").value = "";
+    renderizarCategorias();
+    renderizarMarcas();
+    renderizarProdutos();
+  });
+  const trocarFoto = (produtoId, indice) => {
+    const produto = estado.produtos.find((p) => String(p.id) === String(produtoId));
+    const fotos = produto ? fotosDoProduto(produto) : [];
+    if (!fotos[indice]) return;
+    estado.fotosSelecionadas[produtoId] = indice;
+    const fotoPrincipal = document.querySelector(
+      '[data-foto-principal="' + CSS.escape(String(produtoId)) + '"]');
+    if (fotoPrincipal) fotoPrincipal.src = fotos[indice];
+    document.querySelectorAll(
+      '[data-foto-produto="' + CSS.escape(String(produtoId)) + '"]'
+    ).forEach((botao) => {
+      const ativa = Number(botao.dataset.fotoIndice) === indice;
+      botao.classList.toggle("ativa", ativa);
+      botao.setAttribute("aria-pressed", String(ativa));
+    });
+  };
+  const rolarMarcas = (direcao) => {
+    const nav = $("marcas");
+    nav.scrollBy({ left: direcao * Math.max(240, nav.clientWidth * 0.8), behavior: "smooth" });
+  };
+  $("marcas-anterior").addEventListener("click", () => rolarMarcas(-1));
+  $("marcas-proxima").addEventListener("click", () => rolarMarcas(1));
+  const rolarCategorias = (direcao) => {
+    const nav = $("categorias");
+    nav.scrollBy({ left: direcao * Math.max(240, nav.clientWidth * 0.8), behavior: "smooth" });
+  };
+  $("categorias-anterior").addEventListener("click", () => rolarCategorias(-1));
+  $("categorias-proxima").addEventListener("click", () => rolarCategorias(1));
+  let toqueFoto = null;
+  $("grade").addEventListener("touchstart", (evento) => {
+    const foto = evento.target.closest(".produto-foto");
+    const img = foto ? foto.querySelector("[data-foto-principal]") : null;
+    toqueFoto = img ? { id: img.dataset.fotoPrincipal, x: evento.changedTouches[0].clientX } : null;
+  }, { passive: true });
+  $("grade").addEventListener("touchend", (evento) => {
+    if (!toqueFoto) return;
+    const delta = evento.changedTouches[0].clientX - toqueFoto.x;
+    if (Math.abs(delta) > 40) {
+      const produto = estado.produtos.find((p) => String(p.id) === String(toqueFoto.id));
+      const fotos = produto ? fotosDoProduto(produto) : [];
+      const atual = indiceFotoSelecionada(produto || {}, fotos);
+      const proxima = Math.min(Math.max(atual + (delta < 0 ? 1 : -1), 0), fotos.length - 1);
+      if (proxima !== atual) trocarFoto(toqueFoto.id, proxima);
+    }
+    toqueFoto = null;
+  }, { passive: true });
+  $("grade").addEventListener("click", (evento) => {
+    const miniatura = evento.target.closest("[data-foto-indice]");
+    if (miniatura) {
+      trocarFoto(miniatura.dataset.fotoProduto, Number(miniatura.dataset.fotoIndice) || 0);
+      return;
+    }
+    const fotoPrincipal = evento.target.closest("[data-foto-principal]");
+    if (fotoPrincipal) {
+      const produtoFoto = estado.produtos.find((p) => String(p.id) === String(fotoPrincipal.dataset.fotoPrincipal));
+      $("foto-ampliada").src = fotoPrincipal.src;
+      $("foto-ampliada").alt = produtoFoto ? produtoFoto.nome : "";
+      $("foto-ampliada-nome").textContent = produtoFoto ? produtoFoto.nome : "";
+      travarFundo("foto");
+      $("fundo-foto-ampliada").hidden = false;
+      $("fechar-foto-ampliada").focus();
+      return;
+    }
+    const tamanho = evento.target.closest("[data-tamanho]");
+    if (tamanho && !tamanho.disabled) {
+      const produtoId = tamanho.dataset.produto;
+      const selecao = estado.selecoes[produtoId] || (estado.selecoes[produtoId] = {});
+      /* Tocar de novo no tamanho escolhido desmarca, para poder
+         trocar de combinacao quando a outra dimensao trava. */
+      selecao.tamanho = String(selecao.tamanho || "") === tamanho.dataset.tamanho
+        ? "" : tamanho.dataset.tamanho;
+      if (selecao.tamanho) estado.tamanhosSelecionados[produtoId] = selecao.tamanho;
+      else delete estado.tamanhosSelecionados[produtoId];
+      renderizarProdutos();
+      return;
+    }
+    const cor = evento.target.closest("[data-cor]");
+    if (cor && !cor.disabled) {
+      const produtoId = cor.dataset.produto;
+      const selecao = estado.selecoes[produtoId] || (estado.selecoes[produtoId] = {});
+      selecao.cor = String(selecao.cor || "") === cor.dataset.cor ? "" : cor.dataset.cor;
+      if (selecao.cor) estado.coresSelecionadas[produtoId] = selecao.cor;
+      else delete estado.coresSelecionadas[produtoId];
+      renderizarProdutos();
+      return;
+    }
+    const abrirSabores = evento.target.closest("[data-abrir-sabores]");
+    if (abrirSabores) { abrirSeletorSabores(abrirSabores.dataset.abrirSabores); return; }
+    const adicionar = evento.target.closest("[data-adicionar]");
+    if (adicionar && !adicionar.disabled) adicionarAoCarrinho(adicionar.dataset.adicionar);
+  });
+  $("fechar-sabores").addEventListener("click", fecharSeletorSabores);
+  $("fundo-sabores").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-sabores") || evento.target.closest("#pronto-sabores")) fecharSeletorSabores();
+  });
+  document.addEventListener("input", (evento) => {
+    if (evento.target.id === "busca-sabores-seletor") {
+      estado.buscaSaboresSeletor = evento.target.value;
+      atualizarSeletorSabores();
+      return;
+    }
+    const buscaNovos = evento.target.closest("[data-busca-novos-sabores]");
+    if (buscaNovos) {
+      const termo = textoBuscaSabor(buscaNovos.value);
+      const caixa = buscaNovos.closest(".novos-sabores");
+      let visiveis = 0;
+      caixa.querySelectorAll("[data-busca-sabor]").forEach((linha) => {
+        const mostrar = !termo || linha.dataset.buscaSabor.includes(termo);
+        linha.hidden = !mostrar;
+        if (mostrar) visiveis++;
+      });
+      const vazio = caixa.querySelector("[data-sem-resultado-sabores]");
+      if (vazio) vazio.hidden = visiveis > 0;
+    }
+  });
+  document.addEventListener("click", (evento) => {
+    const mais = evento.target.closest("[data-sabor-mais]");
+    const menos = evento.target.closest("[data-sabor-menos]");
+    if (mais) alterarSabor(mais.dataset.produto, mais.dataset.saborMais, 1);
+    if (menos) alterarSabor(menos.dataset.produto, menos.dataset.saborMenos, -1);
+  });
+  $("itens-carrinho").addEventListener("click", (evento) => {
+    const saborMais = evento.target.closest("[data-sabor-carrinho-mais]");
+    const saborMenos = evento.target.closest("[data-sabor-carrinho-menos]");
+    const removerSabor = evento.target.closest("[data-remover-sabor]");
+    const adicionarSabores = evento.target.closest("[data-adicionar-sabores]");
+    const novoSabor = evento.target.closest("[data-novo-sabor]");
+    const finalizarEdicaoSabor = (item) => {
+      atualizarPrecoCaixa(item);
+      if (!caixaIncompleta(item)) item._adicionarSabores = false;
+      const indiceItem = estado.carrinho.indexOf(item);
+      const igual = estado.carrinho.find((outro, i) => i !== indiceItem &&
+        String(outro.produto_id) === String(item.produto_id) &&
+        outro.composicao === item.composicao);
+      if (igual) {
+        igual.qtd += item.qtd;
+        estado.carrinho.splice(indiceItem, 1);
+      }
+      renderizarCarrinho();
+    };
+    if (saborMais || saborMenos || removerSabor || adicionarSabores || novoSabor) {
+      const botao = saborMais || saborMenos || removerSabor || adicionarSabores || novoSabor;
+      const indiceItem = Number(botao.dataset.saborCarrinhoMais ?? botao.dataset.saborCarrinhoMenos ??
+        botao.dataset.removerSabor ?? botao.dataset.adicionarSabores ?? botao.dataset.novoSabor);
+      const item = estado.carrinho[indiceItem];
+      const produto = item && produtoDoItem(item);
+      if (!item || !produto || produto.tipo !== "caixa") return;
+      if (adicionarSabores) {
+        item._adicionarSabores = !item._adicionarSabores;
+        renderizarCarrinho();
+        return;
+      }
+      if (novoSabor) {
+        const sabor = saboresDaLoja().find((y) => String(y.id) === String(novoSabor.dataset.saborId));
+        if (!sabor || saborEsgotado(sabor)) { mostrarAviso("Sabor indisponível."); return; }
+        if (totalDocesItem(item) >= Number(produto.lugares)) { mostrarAviso("A caixa já está completa."); return; }
+        if ((item.sabores || []).length >= Number(produto.max_sabores)) {
+          mostrarAviso("Esta caixa aceita até " + produto.max_sabores + " sabores diferentes."); return;
+        }
+        if (sabor.estoque !== null && sabor.estoque !== undefined && item.qtd > Number(sabor.estoque)) {
+          mostrarAviso("Sabor " + sabor.nome + " sem estoque suficiente."); return;
+        }
+        item.sabores = item.sabores || [];
+        item.sabores.push({ sabor_id: sabor.id, nome: sabor.nome, quantidade: 1,
+          preco_adicional: Number(sabor.preco_adicional) || 0, especial: !!sabor.especial });
+        finalizarEdicaoSabor(item);
+        return;
+      }
+      const indiceSabor = Number(botao.dataset.indiceSabor);
+      const escolha = (item.sabores || [])[indiceSabor];
+      if (!escolha) return;
+      if (removerSabor) {
+        item.sabores.splice(indiceSabor, 1);
+        item._adicionarSabores = true;
+        finalizarEdicaoSabor(item);
+        mostrarAviso("Sabor removido. Adicione outro para completar a caixa.");
+        return;
+      }
+      if (saborMenos) {
+        if (escolha.quantidade > 1) escolha.quantidade -= 1;
+        finalizarEdicaoSabor(item);
+        return;
+      }
+      const sabor = saboresDaLoja().find((y) => String(y.id) === String(escolha.sabor_id));
+      if (totalDocesItem(item) >= Number(produto.lugares)) { mostrarAviso("A caixa já está completa."); return; }
+      if (!sabor || saborEsgotado(sabor) ||
+          (sabor.estoque !== null && sabor.estoque !== undefined &&
+           (escolha.quantidade + 1) * item.qtd > Number(sabor.estoque))) {
+        mostrarAviso("Sabor " + escolha.nome + " sem estoque suficiente."); return;
+      }
+      escolha.quantidade += 1;
+      finalizarEdicaoSabor(item);
+      return;
+    }
+    const aumentar = evento.target.closest("[data-aumentar]");
+    const diminuir = evento.target.closest("[data-diminuir]");
+    const remover = evento.target.closest("[data-remover]");
+    if (aumentar) {
+      const item = estado.carrinho[Number(aumentar.dataset.aumentar)];
+      const produto = estado.produtos.find((p) => String(p.id) === String(item.produto_id));
+      if (produto && produto.tipo === "caixa") {
+        const novaQtdCaixa = item.qtd + 1;
+        if (produto.estoque_caixas !== null && produto.estoque_caixas !== undefined && novaQtdCaixa > Number(produto.estoque_caixas)) { mostrarAviso("Estoque de caixas insuficiente."); return; }
+        for (const escolha of (item.sabores || [])) {
+          const sabor = saboresDaLoja().find((y) => String(y.id) === String(escolha.sabor_id));
+          if (sabor && sabor.estoque !== null && sabor.estoque !== undefined && escolha.quantidade * novaQtdCaixa > Number(sabor.estoque)) { mostrarAviso("Sabor " + escolha.nome + " sem estoque suficiente."); return; }
+        }
+        item.qtd = novaQtdCaixa; renderizarCarrinho(); return;
+      }
+      const estoque = produto
+        ? estoqueCombinacao(produto, item.tamanho, item.cor) : Infinity;
+      if (item.qtd + 1 > estoque) {
+        mostrarAviso("Quantidade máxima disponível para esta variação: " + estoque + ".");
+      } else {
+        item.qtd += 1;
+        renderizarCarrinho();
+      }
+    } else if (diminuir) {
+      const item = estado.carrinho[Number(diminuir.dataset.diminuir)];
+      if (item.qtd > 1) { item.qtd -= 1; renderizarCarrinho(); }
+    } else if (remover) {
+      estado.carrinho.splice(Number(remover.dataset.remover), 1);
+      renderizarCarrinho();
+      mostrarAviso("Item removido do carrinho.");
+    }
+  });
+  $("cliente-telefone").addEventListener("input", (evento) => {
+    evento.target.value = mascararTelefone(evento.target.value);
+    sincronizarCliente();
+  });
+  ["cliente-nome", "cliente-rua", "cliente-numero", "cliente-bairro", "cliente-observacao"].forEach((id) => {
+    $(id).addEventListener("input", sincronizarCliente);
+  });
+  $("agendamento").addEventListener("change", sincronizarCliente);
+  document.querySelectorAll('input[name="entrega"]').forEach((radio) => {
+    radio.addEventListener("change", sincronizarCliente);
+  });
+  $("formas-pagamento").addEventListener("change", (evento) => {
+    if (evento.target.name === "pagamento") {
+      estado.cliente.pagamento = evento.target.value;
+      renderizarCheckout();
+      sincronizarCliente();
+    }
+  });
+  $("formas-pagamento").addEventListener("click", (evento) => {
+    const pg = normalizarPagamentos(estado.loja && estado.loja.pagamentos);
+    if (evento.target.id === "copiar-pix-chave") {
+      const cfgPix = normalizarEntrega(estado.loja && estado.loja.entrega);
+      const codigoPix = gerarPixCopiaCola(pg.pix.chave, totalComTaxaAtual(),
+        estado.loja && estado.loja.nome, cfgPix.cidade);
+      copiarTextoPagina(codigoPix || pg.pix.chave,
+        codigoPix ? "Código Pix copiado — cole no seu banco" : "Chave Pix copiada");
+    }
+    if (evento.target.id === "copiar-pix-link") copiarTextoPagina(pg.pix.link, "Link Pix copiado");
+  });
+  $("finalizar-compra").addEventListener("click", () => {
+    $("secao-carrinho").hidden = true;
+    $("formulario-pedido").hidden = false;
+    renderizarCheckout();
+    $("carrinho").scrollTop = 0;
+  });
+  $("continuar-comprando").addEventListener("click", fecharCarrinho);
+  $("voltar-carrinho").addEventListener("click", () => {
+    $("formulario-pedido").hidden = true;
+    $("secao-carrinho").hidden = false;
+    $("carrinho").scrollTop = 0;
+  });
+  $("select-marcas").addEventListener("change", (evento) => {
+    ajustarLarguraSelect();
+    definirFiltroMarca(evento.target.value);
+    renderizarMarcas();
+    renderizarProdutos();
+  });
+  $("botao-carrinho-topo").addEventListener("click", abrirCarrinho);
+  $("botao-horarios").addEventListener("click", () => {
+    const popup = $("popup-horarios");
+    const nomes = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const horarios = (estado.loja && estado.loja.horarios) || {};
+    popup.innerHTML = "<h3>Horários</h3>" + nomes.map((nome, i) => {
+      const h = horarioDoDia(estado.loja, CHAVES_DIA[i]);
+      return "<div style='display:flex;justify-content:space-between;max-width:420px;padding:4px 0;border-bottom:1px solid #eee'><span>" +
+        nome + "</span><span>" + (!h || h.fechado ? "Fechado" : h.abre + " - " + h.fecha) + "</span></div>";
+    }).join("");
+    popup.hidden = !popup.hidden;
+  });
+  $("rodape-compartilhar").addEventListener("click", (evento) => {
+    evento.preventDefault();
+    const loja = estado.loja || {};
+    const endereco = String(loja.endereco || "").trim();
+    if (!endereco) return;
+    const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(endereco);
+    const texto = (loja.nome ? loja.nome + " — " : "") + endereco;
+    if (navigator.share) navigator.share({ title: loja.nome || "Loja", text: texto, url }).catch(() => {});
+    else copiarTextoPagina(texto + "\n" + url, "Endereço copiado");
+  });
+  $("formulario-pedido").addEventListener("submit", enviarPedido);
+  $("ver-pedido").addEventListener("click", abrirCarrinho);
+  $("fundo-carrinho").addEventListener("click", fecharCarrinho);
+  $("fechar-medidas").addEventListener("click", fecharPopoutMedidas);
+  $("fundo-medidas").addEventListener("click", (evento) => {
+    if (evento.target === $("fundo-medidas")) fecharPopoutMedidas();
+  });
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && !$("fundo-sabores").hidden) fecharSeletorSabores();
+    if (evento.key === "Escape" && !$("fundo-medidas").hidden) fecharPopoutMedidas();
+    if (evento.key === "Escape" && $("carrinho").classList.contains("aberto")) fecharCarrinho();
+  });
+  $("tentar-novamente").addEventListener("click", () => carregarCatalogo());
+
+  $("banner-anterior").addEventListener("click", () => irParaBanner(indiceBannerAtual() - 1));
+  $("banner-proxima").addEventListener("click", () => irParaBanner(indiceBannerAtual() + 1));
+  $("banners-pontos").addEventListener("click", (evento) => {
+    const ponto = evento.target.closest("[data-banner]");
+    if (ponto) irParaBanner(Number(ponto.dataset.banner));
+  });
+  $("banners-trilho").addEventListener("scroll", () => {
+    const indice = indiceBannerAtual();
+    document.querySelectorAll("#banners-pontos button").forEach((ponto, i) => {
+      ponto.classList.toggle("ativo", i === indice);
+    });
+  }, { passive: true });
+
+  let larguraAnterior = window.innerWidth;
+  window.addEventListener("resize", () => {
+    const cruzou = (larguraAnterior < 700) !== (window.innerWidth < 700);
+    larguraAnterior = window.innerWidth;
+    if (cruzou && estado.loja) renderizarBanners();
+  });
+
+  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!semMovimento) {
+    setInterval(() => {
+      if (bannersVisiveis.length > 1 && !document.hidden &&
+          !$("banners").hidden && !$("banners").matches(":hover")) {
+        irParaBanner(indiceBannerAtual() + 1);
+      }
+    }, 6000);
+  }
+}
+
+/* ---------------- Carregamento ---------------- */
+function mostrarErro(mensagem) {
+  estado.carregando = false;
+  estado.erro = mensagem;
+  $("estado-carregando").hidden = true;
+  $("estado-erro").hidden = false;
+  $("mensagem-erro").textContent = mensagem;
+  $("tela-estado").hidden = false;
+  $("layout").hidden = true;
+  $("barra-carrinho").hidden = true;
+  $("capa").hidden = true;
+  $("faixa-topo").hidden = true;
+}
+function aplicarDados(dados) {
+  estado.loja = dados.loja;
+  estado.categorias = ordenarPorOrdem(Array.isArray(dados.categorias) ? dados.categorias : []);
+  estado.marcas = ordenarPorOrdem(Array.isArray(dados.marcas) ? dados.marcas : []);
+  estado.sabores = ordenarPorOrdem(Array.isArray(dados.sabores) ? dados.sabores : []);
+  estado.produtos = (Array.isArray(dados.produtos) ? dados.produtos : []).map((produto) => {
+    const normalizado = Object.assign({}, produto);
+    if (!Array.isArray(normalizado.variacoes)) {
+      /* Formato antigo (tamanhos com rotulo): vira variacao sem cor. */
+      normalizado.variacoes = (Array.isArray(produto.tamanhos) ? produto.tamanhos : [])
+        .map((tamanho, indice) => ({
+          id: tamanho.id || null,
+          tamanho: tamanho.rotulo != null ? tamanho.rotulo : (tamanho.tamanho || ""),
+          cor: tamanho.cor || "",
+          estoque: tamanho.estoque,
+          sku: tamanho.sku || "",
+          ordem: tamanho.ordem != null ? tamanho.ordem : indice + 1
+        }));
+    }
+    normalizado.variacoes = ordenarPorOrdem(normalizado.variacoes);
+    if (!normalizado.marca_nome && normalizado.marca_id) {
+      const marca = estado.marcas.find((m) => String(m.id) === String(normalizado.marca_id));
+      if (marca) normalizado.marca_nome = marca.nome;
+    }
+    return normalizado;
+  });
+  estado.banners = ordenarPorOrdem(Array.isArray(dados.banners) ? dados.banners : []);
+  estado.promo_relampago = dados.promo_relampago || null;
+  estado.carregando = false;
+  estado.erro = null;
+  renderizarCapa();
+  renderizarBanners();
+  renderizarPromoRelampago();
+  renderizarCategorias();
+  renderizarMarcas();
+  renderizarProdutos();
+  renderizarCarrinho();
+  renderizarCheckout();
+  renderizarRodape();
+  $("tela-estado").hidden = true;
+  $("layout").hidden = false;
+  $("barra-carrinho").hidden = false;
+}
+async function carregarCatalogo() {
+  estado.carregando = true;
+  estado.erro = null;
+  $("estado-carregando").hidden = false;
+  $("estado-erro").hidden = true;
+  $("tela-estado").hidden = false;
+  try {
+    if (estado.demo) {
+      aplicarDados(JSON.parse(JSON.stringify(DADOS_DEMO)));
+      return;
+    }
+    if (!estado.slug) {
+      mostrarErro("Este link não indica qual loja abrir. Confira o link recebido da loja e tente novamente.");
+      return;
+    }
+    const dados = await chamarRpc("catalogo_publico", { p_slug: estado.slug });
+    if (!dados || dados.erro || !dados.loja) {
+      mostrarErro("Esta loja não está disponível no momento. Confira o link ou fale com a loja.");
+      return;
+    }
+    aplicarDados(dados);
+  } catch (erro) {
+    mostrarErro("Não conseguimos abrir esta loja agora. Confira sua conexão e tente novamente em alguns minutos.");
+  }
+}
+
+estado.slug = lerSlug();
+estado.demo = modoDemo();
+window.__catalogo = { estado, adicionarAoCarrinho, alterarSabor, montarMensagem, renderizarPromoRelampago, aplicarDados,
+  opcoesPagamento, normalizarPagamentos, taxaEntregaAtual, gerarHorariosAgendamento, renderizarCheckout, renderizarProdutos, renderizarCategorias };
+ligarEventos();
+carregarCatalogo();
+
+(function(){
+  var botao=document.getElementById("voltar-topo");
+  if(!botao)return;
+  var atualizar=function(){botao.classList.toggle("visivel",window.scrollY>500);};
+  window.addEventListener("scroll",atualizar,{passive:true});
+  atualizar();
+  botao.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+})();
+</script>
+</body>
+</html>
