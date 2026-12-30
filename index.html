@@ -1104,6 +1104,32 @@
   #rodape .rodape-interna a{color:var(--cor2-texto)}
   .rodape-redes a{border-color:var(--cor2);color:var(--cor2-texto)}
   #aviso-flutuante{background:var(--cor);color:var(--cor2)}
+
+  /* ---------- Ajuste v7.3: circulados D no finalizar ----------
+     Prints do Paulo no Finalizar Pedido: circulados na cor de
+     destaque (campos de contato, opcoes de entrega/pagamento,
+     faixa do frete, campo de agendamento e campo de
+     observacao), demais na cor principal (titulos Contato/
+     Forma de Entrega/Agende/Forma de Pagamento/Observacao e
+     total). Botao Copiar da chave Pix na cor principal com
+     texto destaque (inverte). Enviar Pedido verde mantido. */
+  #checkout label[for="cliente-nome"],
+  #checkout label[for="cliente-telefone"]{color:var(--cor2-texto)}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:var(--cor2) !important;color:var(--cor2-texto)}
+  #checkout .campo input::placeholder,#checkout .campo textarea::placeholder{
+    color:color-mix(in srgb,var(--cor2) 55%,#64748b)}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
+    outline:3px solid color-mix(in srgb,var(--cor2) 35%,#fff);outline-offset:1px}
+  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor2)}
+  #faixa-frete{border-color:var(--cor2);background:color-mix(in srgb,var(--cor2) 10%,#fff)}
+  #checkout #faixa-frete-texto{color:var(--cor2-texto)}
+  .frete-barra{background:color-mix(in srgb,var(--cor2) 22%,#fff)}
+  .frete-barra i{background:var(--cor2)}
+  #faixa-frete.ganhou{border-color:var(--cor2);background:color-mix(in srgb,var(--cor2) 14%,#fff)}
+  #faixa-frete.ganhou .frete-barra{background:color-mix(in srgb,var(--cor2) 25%,#fff)}
+  #faixa-frete.ganhou .frete-barra i{background:var(--cor2)}
+  .pix-caixa button{background:var(--cor);color:var(--cor2)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
