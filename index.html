@@ -1156,6 +1156,25 @@
   #faixa-frete.ganhou #faixa-frete-texto{color:#0b5c2a}
   #faixa-frete.ganhou .frete-barra{background:#cdeeda}
   #faixa-frete.ganhou .frete-barra i{background:#128337}
+
+  /* ---------- Ajuste v7.6: botoes todos brancos ----------
+     Pedido do Paulo: cor dos botoes todos branco, sem mudar
+     com a paleta da loja. Fundo branco fixo em todos os
+     botoes da pagina, texto e borda na cor principal para
+     continuar legivel sobre capa, card e fundo branco. */
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo,
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled),
+  .botao-escolher-sabores,#ver-pedido,#finalizar-compra,
+  #continuar-comprando,#voltar-carrinho,#enviar-pedido,
+  .pix-caixa button,.botao-pronto-sabores,.novo-sabor button,
+  .marcas-seta,.categorias-seta,#voltar-topo,
+  .chip.ativa,.chip.subcategoria.ativa{
+    background:#fff;color:var(--cor-escura);
+    border:1.5px solid var(--cor)}
+  #botao-carrinho-topo{color:var(--cor-escura)}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{
+    background:#fff;color:var(--cor-escura);border-color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
