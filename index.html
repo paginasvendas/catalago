@@ -903,7 +903,7 @@
     border-color:var(--cor) !important}
   #checkout .campo input:focus,#checkout .campo textarea:focus,#agendamento:focus{
     outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
-  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  #checkout .opcao-entrega input,#checkout .opcao-pagamento input{accent-color:var(--cor)}
   .item-total,.linha-total strong,.barra-checkout .barra-total strong{color:var(--cor-escura)}
   .quantidade{border-color:var(--cor)}
   .quantidade button{color:var(--cor-escura)}
@@ -964,7 +964,7 @@
     --cor-suave:color-mix(in srgb,var(--cor) 42%,#475569)}
   .rotulo-filtro{color:var(--cor-escura)}
   .busca svg{color:var(--cor-escura)}
-  #campo-busca{border-color:var(--cor);color:var(--cor-texto)}
+  #campo-busca{border-color:var(--cor) !important;color:var(--cor-texto)}
   #campo-busca::placeholder{color:var(--cor-suave)}
   #sem-resultados strong{color:var(--cor-escura)}
   #sem-resultados{color:var(--cor-suave)}
@@ -990,10 +990,10 @@
     border-color:var(--cor) !important;color:var(--cor-texto);background:#fff}
   #checkout .campo input:focus,#checkout .campo textarea:focus,#checkout #agendamento:focus{
     outline:3px solid color-mix(in srgb,var(--cor) 35%,#fff);outline-offset:1px}
-  .opcao-entrega input,.opcao-pagamento input{accent-color:var(--cor)}
+  #checkout .opcao-entrega input,#checkout .opcao-pagamento input{accent-color:var(--cor)}
   .quantidade{border-color:var(--cor)}
   .quantidade button,.quantidade strong{color:var(--cor-escura)}
-  .pix-caixa{border-color:var(--cor);color:var(--cor-texto)}
+  .pix-caixa{border-color:var(--cor) !important;color:var(--cor-texto)}
   .adicionar-sabores{border-color:var(--cor);color:var(--cor-escura)}
   #rodape{border-top:3px solid var(--cor)}
   .rodape-redes a{border-color:var(--cor);color:var(--cor-escura)}
@@ -1002,7 +1002,7 @@
   .popout-sabores .legenda-sabores{color:var(--cor-suave)}
   .popout-sabores .sabor-nome{color:var(--cor-texto)}
   .popout-sabores .sabores-progresso{color:var(--cor-escura)}
-  .popout-sabores .busca-sabores{border-color:var(--cor);color:var(--cor-texto)}
+  .popout-sabores .busca-sabores{border-color:var(--cor) !important;color:var(--cor-texto)}
   .popout-sabores .sabor-qtd button{border-color:var(--cor);color:var(--cor-escura)}
   .popout-sabores .sabor-qtd strong{color:var(--cor-escura)}
   .popout-medidas{color:var(--cor-texto)}
@@ -1196,6 +1196,31 @@
   .chip.ativa,.chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
   .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{
     background:var(--cor2);border-color:var(--cor2);color:#fff}
+
+  /* ---------- Ajuste v7.8: titulo P, subtitulo D, textos P ----------
+     Regra do Paulo: titulos na cor principal, subtitulos na
+     cor de destaque e textos em geral na cor principal
+     (escurecida/tingida para leitura no fundo branco).
+     Vale nas areas de fundo branco; capa e card seguem o
+     mapa P/D por serem fundo colorido, botoes texto branco
+     e aviso de frete padrao nao mudam. */
+  #carrinho h2,#checkout h2,.secao-titulo,#titulo-categorias,
+  #titulo-marcas,.popout-titulo,#titulo-medidas,#titulo-sabores{color:var(--cor-escura)}
+  #carrinho h3,#checkout h3,#checkout .campo label,
+  .item-carrinho .item-nome{color:var(--cor2-texto)}
+  body{color:var(--cor-texto)}
+  #carrinho,#checkout,#carrinho .item-detalhe,#checkout p,
+  .linha-taxa,.linha-total,.barra-total{color:var(--cor-texto)}
+  #checkout label[for="cliente-nome"],
+  #checkout label[for="cliente-telefone"]{color:var(--cor2-texto)}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    border-color:var(--cor) !important;color:var(--cor-texto)}
+  #checkout .campo input::placeholder,#checkout .campo textarea::placeholder{
+    color:color-mix(in srgb,var(--cor) 55%,#64748b)}
+  #checkout .opcao-entrega,#checkout .opcao-pagamento{color:var(--cor-texto)}
+  #checkout .opcao-entrega input,#checkout .opcao-pagamento input{accent-color:var(--cor)}
+  .pix-codigo{color:var(--cor-texto)}
+  .rodape,.rodape a{color:var(--cor-texto)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
