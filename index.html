@@ -1142,6 +1142,20 @@
     transform:translateY(0) scale(.97);filter:brightness(.96);
     box-shadow:0 2px 6px rgba(15,23,42,.18)}
   .produto .botao-adicionar:disabled{transition:none}
+
+  /* ---------- Ajuste v7.5: aviso de frete em cor padrao ----------
+     Pedido do Paulo: a caixa "Faltam R$ X para frete gratis"
+     e aviso padrao, nao muda com as cores da loja. Volta ao
+     ambar de aviso e verde quando ganha, texto legivel em
+     qualquer paleta. */
+  #faixa-frete{background:#fff7e6;border-color:#f0b429;color:#7c4a03}
+  #checkout #faixa-frete-texto{color:#7c4a03}
+  .frete-barra{background:#e8e2d2}
+  .frete-barra i{background:#f0b429}
+  #faixa-frete.ganhou{background:#e7f7ec;border-color:#128337;color:#0b5c2a}
+  #faixa-frete.ganhou #faixa-frete-texto{color:#0b5c2a}
+  #faixa-frete.ganhou .frete-barra{background:#cdeeda}
+  #faixa-frete.ganhou .frete-barra i{background:#128337}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
