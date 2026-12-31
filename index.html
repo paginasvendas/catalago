@@ -1175,6 +1175,27 @@
   #botao-carrinho-topo{color:var(--cor-escura)}
   .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{
     background:#fff;color:var(--cor-escura);border-color:#fff}
+
+  /* ---------- Ajuste v7.7: botoes como estavam, texto branco ----------
+     Correcao do Paulo: nao era fundo branco; volta o fundo
+     dos botoes como estava no mapa P/D e so a cor do texto
+     dos botoes fica branca. */
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo{
+    background:var(--cor2);color:#fff;border:none}
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled),
+  .botao-escolher-sabores{
+    background:var(--cor2);color:#fff;border-color:var(--cor2)}
+  #ver-pedido,#finalizar-compra{background:var(--cor);color:#fff;border:none}
+  #continuar-comprando,#voltar-carrinho{background:var(--cor2);color:#fff;border:none}
+  #enviar-pedido{background:#128c4b;color:#fff;border:none}
+  .pix-caixa button{background:var(--cor);color:#fff;border:none}
+  .botao-pronto-sabores{background:var(--cor);color:#fff}
+  .novo-sabor button{background:var(--cor2);border-color:var(--cor2);color:#fff}
+  .marcas-seta,.categorias-seta,#voltar-topo{background:var(--cor2);color:#fff;border:none}
+  .chip.ativa,.chip.subcategoria.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{
+    background:var(--cor2);border-color:var(--cor2);color:#fff}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
