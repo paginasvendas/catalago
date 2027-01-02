@@ -1221,6 +1221,41 @@
   #checkout .opcao-entrega input,#checkout .opcao-pagamento input{accent-color:var(--cor)}
   .pix-codigo{color:var(--cor-texto)}
   .rodape,.rodape a{color:var(--cor-texto)}
+
+  /* ---------- Ajuste v7.9: topo branco padrao ----------
+     Pedido do Paulo com X na parte de cima da pagina: faixa,
+     cabecalho e botoes do topo em branco padrao para todas as
+     lojas, sem fundo preto/cinza pesado. Titulo na principal
+     escurecida, textos gerais na principal tingida e bordas
+     nas cores do lojista. Selo Aberto/Fechado semantico e o
+     resto da pagina, cards, carrinho, checkout e popout
+     seguem como estavam. */
+  #faixa-topo{background:#fff;color:var(--cor-texto);
+    border-bottom:1px solid #e5e7eb}
+  #capa{background:#fff;color:var(--cor-texto);
+    border-bottom:1px solid #e5e7eb}
+  #nome-loja{color:var(--cor-escura)}
+  #horario-hoje{color:var(--cor-texto)}
+  #logo-loja{background:#fff;color:var(--cor-escura);
+    border:1.5px solid color-mix(in srgb,var(--cor) 35%,#e5e7eb)}
+  .selo-demo{border-color:var(--cor2);color:var(--cor2-texto)}
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo{
+    background:#fff;color:var(--cor-escura);
+    border:1.5px solid var(--cor)}
+  .capa-acoes select:hover,.capa-acoes button:hover,
+  #botao-carrinho-topo:hover{background:var(--cor-clara)}
+  /* ---------- Ajuste v7.9: aviso centralizado ---------- 
+     "Adicionado ao carrinho." no centro da tela como popout
+     de aviso comercial padrao: branco, texto escuro legivel,
+     cantos arredondados e sombra, igual em todas as lojas.
+     Some sozinho e nao bloqueia toques nem rolagem. */
+  #aviso-flutuante{top:50%;bottom:auto;left:50%;
+    transform:translate(-50%,-50%) scale(.96);
+    background:#fff;color:#1f2430;border:1px solid #e5e7eb;
+    border-radius:18px;padding:18px 24px;min-width:min(280px,calc(100vw - 48px));
+    max-width:calc(100vw - 48px);font-size:1.02rem;
+    box-shadow:0 18px 44px rgba(17,24,39,.24);pointer-events:none}
+  #aviso-flutuante.visivel{opacity:1;transform:translate(-50%,-50%) scale(1)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
