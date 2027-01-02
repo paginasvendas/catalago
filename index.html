@@ -1256,6 +1256,140 @@
     max-width:calc(100vw - 48px);font-size:1.02rem;
     box-shadow:0 18px 44px rgba(17,24,39,.24);pointer-events:none}
   #aviso-flutuante.visivel{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  /* ---------- Ajuste v8.0: botoes do topo na cor de destaque ----------
+     Correcao do Paulo ao topo branco: faixa e cabecalho seguem
+     branco padrao, mas os botoes circulados (Bandas/Marcas,
+     Horarios, Medidas e carrinho) pegam a cor de destaque do
+     lojista com texto/icone branco. Fonte e respiros menores
+     para o nome do filtro (Bandas) caber inteiro em uma linha,
+     sem truncar, tambem no celular estreito. */
+  .capa-acoes{gap:6px}
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo{
+    background:var(--cor2);color:#fff;
+    border:1.5px solid var(--cor2);
+    font-size:clamp(.84rem,4vw,.95rem);padding:8px 6px}
+  .capa-acoes select{flex:1.18 1 0;padding-left:8px;padding-right:20px;
+    text-overflow:clip}
+  #botao-horarios{flex:1.1 1 0}
+  #botao-medidas{flex:1.05 1 0}
+  .capa-acoes select option{background:#fff;color:#1f2430}
+  .capa-acoes select:hover,.capa-acoes button:hover,
+  #botao-carrinho-topo:hover{
+    background:color-mix(in srgb,var(--cor2) 88%,#fff)}
+
+  /* ---------- Ajuste v8.1: padrao delivery/catalogo ----------
+     Leitura das paginas + apps do mesmo estilo: superficies de
+     leitura padrao fixo (pagina, faixa, cabecalho, cards,
+     carrinho, checkout, popouts e rodape brancos; bordas cinza
+     claro; texto secundario neutro; selos Aberto/Fechado/
+     Promocao, WhatsApp, aviso de frete, desabilitado e aviso
+     centralizado semanticos). O lojista altera so principal e
+     destaque, que passam para a pagina nos pontos de marca e
+     acao: titulo/preco/total/finalizar na principal; subtitulo,
+     botoes do topo, + Carrinho, selecao e destaques na de
+     destaque. Texto de botao sempre branco; a cor de acao e
+     escurecida de leve para o branco nao sumir em cor clara.
+     Sem degrade e sem funcao nova. */
+  :root{--padrao-fundo:#f6f7f9;--padrao-superficie:#fff;
+    --padrao-borda:#e5e7eb;--padrao-texto:#1f2430;
+    --padrao-suave:#64748b;
+    --acao-p:color-mix(in srgb,var(--cor) 88%,#000);
+    --acao-d:color-mix(in srgb,var(--cor2) 88%,#000)}
+  body{background:var(--padrao-fundo);color:var(--cor-texto)}
+  #faixa-topo,#capa{background:#fff}
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo{
+    background:var(--acao-d);border-color:var(--acao-d);color:#fff}
+  .busca svg{color:var(--cor-escura)}
+  #campo-busca{background:#fff;border-color:var(--padrao-borda) !important;
+    color:var(--padrao-texto)}
+  #campo-busca::placeholder{color:var(--padrao-suave)}
+  #campo-busca:focus{border-color:var(--cor) !important;
+    outline:3px solid color-mix(in srgb,var(--cor) 25%,#fff)}
+  .rotulo-filtro{color:var(--cor2-texto)}
+  .chip{background:#fff;border-color:var(--padrao-borda);color:var(--cor-texto)}
+  .chip.ativa,.chip.subcategoria.ativa{background:var(--acao-p);
+    border-color:var(--acao-p);color:#fff}
+  #marcas .chip,#categorias.com-imagem .chip{background:transparent;
+    color:var(--cor-texto)}
+  #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{
+    background:transparent;color:var(--cor-escura)}
+  .marcas-seta,.categorias-seta,#voltar-topo{background:var(--acao-d);color:#fff}
+  #banners-pontos button.ativo::before{background:var(--acao-d)}
+  .produto{background:#fff;color:var(--cor-texto);
+    border:1px solid var(--padrao-borda);
+    box-shadow:0 2px 10px rgba(15,23,42,.06)}
+  .produto-foto{background:#f2f4f7}
+  .produto .produto-nome{color:var(--cor-escura)}
+  .produto .produto-marca,.produto .rotulo-variacao{color:var(--cor2-texto)}
+  .produto .produto-descricao{color:var(--padrao-suave)}
+  .produto .preco{color:var(--cor-escura)}
+  .produto .preco-antigo{color:var(--padrao-suave)}
+  .produto .tamanho,.produto .cor-opcao{background:#fff;
+    border-color:#cbd5e1;color:var(--padrao-texto)}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado{
+    background:var(--acao-d);border-color:var(--acao-d);color:#fff}
+  .produto .tamanho:disabled,.produto .cor-opcao:disabled{
+    background:#f2f4f7;color:#98a2b3;border-color:#e5e7eb}
+  .produto .botao-adicionar:not(:disabled),
+  .produto-caixa .botao-adicionar:not(:disabled),
+  .botao-escolher-sabores{background:var(--acao-d);
+    border-color:var(--acao-d);color:#fff}
+  .produto .botao-adicionar:disabled{background:#e4e7ec;color:#667085}
+  .selo-produto{background:var(--acao-d);color:#fff}
+  .selo-produto.promo{background:var(--promo);color:#fff}
+  .selo-produto.esgotado{background:#fff;color:var(--vermelho)}
+  #sem-resultados{background:#fff;border-color:#cbd5e1;color:var(--padrao-suave)}
+  #sem-resultados strong{color:var(--cor-escura)}
+  #limpar-filtros{background:var(--acao-p);color:#fff}
+  #barra-carrinho{background:rgba(255,255,255,.97);
+    border-top:1px solid var(--padrao-borda)}
+  #barra-itens{color:var(--padrao-suave)}
+  #barra-total{color:var(--cor-escura)}
+  #ver-pedido,#finalizar-compra{background:var(--acao-p);color:#fff}
+  #continuar-comprando,#voltar-carrinho{background:var(--acao-d);color:#fff}
+  #carrinho,#checkout{background:#fff;color:var(--cor-texto)}
+  #carrinho h2,#checkout h2{color:var(--cor-escura);background:none}
+  #carrinho h3,#checkout h3,#checkout .campo label{color:var(--cor2-texto)}
+  #carrinho .item-detalhe,#carrinho .carrinho-sabor-valor,
+  #carrinho-vazio,#checkout .barra-total small{color:var(--padrao-suave)}
+  .item-carrinho{border-bottom-color:var(--padrao-borda)}
+  .quantidade{border-color:#cbd5e1;background:#fff}
+  .quantidade button,.quantidade strong{color:var(--padrao-texto)}
+  #checkout .campo input,#checkout .campo textarea,#checkout #agendamento{
+    background:#fff;border-color:#cbd5e1 !important;color:var(--padrao-texto)}
+  #checkout .campo input::placeholder,#checkout .campo textarea::placeholder{
+    color:var(--padrao-suave)}
+  #checkout .campo input:focus,#checkout .campo textarea:focus,
+  #checkout #agendamento:focus{border-color:var(--cor) !important;
+    outline:3px solid color-mix(in srgb,var(--cor) 25%,#fff)}
+  #checkout .opcao-entrega,#checkout .opcao-pagamento{color:var(--cor-texto)}
+  #checkout .opcao-entrega input,#checkout .opcao-pagamento input{
+    accent-color:var(--acao-p)}
+  .pix-caixa{background:#fff;border-color:#cbd5e1 !important}
+  .pix-codigo{color:var(--padrao-texto)}
+  .pix-caixa button{background:var(--acao-p);color:#fff}
+  .adicionar-sabores{background:#fff;border-color:#cbd5e1;color:var(--cor-escura)}
+  .novo-sabor button{background:var(--acao-d);border-color:var(--acao-d);color:#fff}
+  .popout-sabores,.popout-medidas{background:#fff;color:var(--cor-texto)}
+  .popout-sabores h2,.popout-medidas h2{color:var(--cor-escura)}
+  .popout-sabores .legenda-sabores,.popout-sabores .sabores-sem-resultado{
+    color:var(--padrao-suave)}
+  .popout-sabores .sabores-progresso{color:var(--cor2-texto)}
+  .popout-sabores .sabor-nome{color:var(--cor-texto)}
+  .busca-sabores,.busca-novos-sabores{background:#f6f8fb;
+    border-color:#d7dee8 !important;color:var(--padrao-texto)}
+  .popout-sabores .sabor-qtd button{background:#fff;
+    border-color:#cbd5e1;color:var(--padrao-texto)}
+  .botao-pronto-sabores{background:var(--acao-p);color:#fff}
+  .tabela-medidas th{background:var(--acao-p);color:#fff}
+  .tabela-medidas td{color:var(--cor-texto)}
+  #rodape{background:#fff;color:var(--cor-texto);
+    border-top:1px solid var(--padrao-borda)}
+  #rodape .rodape-interna h4{color:var(--cor-escura)}
+  #rodape .rodape-interna p,#rodape .rodape-local{color:var(--padrao-suave)}
+  #rodape .rodape-interna a{color:var(--cor-escura)}
+  .rodape-redes a{background:#fff;border-color:var(--cor2);color:var(--cor2-texto)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
