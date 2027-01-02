@@ -1394,6 +1394,36 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important;animation:none !important}
   }
+
+  /* ---------- Ajuste v8.2: faixa destaque, selecao padrao, Bandas inteiro ----------
+     Prints do Paulo: faixa do topo (textos passando) na cor de
+     destaque com texto branco; item selecionado (tamanho XGG e
+     demais selecoes) em cor padrao comercial de selecao, fora da
+     paleta da loja; botao Bandas com nome inteiro, sem "Band...". */
+  :root{--selecao:#1f2430}
+  #faixa-topo{background:var(--acao-d);color:#fff;border-bottom:none}
+  .produto .tamanho.selecionado,.produto .cor-opcao.selecionado,
+  .chip.ativa,.chip.subcategoria.ativa{background:var(--selecao);
+    border-color:var(--selecao);color:#fff}
+  #banners-pontos button.ativo::before{background:var(--selecao)}
+  .miniatura.ativa{border-color:var(--selecao)}
+  #marcas .chip.ativa,#categorias.com-imagem .chip.ativa{
+    background:transparent;color:var(--padrao-texto)}
+  .opcao-entrega input,.opcao-pagamento input,
+  #checkout .opcao-entrega input,#checkout .opcao-pagamento input{
+    accent-color:var(--selecao)}
+  .capa-acoes{gap:6px}
+  .capa-acoes select,.capa-acoes button,#botao-carrinho-topo{
+    height:44px;min-height:44px;font-size:clamp(.8rem,3.8vw,.95rem);
+    padding:8px 4px;white-space:nowrap}
+  .capa-acoes select{flex:1.45 1 0;min-width:0;padding-left:6px;
+    padding-right:18px;text-overflow:clip;appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 5px center}
+  #botao-horarios{flex:1.18 1 0;min-width:0}
+  #botao-medidas{flex:1.08 1 0;min-width:0}
+  #botao-carrinho-topo{flex:0 0 54px;width:54px}
 </style>
 </head>
 <body>
